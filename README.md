@@ -46,6 +46,10 @@ The crawler respects robots.txt, rate-limits per domain, never bypasses 403/WAF/
 
 Adapters are picked up automatically; no registration step.
 
+**One source, many programmes** (a faculty fee table): instead of `IDENTITY`/`EXPECTED`/`extract`, export `SOURCE_ID` and `PROGRAMMES = [ProgrammeEntry(identity, expected, extract), ...]` (`facts.py`). Each `extract(page)` returns facts for its own programme (use `functools.partial(row_facts, "<row label>")`). The source is fetched and hashed once; a row that fails is reported as `rejected <programme id>` and keeps its last-known values while the other rows update, and the source is retried next run. See `crawler/tests/test_multi_programme.py`.
+
+Programme ids: `<cc>-<uni-slug>-<master|phd>-<prog-slug>-<year>`, for example `nz-auckland-master-ds-2027`.
+
 ### Discovery
 
 Weekly, `crawler/discover.py` fetches the official index pages listed in `data/discovery.json` (hosts must already be in the registry), extracts links matching the subject and degree keywords, and appends new ones to `data/review_queue.json`. It never touches `programmes.json`. Review the queue, then add a source and adapter as above; a promoted URL drops out of the queue.

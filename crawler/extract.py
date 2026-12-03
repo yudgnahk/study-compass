@@ -8,7 +8,7 @@ from types import ModuleType
 from pydantic import ValidationError
 
 from builders import CREDITS_RE, ZERO_TUITION_RE
-from facts import EXCERPT_MAX_WORDS, SCHOLARSHIP_FIELD, ExtractionError, Fact
+from facts import EXCERPT_MAX_WORDS, SCHOLARSHIP_FIELD, ExtractionError, Fact, ProgrammeEntry
 from models import CURRENCIES, PERCENT_MAX, FieldEvidence, VerificationStatus
 from page import Page, squash
 from parsing import MONTHS, parse_duration_months
@@ -150,22 +150,21 @@ def _verified(fact: Fact, identity) -> bool:
     return identity is not None and fact.academic_year == identity.academic_year
 
 
-def run_adapter(adapter: ModuleType, page: Page, retrieved_at: datetime) -> list[Evidenced]:
-    """Raises ExtractionError when expected fields are missing or any fact fails its checks."""
+def _run(extract, expected, identity, page: Page, retrieved_at: datetime) -> list[Evidenced]:
     try:
-        facts = adapter.extract(page)
+        facts = extract(page)
     except ExtractionError:
         raise
     except Exception as exc:  # adapters parse untrusted text; any surprise is a rejected extraction
         raise ExtractionError(f"adapter failed: {type(exc).__name__}") from exc
-    missing = sorted(set(adapter.EXPECTED) - {f.field for f in facts})
+    missing = sorted(set(expected) - {f.field for f in facts})
     if missing:
         raise ExtractionError(f"expected fields missing: {', '.join(missing)}")
     out = []
     for fact in facts:
         cleaned = replace(fact, excerpt=CONTROL_CHARS.sub("", fact.excerpt))
         _check(cleaned, page)
-        verified = _verified(cleaned, getattr(adapter, "IDENTITY", None))
+        verified = _verified(cleaned, identity)
         status = VerificationStatus.verified if verified else VerificationStatus.unverified
         try:
             evidence = FieldEvidence(source_id=page.source_id, field_path=evidence_path(cleaned),
@@ -175,6 +174,46 @@ def run_adapter(adapter: ModuleType, page: Page, retrieved_at: datetime) -> list
             raise ExtractionError(f"{fact.field}: invalid evidence") from exc
         out.append(Evidenced(cleaned, evidence))
     return out
+
+
+def run_adapter(adapter: ModuleType, page: Page, retrieved_at: datetime) -> list[Evidenced]:
+    """Raises ExtractionError when expected fields are missing or any fact fails its checks."""
+    return _run(adapter.extract, adapter.EXPECTED, getattr(adapter, "IDENTITY", None), page, retrieved_at)
+
+
+def programme_entries(adapter: ModuleType) -> list[ProgrammeEntry]:
+    """The programmes an adapter reads: its PROGRAMMES, or the single IDENTITY."""
+    if hasattr(adapter, "PROGRAMMES"):
+        return list(adapter.PROGRAMMES)
+    identity = getattr(adapter, "IDENTITY", None)
+    return [ProgrammeEntry(identity, tuple(adapter.EXPECTED), adapter.extract)] if identity else []
+
+
+@dataclass(frozen=True)
+class Extracted:
+    programmes: dict[str, list[Evidenced]]  # programme id -> facts
+    scholarship: list[Evidenced]
+    errors: dict[str, str]  # programme id -> why its row was rejected; the other rows are still usable
+
+
+def extract_source(adapter: ModuleType, page: Page, retrieved_at: datetime) -> Extracted:
+    """Raises ExtractionError when nothing is usable; with PROGRAMMES, one bad row never drops the others."""
+    if not hasattr(adapter, "PROGRAMMES"):
+        facts = run_adapter(adapter, page, retrieved_at)
+        rows = [f for f in facts if f.fact.field != SCHOLARSHIP_FIELD]
+        awards = [f for f in facts if f.fact.field == SCHOLARSHIP_FIELD]
+        entries = programme_entries(adapter)
+        return Extracted({entries[0].identity.id: rows} if rows else {}, awards, {})
+    programmes: dict[str, list[Evidenced]] = {}
+    errors: dict[str, str] = {}
+    for entry in adapter.PROGRAMMES:
+        try:
+            programmes[entry.identity.id] = _run(entry.extract, entry.expected, entry.identity, page, retrieved_at)
+        except ExtractionError as exc:
+            errors[entry.identity.id] = str(exc)
+    if not programmes:
+        raise ExtractionError("; ".join(f"{pid}: {why}" for pid, why in errors.items()) or "no programmes")
+    return Extracted(programmes, [], errors)
 
 
 def is_discontinued(page: Page) -> bool:

@@ -9,3 +9,6 @@ __pycache__/
 .dev.vars
 .DS_Store
 coverage/
+
+# Private consultant documents and leads (never commit)
+research/private/

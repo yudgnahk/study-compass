@@ -1,4 +1,4 @@
-"""Adapter registry: every sibling module defining SOURCE_ID, EXPECTED, extract() and IDENTITY and/or SCHOLARSHIP is picked up."""
+"""Adapter registry: sibling modules defining SOURCE_ID with EXPECTED, extract() and IDENTITY and/or SCHOLARSHIP, or with PROGRAMMES."""
 
 import importlib
 import pkgutil
@@ -8,14 +8,29 @@ REQUIRED = ("SOURCE_ID", "EXPECTED", "extract")
 SUBJECTS = ("IDENTITY", "SCHOLARSHIP")  # a programme, a scholarship, or both
 
 
+def _register(found: dict[str, ModuleType], module: ModuleType) -> None:
+    if module.SOURCE_ID in found:
+        raise ImportError(f"duplicate adapter for {module.SOURCE_ID}")
+    found[module.SOURCE_ID] = module
+
+
+def _check_programmes(name: str, module: ModuleType) -> None:
+    clash = [n for n in ("EXPECTED", "extract", *SUBJECTS) if hasattr(module, n)]
+    ids = [e.identity.id for e in module.PROGRAMMES]
+    if not hasattr(module, "SOURCE_ID") or clash or not ids or len(ids) != len(set(ids)):
+        raise ImportError(f"adapter {name}: PROGRAMMES needs SOURCE_ID, unique ids, and none of {clash or SUBJECTS}")
+
+
 def load_adapters() -> dict[str, ModuleType]:
     found: dict[str, ModuleType] = {}
     for info in pkgutil.iter_modules(__path__):
         module = importlib.import_module(f"{__name__}.{info.name}")
+        if hasattr(module, "PROGRAMMES"):
+            _check_programmes(info.name, module)
+            _register(found, module)
+            continue
         missing = [name for name in REQUIRED if not hasattr(module, name)]
         if missing or not any(hasattr(module, name) for name in SUBJECTS):
             raise ImportError(f"adapter {info.name} lacks {missing or SUBJECTS}")
-        if module.SOURCE_ID in found:
-            raise ImportError(f"duplicate adapter for {module.SOURCE_ID}")
-        found[module.SOURCE_ID] = module
+        _register(found, module)
     return dict(sorted(found.items()))

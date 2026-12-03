@@ -1,5 +1,6 @@
 """Leaf types shared by adapters and the pipeline; no imports from the rest of the crawler."""
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
@@ -48,3 +49,12 @@ class Fact:
     academic_year: str | None = None
     assumed: bool = False
     printed: float | None = None
+
+
+@dataclass(frozen=True)
+class ProgrammeEntry:
+    """One programme read from a shared source; `extract(page)` returns facts for this programme only."""
+
+    identity: Identity
+    expected: tuple[str, ...]
+    extract: Callable[[Any], list[Fact]]

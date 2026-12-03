@@ -15,9 +15,9 @@ import jsonio
 import validate
 from adapters import load_adapters
 from diff import diff_programme, diff_scholarship, make_event, merge_events
-from extract import Evidenced, is_discontinued, run_adapter
+from extract import Evidenced, Extracted, extract_source, is_discontinued, programme_entries
 from fetch import FetchResult, FetchStatus, fetch_all
-from facts import SCHOLARSHIP_FIELD, ExtractionError
+from facts import ExtractionError
 from merge import merge_programme
 from merge_scholarship import merge_scholarship
 from models import (ChangeEvent, ChangeEventType, Programme, Scholarship, Source, SourceStatus,
@@ -61,7 +61,7 @@ def _plausible(old: Programme | None, new: Programme) -> bool:
 
 
 def _read_source(src: Source, adapter: ModuleType, result: FetchResult, now: datetime, report: list[str]):
-    """Returns (source, facts, removed). facts is None when extraction was skipped or rejected."""
+    """Returns (source, extracted, removed). extracted is None when extraction was skipped or wholly rejected."""
     if result.status == FetchStatus.failed:
         report.append(f"failed     {src.id}: {result.error}")
         return _failure(src, result.error or "fetch failed", now), None, False
@@ -81,20 +81,26 @@ def _read_source(src: Source, adapter: ModuleType, result: FetchResult, now: dat
         if page.content_hash == src.content_hash and src.status == SourceStatus.ok:
             report.append(f"unchanged  {src.id}: same content hash, extraction skipped")
             return _success(src, result, page.content_hash, now), None, False
-        facts = run_adapter(adapter, page, now)
+        extracted = extract_source(adapter, page, now)
     except ExtractionError as exc:
         report.append(f"rejected   {src.id}: {exc}")
         return _failure(src, f"extraction rejected: {exc}", now), None, False
-    report.append(f"extracted  {src.id}: {len(facts)} facts")
-    return _success(src, result, page.content_hash, now), facts, False
+    count = sum(len(f) for f in (*extracted.programmes.values(), extracted.scholarship))
+    report.append(f"extracted  {src.id}: {count} facts")
+    if extracted.errors:  # failed rows keep last-known values; the hash stays old so the source is retried
+        for pid, why in sorted(extracted.errors.items()):
+            report.append(f"rejected   {pid}: {why[:ERROR_MAX]}")
+        return _failure(src, f"rows rejected: {', '.join(sorted(extracted.errors))}", now), extracted, False
+    return _success(src, result, page.content_hash, now), extracted, False
 
 
 def _merge_all(pending: dict[str, dict[str, list[Evidenced]]], adapters: dict[str, ModuleType],
                programmes: dict[str, Programme], sources: dict[str, Source], originals: dict[str, Source],
                scholarship_ids: set[str], now: datetime, report: list[str]) -> list[ChangeEvent]:
     events: list[ChangeEvent] = []
+    identities = {e.identity.id: e.identity for a in adapters.values() for e in programme_entries(a)}
     for pid, by_source in sorted(pending.items()):
-        identity = next(a.IDENTITY for a in adapters.values() if getattr(a, "IDENTITY", None) and a.IDENTITY.id == pid)
+        identity = identities[pid]
         old = programmes.get(pid)
         try:
             candidate = merge_programme(identity, old, by_source, now)
@@ -178,16 +184,15 @@ def crawl(data: Mapping[str, list], adapters: dict[str, ModuleType], results: Ma
     pending_awards: dict[str, dict[str, list[Evidenced]]] = defaultdict(dict)
     removed_now: set[str] = set()
     for sid, result in sorted(results.items()):
-        src, facts, removed = _read_source(sources[sid], adapters[sid], result, now, report)
+        src, extracted, removed = _read_source(sources[sid], adapters[sid], result, now, report)
         sources[sid] = src
         if removed and originals[sid].status != SourceStatus.removed:
             removed_now.add(sid)
-        programme_facts = [f for f in facts or [] if f.fact.field != SCHOLARSHIP_FIELD]
-        award_facts = [f for f in facts or [] if f.fact.field == SCHOLARSHIP_FIELD]
-        if programme_facts:
-            pending[adapters[sid].IDENTITY.id][sid] = programme_facts
-        if award_facts:
-            pending_awards[adapters[sid].SCHOLARSHIP.id][sid] = award_facts
+        for pid, rows in (extracted or Extracted({}, [], {})).programmes.items():
+            if rows:
+                pending[pid][sid] = rows
+        if extracted and extracted.scholarship:
+            pending_awards[adapters[sid].SCHOLARSHIP.id][sid] = extracted.scholarship
     events = _merge_all(pending, adapters, programmes, sources, originals, set(scholarships), now, report)
     events += _merge_scholarships(pending_awards, adapters, scholarships, programmes, sources, originals, now, report)
     events += _after_failures(programmes, sources, removed_now, now)

@@ -68,6 +68,13 @@ Goal: ship SPEC.md MVP. This file is the single checklist; agents update only th
 - Live: 20 programmes (14 master / 6 PhD), 5 scholarships; auto-deploy on push verified; monitor dry-run on CI verified (sources unchanged → no extraction).
 - Not done: visual QA desktop/mobile, independent code review, registry expansion (7 queued candidates), Telegram (deferred), AUD/SEK FX rates.
 
+## Wave: consultant leads (2026-12-03)
+- D10: Kelvin's consultant files (NZ business PDF, AI/ML EU+NZ docx) live in gitignored `research/private/`; used as leads + cross-check only, never published or used as evidence.
+- [ ] Core: multi-programme adapters (one source → many programmes)
+- [ ] Research NZ business leads → research/new-sources-nz-business.json
+- [ ] Research AI/ML EU+NZ leads → research/new-sources-ai-ml.json
+- [ ] Merge registries, fan out adapters, real crawl, cross-check vs consultant values
+
 ## Known assumptions (accepted, labelled unverified)
 - UCC/RuG/UL fee basis inferred (12-month programme / single academic-year row / 1-year MSc); stored unverified via `assumed_basis`.
 
