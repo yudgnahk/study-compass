@@ -37,7 +37,7 @@ const award = (s: (typeof list)[number]) => {
             <div><dt class="inline text-slate-500">Award: </dt><dd class="inline">{award(s)}</dd></div>
             <div><dt class="inline text-slate-500">Deadline: </dt><dd class="inline">{formatPartialDate(s.deadline)}</dd></div>
             <div><dt class="inline text-slate-500">Eligibility: </dt><dd class="inline">{s.eligibility_text ?? "Unknown"}</dd></div>
-            <div><dt class="inline text-slate-500">Stacking: </dt><dd class="inline">{s.stacking_rules ?? "Unknown"}</dd></div>
+            <div><dt class="inline text-slate-500">Stacking: </dt><dd class="inline">{s.stacking_rules ?? (s.stacking_allowed === null ? "Unknown" : s.stacking_allowed ? "Allowed" : "Not allowed")}</dd></div>
           </dl>
           {s.eligible_programme_ids.length > 0 && (
             <p class="mt-2 text-sm">

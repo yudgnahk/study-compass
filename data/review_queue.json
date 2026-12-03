@@ -1,0 +1,87 @@
+[
+  {
+    "discovered_from": "disc-auckland-study-options",
+    "first_seen": "2026-12-03",
+    "id": "cand-eae0f7acf738",
+    "matched": [
+      "artificial intelligence",
+      "master"
+    ],
+    "title": "Programme name: Master of Artificial Intelligence Faculty: Science Type: Masters degree",
+    "university": "University of Auckland",
+    "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-artificial-intelligence--mai-.html"
+  },
+  {
+    "discovered_from": "disc-kth-master-programmes",
+    "first_seen": "2026-12-03",
+    "id": "cand-e33d5bb70c8b",
+    "matched": [
+      "data science",
+      "master"
+    ],
+    "title": "Biostatistics and Data Science (Joint)",
+    "university": "KTH Royal Institute of Technology",
+    "url": "https://www.kth.se/en/studies/master/biostatistics-and-data-science"
+  },
+  {
+    "discovered_from": "disc-kth-master-programmes",
+    "first_seen": "2026-12-03",
+    "id": "cand-dcb2365698c2",
+    "matched": [
+      "computer science",
+      "master"
+    ],
+    "title": "Computer Science",
+    "university": "KTH Royal Institute of Technology",
+    "url": "https://www.kth.se/en/studies/master/computer-science"
+  },
+  {
+    "discovered_from": "disc-kth-master-programmes",
+    "first_seen": "2026-12-03",
+    "id": "cand-085493dacfb9",
+    "matched": [
+      "machine learning",
+      "master"
+    ],
+    "title": "Machine Learning",
+    "university": "KTH Royal Institute of Technology",
+    "url": "https://www.kth.se/en/studies/master/machine-learning"
+  },
+  {
+    "discovered_from": "disc-kth-master-programmes",
+    "first_seen": "2026-12-03",
+    "id": "cand-dbd5afebd684",
+    "matched": [
+      "computer science",
+      "master"
+    ],
+    "title": "Browse all programmes in Electrical Engineering and Computer Science",
+    "university": "KTH Royal Institute of Technology",
+    "url": "https://www.kth.se/en/studies/master/programmes/subjects/master-s-programmes-in-electrical-engineering-and-computer-science-1.1026484"
+  },
+  {
+    "discovered_from": "disc-tudelft-masters",
+    "first_seen": "2026-12-03",
+    "id": "cand-f8e4ba8cdb70",
+    "matched": [
+      "computer science",
+      "msc"
+    ],
+    "title": "English | 2 years | Full-time MSc Computer Science",
+    "university": "Delft University of Technology",
+    "url": "https://www.tudelft.nl/en/education/programmes/masters/cs/msc-computer-science"
+  },
+  {
+    "discovered_from": "disc-tudelft-masters",
+    "first_seen": "2026-12-03",
+    "id": "cand-33b22cdc5271",
+    "matched": [
+      "artificial intelligence",
+      "data science",
+      "msc"
+    ],
+    "title": "English | 2 years | Full-time MSc Data Science and Artificial Intelligence Technology",
+    "university": "Delft University of Technology",
+    "url": "https://www.tudelft.nl/en/education/programmes/masters/dsait/msc-data-science-and-artificial-intelligence-technology"
+  }
+]

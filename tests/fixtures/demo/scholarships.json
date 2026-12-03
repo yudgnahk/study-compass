@@ -29,7 +29,8 @@
         "verification_status": "unverified"
       }
     ],
-    "verification_status": "unverified"
+    "verification_status": "unverified",
+    "stacking_allowed": null
   },
   {
     "id": "fake-sch-a",
@@ -61,7 +62,8 @@
         "verification_status": "unverified"
       }
     ],
-    "verification_status": "unverified"
+    "verification_status": "unverified",
+    "stacking_allowed": true
   },
   {
     "id": "fake-sch-b",
@@ -93,7 +95,8 @@
         "verification_status": "unverified"
       }
     ],
-    "verification_status": "unverified"
+    "verification_status": "unverified",
+    "stacking_allowed": true
   },
   {
     "id": "fake-sch-waiver",
@@ -125,7 +128,8 @@
         "verification_status": "unverified"
       }
     ],
-    "verification_status": "unverified"
+    "verification_status": "unverified",
+    "stacking_allowed": null
   },
   {
     "id": "fake-sch-stipend",
@@ -157,6 +161,7 @@
         "verification_status": "unverified"
       }
     ],
-    "verification_status": "unverified"
+    "verification_status": "unverified",
+    "stacking_allowed": null
   }
 ]

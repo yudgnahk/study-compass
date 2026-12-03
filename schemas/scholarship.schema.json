@@ -207,6 +207,18 @@
       "title": "Source Ids",
       "type": "array"
     },
+    "stacking_allowed": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Stacking Allowed"
+    },
     "stacking_rules": {
       "anyOf": [
         {

@@ -40,8 +40,6 @@ export interface Finance {
 }
 
 const MONTHS_PER_SEMESTER = 6;
-const STACK_YES = /\b(stack(able|ed)?|combin(e|ed|able)|cumulative|in addition to)\b/i;
-const STACK_NO = /\b(not|cannot|can't|no|non|unable|neither|only one|exclusive|instead)\b/i;
 
 export function toVnd(amount: number | null, currency: string | null, fx: FxSnapshot): number | null {
   if (amount === null) return null;
@@ -52,9 +50,9 @@ export function toVnd(amount: number | null, currency: string | null, fx: FxSnap
   return Math.round(amount * rate);
 }
 
-/** Stacking is allowed only when the rules text affirms it and contains no negation. */
-export function isStackable(rules: string | null): boolean {
-  return !!rules && STACK_YES.test(rules) && !STACK_NO.test(rules);
+/** Stacking counts only when the award is explicitly flagged true; null (unknown) and false do not. */
+export function isStackable(allowed: boolean | null): boolean {
+  return allowed === true;
 }
 
 /** Orders numbers, always placing nulls last regardless of direction. */
@@ -114,7 +112,7 @@ interface Candidate {
 }
 
 function candidate(s: Scholarship, p: Programme, raw: number | null): Candidate | null {
-  const base = { id: s.id, percent: null, stackable: isStackable(s.stacking_rules), note: null };
+  const base = { id: s.id, percent: null, stackable: isStackable(s.stacking_allowed), note: null };
   if (s.award_type === "stipend") return null;
   if (s.award_type === "tuition_waiver") return { ...base, full: true, amount: raw, percent: 100 };
   const pct = s.tuition_percent;

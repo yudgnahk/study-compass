@@ -1,0 +1,33 @@
+{
+  "degree_keywords": [
+    "doctor",
+    "master",
+    "msc",
+    "phd"
+  ],
+  "pages": [
+    {
+      "id": "disc-auckland-study-options",
+      "university": "University of Auckland",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option.html"
+    },
+    {
+      "id": "disc-kth-master-programmes",
+      "university": "KTH Royal Institute of Technology",
+      "url": "https://www.kth.se/en/studies/master/programmes"
+    },
+    {
+      "id": "disc-tudelft-masters",
+      "university": "Delft University of Technology",
+      "url": "https://www.tudelft.nl/en/education/programmes/masters"
+    }
+  ],
+  "subject_keywords": [
+    "artificial intelligence",
+    "business analytics",
+    "computer science",
+    "data analytics",
+    "data science",
+    "machine learning"
+  ]
+}

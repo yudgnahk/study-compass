@@ -1,0 +1,45 @@
+name: Discover
+
+on:
+  schedule:
+    - cron: "43 1 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Fetch and report only; do not write or commit the review queue
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-writer
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Discovery tests
+        working-directory: crawler
+        run: uv run pytest -q tests/test_discover.py
+      - name: Discover candidates
+        working-directory: crawler
+        run: uv run python discover.py ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Commit review queue
+        if: github.ref == 'refs/heads/master' && !inputs.dry_run
+        run: |
+          if git diff --quiet HEAD -- data/review_queue.json && [ -z "$(git ls-files --others --exclude-standard data/review_queue.json)" ]; then
+            echo "Review queue unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/review_queue.json
+          git commit -m "chore: update discovery review queue"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

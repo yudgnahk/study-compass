@@ -132,7 +132,7 @@ const nat = (s: (typeof linked)[number]) =>
               {s.tuition_amount !== null && ` · ${formatMoney(s.tuition_amount, s.currency)}`}
               {s.stipend_amount !== null && ` · stipend ${formatMoney(s.stipend_amount, s.currency)}`}
               {" · "}{nat(s)}
-              {isStackable(s.stacking_rules) ? " · stackable" : ""}
+              {isStackable(s.stacking_allowed) ? " · stackable" : ""}
             </p>
             {s.eligibility_text && <p class="text-slate-600">{s.eligibility_text}</p>}
             {s.renewal_conditions && <p class="text-slate-600">Renewal: {s.renewal_conditions}</p>}

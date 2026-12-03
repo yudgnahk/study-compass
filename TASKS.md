@@ -44,14 +44,25 @@ Goal: ship SPEC.md MVP. This file is the single checklist; agents update only th
 - [x] Real crawl run once; `data/programmes.json` written (6 records)
 
 ## Phase 4 — CI/CD + alerts (code only, per D5)
-- [ ] monitor.yml / discover.yml / deploy.yml, shared concurrency, least privilege
-- [ ] Deploy to Cloudflare (`study.codience.tech`) + CI deploy with CLOUDFLARE_API_TOKEN/ACCOUNT_ID secrets
+- [x] monitor.yml / discover.yml / deploy.yml / ci.yml, shared concurrency, least privilege (YAML parsed only; first real run pending)
+- [x] `CLOUDFLARE_ACCOUNT_ID` secret set; `CLOUDFLARE_API_TOKEN` pending (Kelvin, dashboard)
+- [x] First manual deploy live at https://study.codience.tech (2026-12-03, 6 programmes)
+- [ ] CI deploy with CLOUDFLARE_API_TOKEN/ACCOUNT_ID secrets
 - [ ] (deferred) notify.py Telegram with dry-run, dedupe, delivery state, reminders, digest
 
+## Wave in progress
+- Adapters AU/NZ (9 sources), adapters Europe (13 sources), Phase 4 workflows + discovery + `stacking_allowed` + README
+
+## Follow-ups (next wave)
+- [ ] Scholarship pipeline: Scholarship fact type + merge/diff/write + adapter contract without programme identity; then adapters src-au-adelaide-research-scholarships, src-au-sydney-rtp-international, src-nz-auckland-doctoral-scholarship-intl, src-nz-canterbury-doctoral-scholarships
+- [ ] UNSW MIT: fee page is 2026 → record id should carry 2026, not 2027
+- [ ] Unchanged successful fetches don't commit last_success_at → 'last verified' can look older than reality; consider a weekly sources.json refresh commit
+- [ ] Canterbury PhD fee is a range (9,084–10,940): do not store the lower bound as tuition_raw; keep null (or explicit range) with evidence
+
 ## Phase 5 — Expansion
-- [ ] discover.py weekly → review queue
+- [x] discover.py weekly → data/review_queue.json (3 index pages, 7 candidates queued)
 - [ ] Expand registry
-- [ ] README (setup, add source, tests, crawler, deploy, secrets, troubleshooting)
+- [x] README (setup, add source, tests, crawler, deploy, secrets, troubleshooting)
 
 ## Blockers (need Kelvin)
 - CLOUDFLARE_API_TOKEN for GitHub Actions (Workers Scripts:Edit + zone Workers Routes:Edit) — Kelvin creates

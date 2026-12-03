@@ -1,0 +1,87 @@
+name: Monitor
+
+on:
+  schedule:
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Crawl and validate only; do not write, commit or deploy
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-writer
+  cancel-in-progress: false
+
+env:
+  PUBLISH: ${{ github.ref == 'refs/heads/master' && !inputs.dry_run }}
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Crawler tests
+        working-directory: crawler
+        run: uv run pytest -q
+      # main.py validates before writing, so a failed crawl exits non-zero with data untouched.
+      - name: Crawl
+        working-directory: crawler
+        run: uv run python main.py ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Validate data
+        working-directory: crawler
+        run: uv run python validate.py
+      - name: Site tests
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Detect meaningful data changes
+        id: changes
+        run: |
+          meaningful=false
+          if ! git diff --quiet HEAD -- data/programmes.json data/scholarships.json data/changes.json data/fx.json; then
+            meaningful=true
+          fi
+          # sources.json changes on every run (timestamps); only other fields count.
+          strip='map(del(.last_checked_at, .last_success_at))'
+          if [ "$(git show HEAD:data/sources.json | jq -S "$strip")" != "$(jq -S "$strip" data/sources.json)" ]; then
+            meaningful=true
+          fi
+          echo "meaningful=$meaningful" >> "$GITHUB_OUTPUT"
+          echo "Meaningful data changes: $meaningful"
+      - name: Commit and push data
+        id: commit
+        if: env.PUBLISH == 'true' && steps.changes.outputs.meaningful == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "chore: update crawled data"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      - name: Check Cloudflare credentials
+        id: cf
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice title=Deploy skipped::CLOUDFLARE_API_TOKEN secret is not set; data was committed but not deployed."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+      # GITHUB_TOKEN pushes do not trigger deploy.yml, so deploy here, after the commit.
+      - name: Deploy to Cloudflare
+        if: steps.cf.outputs.enabled == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy

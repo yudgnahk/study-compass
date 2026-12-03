@@ -81,6 +81,7 @@ export interface Scholarship {
   award_period: string | null;
   renewal_conditions: string | null;
   stacking_rules: string | null;
+  stacking_allowed: boolean | null;
   deadline: PartialDate | null;
   source_ids: string[];
   evidence: FieldEvidence[];

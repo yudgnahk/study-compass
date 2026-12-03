@@ -191,6 +191,7 @@ class Scholarship(Strict):
     award_period: str | None = None
     renewal_conditions: str | None = None
     stacking_rules: str | None = None
+    stacking_allowed: bool | None = None
     deadline: PartialDate | None = None
     source_ids: list[Id] = []
     evidence: list[FieldEvidence] = []

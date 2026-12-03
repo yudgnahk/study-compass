@@ -54,6 +54,7 @@ const sch = (o: Partial<Scholarship> = {}): Scholarship => ({
   award_period: null,
   renewal_conditions: null,
   stacking_rules: null,
+  stacking_allowed: null,
   deadline: null,
   source_ids: [],
   evidence: [],
@@ -191,12 +192,11 @@ describe("computeFinance", () => {
   });
 
   it("stacks only awards that explicitly permit it", () => {
-    const stackable = "Can be combined with other university awards.";
     const f = computeFinance(
       prog({ scholarship_ids: ["a", "b", "c"] }),
       [
-        sch({ id: "a", tuition_amount: 5000, stacking_rules: stackable }),
-        sch({ id: "b", tuition_amount: 4000, stacking_rules: stackable }),
+        sch({ id: "a", tuition_amount: 5000, stacking_allowed: true }),
+        sch({ id: "b", tuition_amount: 4000, stacking_allowed: true }),
         sch({ id: "c", tuition_amount: 3000 }),
       ],
       fx,
@@ -206,12 +206,28 @@ describe("computeFinance", () => {
     expect(f.max.awardIds.sort()).toEqual(["a", "b"]);
   });
 
+  it("treats explicit false like unknown and caps a stacked sum at tuition", () => {
+    const off = computeFinance(
+      prog({ scholarship_ids: ["a", "b"] }),
+      [sch({ id: "a", tuition_amount: 5000, stacking_allowed: false }), sch({ id: "b", tuition_amount: 4000, stacking_allowed: false })],
+      fx,
+    );
+    expect(off.max.native).toBe(5000);
+    const capped = computeFinance(
+      prog({ scholarship_ids: ["a", "b"] }),
+      [sch({ id: "a", tuition_amount: 30000, stacking_allowed: true }), sch({ id: "b", tuition_amount: 25000, stacking_allowed: true })],
+      fx,
+    );
+    expect(capped.max.native).toBe(40000);
+    expect(capped.net.native).toBe(0);
+  });
+
   it("prefers the largest single award when stacking is smaller", () => {
     const f = computeFinance(
       prog({ scholarship_ids: ["a", "b", "c"] }),
       [
-        sch({ id: "a", tuition_amount: 1000, stacking_rules: "stackable" }),
-        sch({ id: "b", tuition_amount: 1000, stacking_rules: "stackable" }),
+        sch({ id: "a", tuition_amount: 1000, stacking_allowed: true }),
+        sch({ id: "b", tuition_amount: 1000, stacking_allowed: true }),
         sch({ id: "c", tuition_amount: 15000 }),
       ],
       fx,
@@ -307,14 +323,11 @@ describe("computeFinance", () => {
 
 describe("isStackable", () => {
   it.each([
-    ["Can be stacked with other awards", true],
-    ["May be combined with faculty scholarships", true],
-    ["Cannot be combined with other awards", false],
-    ["Not stackable", false],
+    [true, true],
+    [false, false],
     [null, false],
-    ["", false],
-  ])("%s -> %s", (text, expected) => {
-    expect(isStackable(text)).toBe(expected);
+  ])("%s -> %s", (flag, expected) => {
+    expect(isStackable(flag)).toBe(expected);
   });
 });
 

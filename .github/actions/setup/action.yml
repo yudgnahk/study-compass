@@ -1,0 +1,20 @@
+name: Setup toolchain
+description: Node (from .nvmrc), uv with Python 3.12, and locked dependencies for site and crawler.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version-file: .nvmrc
+        cache: npm
+    - uses: astral-sh/setup-uv@v6
+      with:
+        enable-cache: true
+        cache-dependency-glob: crawler/uv.lock
+    - name: Install crawler dependencies
+      shell: bash
+      working-directory: crawler
+      run: uv sync --frozen
+    - name: Install site dependencies
+      shell: bash
+      run: npm ci
