@@ -1,8 +1,30 @@
 from adapters import nz_canterbury_mai as programme
 from adapters import nz_canterbury_mai_fees as fees
-from harness import check_unchanged_and_changed, parse
+from harness import check_unchanged_and_changed, html_of, parse
 
 PROGRAMME, FEES = "nz_canterbury_mai.html", "nz_canterbury_mai_fees.html"
+
+
+def all_programmes():
+    from adapters import (nz_canterbury_applied_finance_economics, nz_canterbury_business_management,
+                          nz_canterbury_commerce, nz_canterbury_financial_analysis, nz_canterbury_marketing)
+
+    others = (nz_canterbury_applied_finance_economics, nz_canterbury_business_management, nz_canterbury_commerce,
+              nz_canterbury_financial_analysis, nz_canterbury_marketing)
+    return {programme: PROGRAMME, **{m: f"{m.__name__.split('.')[-1]}.html" for m in others}}
+
+
+def fee_evidence(programme_id):
+    from datetime import UTC, datetime
+
+    from extract import extract_source
+    from harness import REGISTRY
+    from page import to_page
+
+    page = to_page(fees.SOURCE_ID, REGISTRY[fees.SOURCE_ID]["url"], html_of(FEES))
+    out = extract_source(fees, page, datetime(2026, 12, 3, tzinfo=UTC))
+    assert out.errors == {}
+    return out.programmes[programme_id]
 
 
 def test_parse_programme():
@@ -13,7 +35,7 @@ def test_parse_programme():
 
 
 def test_parse_fees():
-    fee = parse(fees, FEES)["tuition_raw"]
+    fee = next(e for e in fee_evidence(programme.IDENTITY.id) if e.evidence.field_path == "tuition_raw")
     assert fee.fact.value == {"tuition_raw": 59400, "currency": "NZD", "tuition_basis": "full_programme"}
     assert fee.evidence.academic_year == "2027"
     assert fee.evidence.verification_status == "unverified"  # bare "$": NZD is assumed
@@ -37,4 +59,15 @@ def test_programme_unchanged_and_changed(tmp_path):
 
 def test_fees_unchanged_and_changed(tmp_path):
     check_unchanged_and_changed(tmp_path, fees, FEES, "$59,400 (180 points)", "$61,000 (180 points)", "tuition_raw",
-                                companions={programme: PROGRAMME})
+                                companions=all_programmes())
+
+
+def test_fee_page_yields_each_programme_its_own_row():
+    from adapters import (nz_canterbury_applied_finance_economics, nz_canterbury_business_management,
+                          nz_canterbury_commerce, nz_canterbury_financial_analysis, nz_canterbury_marketing)
+
+    expected = {programme.IDENTITY.id: 59400, nz_canterbury_business_management.IDENTITY.id: 59000,
+                nz_canterbury_marketing.IDENTITY.id: 59100, nz_canterbury_applied_finance_economics.IDENTITY.id: 59200,
+                nz_canterbury_commerce.IDENTITY.id: 59300, nz_canterbury_financial_analysis.IDENTITY.id: 59500}
+    got = {pid: fee_evidence(pid)[0].fact.value["tuition_raw"] for pid in expected}
+    assert got == expected

@@ -1,0 +1,372 @@
+[
+  {
+    "id": "src-nz-canterbury-applied-finance-economics-programme",
+    "url": "https://www.canterbury.ac.nz/study/academic-study/qualifications/master-of-applied-finance-and-economics",
+    "kind": "programme",
+    "related_ids": [
+      "nz-canterbury-master-applied-finance-economics-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null
+  },
+  {
+    "id": "src-nz-canterbury-business-deans-award-regs",
+    "url": "https://static.canterbury.ac.nz/uccommunity/scholarships/regulations/Te_Kura_Umanga_UC_Business_School_Deans_Award.pdf",
+    "kind": "scholarship",
+    "related_ids": [
+      "nz-canterbury-business-deans-award"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null
+  },
+  {
+    "id": "src-nz-canterbury-business-from-vietnam",
+    "url": "https://www.canterbury.ac.nz/study/academic-study/business/international-students-at-uc-business/from-vietnam-to-uc-business-school",
+    "kind": "scholarship",
+    "related_ids": [
+      "nz-canterbury-business-deans-award",
+      "nz-canterbury-sea-high-achievers"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null
+  },
+  {
+    "id": "src-nz-canterbury-business-management-programme",
+    "url": "https://www.canterbury.ac.nz/study/academic-study/qualifications/master-of-business-management",
+    "kind": "programme",
+    "related_ids": [
+      "nz-canterbury-master-business-management-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null
+  },
+  {
+    "id": "src-nz-canterbury-commerce-programme",
+    "url": "https://www.canterbury.ac.nz/study/academic-study/qualifications/master-of-commerce",
+    "kind": "programme",
+    "related_ids": [
+      "nz-canterbury-master-commerce-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null
+  },
+  {
+    "id": "src-nz-canterbury-financial-analysis-programme",
+    "url": "https://www.canterbury.ac.nz/study/academic-study/qualifications/master-of-financial-analysis",
+    "kind": "programme",
+    "related_ids": [
+      "nz-canterbury-master-financial-analysis-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null
+  },
+  {
+    "id": "src-nz-canterbury-marketing-programme",
+    "url": "https://www.canterbury.ac.nz/study/academic-study/qualifications/master-of-marketing",
+    "kind": "programme",
+    "related_ids": [
+      "nz-canterbury-master-marketing-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null
+  },
+  {
+    "id": "src-nz-canterbury-sea-high-achievers-regs",
+    "url": "https://static.canterbury.ac.nz/uccommunity/scholarships/regulations/University_of_Canterbury_Southeast_Asia_High_Achievers_Scholarship.pdf",
+    "kind": "scholarship",
+    "related_ids": [
+      "nz-canterbury-sea-high-achievers"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null
+  },
+  {
+    "id": "src-nz-massey-admission-due-dates",
+    "url": "https://www.massey.ac.nz/study/admission-and-enrolment/key-admission-and-course-enrolment-dates/admission-application-due-dates/",
+    "kind": "admission",
+    "related_ids": [
+      "nz-massey-master-finance-2027",
+      "nz-massey-master-management-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null
+  },
+  {
+    "id": "src-nz-massey-intl-tuition-fees",
+    "url": "https://www.massey.ac.nz/study/fees-and-funding/tuition-fees-for-international-students/",
+    "kind": "tuition",
+    "related_ids": [
+      "nz-massey-master-finance-2027",
+      "nz-massey-master-management-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null
+  },
+  {
+    "id": "src-nz-massey-mfin-programme",
+    "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-finance-PMFNN/",
+    "kind": "programme",
+    "related_ids": [
+      "nz-massey-master-finance-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null
+  },
+  {
+    "id": "src-nz-massey-mmgt-programme",
+    "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-management-PMMNG/",
+    "kind": "programme",
+    "related_ids": [
+      "nz-massey-master-management-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null
+  },
+  {
+    "id": "src-nz-massey-pg-intl-study-grants",
+    "url": "https://www.massey.ac.nz/study/scholarships-and-awards/postgraduate-international-study-grants/",
+    "kind": "scholarship",
+    "related_ids": [
+      "nz-massey-pg-international-study-grant"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null
+  },
+  {
+    "id": "src-nz-unitec-international-fees",
+    "url": "https://www.unitec.ac.nz/international/study-with-us/international-fees/",
+    "kind": "tuition",
+    "related_ids": [
+      "nz-unitec-master-applied-business-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null
+  },
+  {
+    "id": "src-nz-unitec-international-study-grant",
+    "url": "https://www.unitec.ac.nz/international/study-with-us/international-study-grant/",
+    "kind": "scholarship",
+    "related_ids": [
+      "nz-unitec-international-study-grant",
+      "nz-unitec-master-applied-business-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null
+  },
+  {
+    "id": "src-nz-unitec-mab-programme",
+    "url": "https://www.unitec.ac.nz/career-and-study-options/business/management/master-of-applied-business/",
+    "kind": "programme",
+    "related_ids": [
+      "nz-unitec-master-applied-business-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null
+  },
+  {
+    "id": "src-nz-waikato-intl-tuition-fees",
+    "url": "https://www.waikato.ac.nz/study/fees-costs/international-tuition-costs",
+    "kind": "tuition",
+    "related_ids": [
+      "nz-waikato-master-applied-finance-2027",
+      "nz-waikato-master-business-management-2027",
+      "nz-waikato-master-digital-business-2027",
+      "nz-waikato-master-business-2027",
+      "nz-waikato-master-management-marketing-2027",
+      "nz-waikato-master-management-fintech-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null
+  },
+  {
+    "id": "src-nz-waikato-maf-programme",
+    "url": "https://www.waikato.ac.nz/study/qualifications/master-of-applied-finance/",
+    "kind": "programme",
+    "related_ids": [
+      "nz-waikato-master-applied-finance-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null
+  },
+  {
+    "id": "src-nz-waikato-mbm-programme",
+    "url": "https://www.waikato.ac.nz/study/qualifications/master-of-business-and-management/",
+    "kind": "programme",
+    "related_ids": [
+      "nz-waikato-master-business-management-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null
+  },
+  {
+    "id": "src-nz-waikato-mbus-programme",
+    "url": "https://www.waikato.ac.nz/study/qualifications/master-of-business/",
+    "kind": "programme",
+    "related_ids": [
+      "nz-waikato-master-business-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null
+  },
+  {
+    "id": "src-nz-waikato-mdigibus-programme",
+    "url": "https://www.waikato.ac.nz/study/qualifications/master-of-digital-business/",
+    "kind": "programme",
+    "related_ids": [
+      "nz-waikato-master-digital-business-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null
+  },
+  {
+    "id": "src-nz-waikato-mmgt-programme",
+    "url": "https://www.waikato.ac.nz/study/qualifications/master-of-management/",
+    "kind": "programme",
+    "related_ids": [
+      "nz-waikato-master-management-marketing-2027",
+      "nz-waikato-master-management-fintech-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null
+  },
+  {
+    "id": "src-nz-waikato-vcies-sea-regulations",
+    "url": "https://www.waikato.ac.nz/assets/Uploads/VCIES-2027-SEA.pdf",
+    "kind": "scholarship",
+    "related_ids": [
+      "nz-waikato-vcies-sea"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null
+  },
+  {
+    "id": "src-nz-waikato-vcies-sea-scholarship",
+    "url": "https://www.waikato.ac.nz/study/scholarships/find-a-scholarship/vice-chancellors-international-excellence-scholarship-for-south-east-asia",
+    "kind": "scholarship",
+    "related_ids": [
+      "nz-waikato-vcies-sea"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null
+  }
+]

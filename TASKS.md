@@ -73,6 +73,8 @@ Goal: ship SPEC.md MVP. This file is the single checklist; agents update only th
 - [ ] Core: multi-programme adapters (one source → many programmes)
 - [ ] Research NZ business leads → research/new-sources-nz-business.json
 - [ ] Research AI/ML EU+NZ leads → research/new-sources-ai-ml.json
+- [ ] Core follow-ups from NZ business adapters: PDF fetch (robots-respecting); several scholarships per source; diff tracks eligibility_text/stacking_rules; fee basis per N credits (Unitec 31,327.20 per 120 cr) with labelled estimate; scholarship multi-deadlines; duration ranges ("12–18 months" must not be stored as 18)
+- [ ] Blocked by WAF (no bypass): AUT, VUW, Lincoln, Otago (+ UQ, TCD, Monash, Melbourne, Bocconi) — Kelvin to choose: alt official sources / manual evidence entries / skip
 - [ ] Merge registries, fan out adapters, real crawl, cross-check vs consultant values
 
 ## Known assumptions (accepted, labelled unverified)
