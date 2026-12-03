@@ -64,6 +64,10 @@ Goal: ship SPEC.md MVP. This file is the single checklist; agents update only th
 - [ ] UQ MDS still blocked by its WAF (robots.txt 403)
 - [ ] Other adapters with `assumed_basis` (UCC, RuG, UL) still need the basis from the page or "unknown"
 
+## Status 2026-12-03
+- Live: 20 programmes (14 master / 6 PhD), 5 scholarships; auto-deploy on push verified; monitor dry-run on CI verified (sources unchanged → no extraction).
+- Not done: visual QA desktop/mobile, independent code review, registry expansion (7 queued candidates), Telegram (deferred), AUD/SEK FX rates.
+
 ## Known assumptions (accepted, labelled unverified)
 - UCC/RuG/UL fee basis inferred (12-month programme / single academic-year row / 1-year MSc); stored unverified via `assumed_basis`.
 
