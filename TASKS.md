@@ -32,10 +32,16 @@ Goal: ship SPEC.md MVP. This file is the single checklist; agents update only th
 - [x] `/scholarships/`, `/changes/`, local shortlist
 
 ## Phase 3 — Monitoring
-- [ ] fetch.py (timeout, concurrency, retry, conditional GET, robots)
-- [ ] Per-source extract adapters (≥5 official sources) + fixture tests changed/unchanged
-- [ ] Evidence validation; failure preserves data; stale marking
-- [ ] diff.py deterministic change events, no duplicates on re-run
+- [x] fetch.py (timeout, per-domain serial + delay, retry/backoff, conditional GET, robots; 403/WAF recorded as failed, never bypassed)
+- [x] Per-source extract adapters: 8 programmes / 9 sources (`crawler/adapters/`, one module + fixture + test each)
+  - AU: `au_uq_mds` (UQ MDS), `au_anu_mmlcv` (ANU MMLCV), `au_adelaide_maiml` (Adelaide MAIML)
+  - NZ: `nz_auckland_mds` (Auckland MDataSc), `nz_auckland_phd` (Auckland PhD, doctoral fees)
+  - NL/IE/DE: `nl_rug_cs` (Groningen CS), `ie_ucc_business_analytics` (UCC), `de_mannheim_mmds` + `de_mannheim_tuition` (Mannheim, two sources merged into one programme)
+  - Not crawlable from httpx at last run: UQ (403 from its WAF on robots.txt/pages), ANU (site redirect loop to its error page)
+- [x] Evidence validation; failure preserves data; stale marking (STALE_AFTER_DAYS=7); 404/410 and "discontinued" pages = removed, not failed
+- [x] diff.py deterministic change events, no duplicates on re-run; bounded feed (200) in data/changes.json
+- [x] main.py CLI (`--dry-run`, `--only`), SEK/DKK/NOK added to currency allowlist (no FX rates, converts to null)
+- [x] Real crawl run once; `data/programmes.json` written (6 records)
 
 ## Phase 4 — CI/CD + alerts (code only, per D5)
 - [ ] monitor.yml / discover.yml / deploy.yml, shared concurrency, least privilege

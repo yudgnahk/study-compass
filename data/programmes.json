@@ -1,1 +1,444 @@
-[]
+[
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "AU",
+    "credits": null,
+    "currency": "AUD",
+    "degree_level": "master",
+    "duration_months": 24,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "2 year(s) full-time",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-au-adelaide-maiml-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "February, July",
+        "field_path": "intakes.au-adelaide-master-aiml-2027-feb.start_date",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-au-adelaide-maiml-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "February, July",
+        "field_path": "intakes.au-adelaide-master-aiml-2027-jul.start_date",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-au-adelaide-maiml-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Study Master of Artificial Intelligence and Machine Learning at Adelaide University - Information for International students | Adelaide University",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-au-adelaide-maiml-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Fees are subject to change annually. Fees are based on the total number of units studied in this program on a full-time annual basis. $57,100",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-au-adelaide-maiml-programme",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "au-adelaide-master-aiml-2027",
+    "intakes": [
+      {
+        "application_deadline": null,
+        "deadline_timezone": null,
+        "id": "au-adelaide-master-aiml-2027-feb",
+        "source_id": "src-au-adelaide-maiml-programme",
+        "start_date": "2027-02",
+        "status": "unknown"
+      },
+      {
+        "application_deadline": null,
+        "deadline_timezone": null,
+        "id": "au-adelaide-master-aiml-2027-jul",
+        "source_id": "src-au-adelaide-maiml-programme",
+        "start_date": "2027-07",
+        "status": "unknown"
+      }
+    ],
+    "name": "Master of Artificial Intelligence and Machine Learning",
+    "scholarship_ids": [],
+    "sources": [
+      "src-au-adelaide-maiml-programme"
+    ],
+    "subjects": [
+      "AI",
+      "Computer Science"
+    ],
+    "tuition_basis": "per_year",
+    "tuition_raw": 57100,
+    "tuition_status": "unverified",
+    "university": "University of Adelaide",
+    "verified_at": null
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "DE",
+    "credits": 120,
+    "currency": "EUR",
+    "degree_level": "master",
+    "duration_months": 24,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "ECTS credits : approx. 120",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-de-mannheim-mmds-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Standard period of study : 4 semesters (2 years)",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-de-mannheim-mmds-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Mannheim Master in Data Science | University of Mannheim",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-de-mannheim-mmds-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "education institution in Baden-Württemberg are obliged to pay tuition fees for international students in the amount of 1,500 euros per semester, in addition to the",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-de-mannheim-tuition-international",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "de-mannheim-master-ds-2027",
+    "intakes": [],
+    "name": "Mannheim Master in Data Science",
+    "scholarship_ids": [],
+    "sources": [
+      "src-de-mannheim-mmds-programme",
+      "src-de-mannheim-tuition-international"
+    ],
+    "subjects": [
+      "Data Science"
+    ],
+    "tuition_basis": "per_semester",
+    "tuition_raw": 1500,
+    "tuition_status": "unverified",
+    "university": "University of Mannheim",
+    "verified_at": null
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "IE",
+    "credits": 90,
+    "currency": "EUR",
+    "degree_level": "master",
+    "duration_months": 12,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Across 90 credits, you will explore data analysis, visualisation, predictive modelling, forecasting and optimisation alongside business strategy, design thinking, sustainability and the responsible use of",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-ie-ucc-business-analytics-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "12 Months Full-time",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-ie-ucc-business-analytics-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Start Date 6 September 2027",
+        "field_path": "intakes.ie-ucc-master-business-analytics-2027-sep.start_date",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-ie-ucc-business-analytics-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Closing Date Rolling deadline. Open until all places have been filled. Early application is advised.",
+        "field_path": "intakes.ie-ucc-master-business-analytics-2027-sep.status",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-ie-ucc-business-analytics-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Business Analytics MSc | University College Cork | UCC | Ireland | Postgraduate Degree | Courses",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-ie-ucc-business-analytics-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Non-EU Fees €23,314",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-ie-ucc-business-analytics-programme",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "ie-ucc-master-business-analytics-2027",
+    "intakes": [
+      {
+        "application_deadline": null,
+        "deadline_timezone": null,
+        "id": "ie-ucc-master-business-analytics-2027-sep",
+        "source_id": "src-ie-ucc-business-analytics-programme",
+        "start_date": "2027-09-06",
+        "status": "rolling"
+      }
+    ],
+    "name": "Business Analytics MSc",
+    "scholarship_ids": [],
+    "sources": [
+      "src-ie-ucc-business-analytics-programme"
+    ],
+    "subjects": [
+      "Business Analytics"
+    ],
+    "tuition_basis": "full_programme",
+    "tuition_raw": 23314,
+    "tuition_status": "unverified",
+    "university": "University College Cork",
+    "verified_at": "2026-12-03T10:49:44Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NL",
+    "credits": 120,
+    "currency": "EUR",
+    "degree_level": "master",
+    "duration_months": 24,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "24 months (120 EC)",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-nl-rug-cs-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "24 months (120 EC)",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-nl-rug-cs-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "non-EU/EEA students 01 May 2027 01 September 2027",
+        "field_path": "intakes.nl-rug-master-cs-2027-sep.application_deadline",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-nl-rug-cs-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "non-EU/EEA students 01 May 2027 01 September 2027",
+        "field_path": "intakes.nl-rug-master-cs-2027-sep.start_date",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-nl-rug-cs-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "MSc in Computing Science",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-nl-rug-cs-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "non-EU/EEA 2027-2028 € 24900 full-time",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-nl-rug-cs-programme",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nl-rug-master-cs-2027",
+    "intakes": [
+      {
+        "application_deadline": "2027-05-01",
+        "deadline_timezone": null,
+        "id": "nl-rug-master-cs-2027-sep",
+        "source_id": "src-nl-rug-cs-programme",
+        "start_date": "2027-09-01",
+        "status": "unknown"
+      }
+    ],
+    "name": "MSc in Computing Science",
+    "scholarship_ids": [],
+    "sources": [
+      "src-nl-rug-cs-programme"
+    ],
+    "subjects": [
+      "Computer Science"
+    ],
+    "tuition_basis": "per_year",
+    "tuition_raw": 24900,
+    "tuition_status": "unverified",
+    "university": "University of Groningen",
+    "verified_at": "2026-12-03T10:49:44Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": null,
+    "currency": "NZD",
+    "degree_level": "master",
+    "duration_months": null,
+    "evidence": [
+      {
+        "academic_year": "2027",
+        "excerpt": "Semester One 2027 8 December 2026",
+        "field_path": "intakes.nz-auckland-master-ds-2027-sem1.application_deadline",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-nz-auckland-mds-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "2027 Semester One – 1 March",
+        "field_path": "intakes.nz-auckland-master-ds-2027-sem1.start_date",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-nz-auckland-mds-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Semester Two 2027 4 July 2027",
+        "field_path": "intakes.nz-auckland-master-ds-2027-sem2.application_deadline",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-nz-auckland-mds-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "2027 Semester Two – 19 July",
+        "field_path": "intakes.nz-auckland-master-ds-2027-sem2.start_date",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-nz-auckland-mds-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Data Science – University of Auckland",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-nz-auckland-mds-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "2027 fees Domestic students NZ$12,237.60 * International students NZ$58,258",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-nz-auckland-mds-programme",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "nz-auckland-master-ds-2027",
+    "intakes": [
+      {
+        "application_deadline": "2026-12-08",
+        "deadline_timezone": null,
+        "id": "nz-auckland-master-ds-2027-sem1",
+        "source_id": "src-nz-auckland-mds-programme",
+        "start_date": "2027-03-01",
+        "status": "unknown"
+      },
+      {
+        "application_deadline": "2027-07-04",
+        "deadline_timezone": null,
+        "id": "nz-auckland-master-ds-2027-sem2",
+        "source_id": "src-nz-auckland-mds-programme",
+        "start_date": "2027-07-19",
+        "status": "unknown"
+      }
+    ],
+    "name": "Master of Data Science",
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-auckland-mds-programme"
+    ],
+    "subjects": [
+      "Data Science"
+    ],
+    "tuition_basis": "per_year",
+    "tuition_raw": 58258,
+    "tuition_status": "verified",
+    "university": "University of Auckland",
+    "verified_at": "2026-12-03T10:49:44Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": null,
+    "currency": "NZD",
+    "degree_level": "phd",
+    "duration_months": null,
+    "evidence": [
+      {
+        "academic_year": "2027",
+        "excerpt": "Doctor of Philosophy (PhD) NZ$9,378.00*",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-nz-auckland-doctoral-fees",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "international PhD student, you will pay the same annual tuition fee as New Zealand PhD students. The 2027 PhD tuition fee is NZ$9,378.00 per annum.",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T10:49:44Z",
+        "source_id": "src-nz-auckland-doctoral-fees",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "nz-auckland-phd-general-2027",
+    "intakes": [],
+    "name": "Doctor of Philosophy (PhD)",
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-auckland-doctoral-fees"
+    ],
+    "subjects": [
+      "General"
+    ],
+    "tuition_basis": "per_year",
+    "tuition_raw": 9378,
+    "tuition_status": "verified",
+    "university": "University of Auckland",
+    "verified_at": "2026-12-03T10:49:44Z"
+  }
+]

@@ -1,0 +1,192 @@
+"""Monitoring CLI: registry -> fetch -> extract -> validate -> merge -> diff -> deterministic JSON."""
+
+import argparse
+import sys
+from collections import defaultdict
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from types import ModuleType
+
+from pydantic import ValidationError
+
+import jsonio
+import validate
+from adapters import load_adapters
+from diff import diff_programme, make_event, merge_events
+from extract import Evidenced, is_discontinued, run_adapter
+from fetch import FetchResult, FetchStatus, fetch_all
+from facts import ExtractionError
+from merge import merge_programme
+from models import ChangeEvent, ChangeEventType, Programme, Source, SourceStatus, VerificationStatus
+from page import to_page
+
+STALE_AFTER_DAYS = 7
+PLAUSIBLE_RATIO = 3
+ERROR_MAX = 200
+Fetcher = Callable[[list[Source]], Mapping[str, FetchResult]]
+
+
+@dataclass
+class Outcome:
+    programmes: list[Programme]
+    sources: list[Source]
+    changes: list[ChangeEvent]
+    report: list[str] = field(default_factory=list)
+
+
+def _failure(src: Source, error: str, now: datetime) -> Source:
+    """Failed fetch/extraction keeps last-known values and turns stale after STALE_AFTER_DAYS without success."""
+    quiet = src.last_success_at is not None and now - src.last_success_at > timedelta(days=STALE_AFTER_DAYS)
+    return src.model_copy(update={"status": SourceStatus.stale if quiet else SourceStatus.failed,
+                                  "error": error[:ERROR_MAX], "last_checked_at": now})
+
+
+def _success(src: Source, result: FetchResult, content_hash: str | None, now: datetime) -> Source:
+    return src.model_copy(update={"status": SourceStatus.ok, "error": None, "last_checked_at": now,
+                                  "last_success_at": now, "content_hash": content_hash or src.content_hash,
+                                  "etag": result.etag or None, "last_modified": result.last_modified or None})
+
+
+def _plausible(old: Programme | None, new: Programme) -> bool:
+    if old is None or not old.tuition_raw or not new.tuition_raw:
+        return True
+    if (old.currency, old.tuition_basis) != (new.currency, new.tuition_basis):
+        return True
+    return 1 / PLAUSIBLE_RATIO <= new.tuition_raw / old.tuition_raw <= PLAUSIBLE_RATIO
+
+
+def _read_source(src: Source, adapter: ModuleType, result: FetchResult, now: datetime, report: list[str]):
+    """Returns (source, facts, removed). facts is None when extraction was skipped or rejected."""
+    if result.status == FetchStatus.failed:
+        report.append(f"failed     {src.id}: {result.error}")
+        return _failure(src, result.error or "fetch failed", now), None, False
+    if result.status == FetchStatus.removed:
+        report.append(f"removed    {src.id}: {result.error}")
+        return src.model_copy(update={"status": SourceStatus.removed, "error": result.error,
+                                      "last_checked_at": now}), None, True
+    if result.status == FetchStatus.not_modified:
+        report.append(f"unchanged  {src.id}: HTTP 304")
+        return _success(src, result, None, now), None, False
+    try:
+        page = to_page(src.id, src.url, result.html or "", getattr(adapter, "SELECTOR", None))
+        if is_discontinued(page):
+            report.append(f"removed    {src.id}: page reports programme discontinued")
+            return src.model_copy(update={"status": SourceStatus.removed, "last_checked_at": now,
+                                          "error": "page reports programme discontinued"}), None, True
+        if page.content_hash == src.content_hash and src.status == SourceStatus.ok:
+            report.append(f"unchanged  {src.id}: same content hash, extraction skipped")
+            return _success(src, result, page.content_hash, now), None, False
+        facts = run_adapter(adapter, page, now)
+    except ExtractionError as exc:
+        report.append(f"rejected   {src.id}: {exc}")
+        return _failure(src, f"extraction rejected: {exc}", now), None, False
+    report.append(f"extracted  {src.id}: {len(facts)} facts")
+    return _success(src, result, page.content_hash, now), facts, False
+
+
+def _merge_all(pending: dict[str, dict[str, list[Evidenced]]], adapters: dict[str, ModuleType],
+               programmes: dict[str, Programme], sources: dict[str, Source], originals: dict[str, Source],
+               scholarship_ids: set[str], now: datetime, report: list[str]) -> list[ChangeEvent]:
+    events: list[ChangeEvent] = []
+    for pid, by_source in sorted(pending.items()):
+        identity = next(a.IDENTITY for a in adapters.values() if a.IDENTITY.id == pid)
+        old = programmes.get(pid)
+        try:
+            candidate = merge_programme(identity, old, by_source, now)
+            errors = validate._programme_errors(candidate, set(sources), scholarship_ids)
+            if errors:
+                raise ExtractionError("; ".join(errors))
+            if not _plausible(old, candidate):
+                raise ExtractionError("implausible tuition change, needs review")
+        except (ExtractionError, ValidationError) as exc:
+            detail = str(exc).splitlines()[0] if isinstance(exc, ValidationError) else str(exc)
+            report.append(f"rejected   {pid}: {detail[:ERROR_MAX]}")
+            for sid in by_source:  # roll the source back so the same page is retried next run
+                sources[sid] = _failure(originals[sid], f"update rejected: {detail}", now)
+            continue
+        programmes[pid] = candidate
+        events += diff_programme(old, candidate, now)
+    return events
+
+
+def _after_failures(programmes: dict[str, Programme], sources: dict[str, Source], removed_now: set[str],
+                    now: datetime) -> list[ChangeEvent]:
+    events: list[ChangeEvent] = []
+    for pid, p in list(programmes.items()):
+        states = {sources[s].status for s in p.sources if s in sources}
+        if SourceStatus.removed in states and p.tuition_status != VerificationStatus.needs_review:
+            programmes[pid] = p.model_copy(update={"tuition_status": VerificationStatus.needs_review})
+            first = next(s for s in p.sources if s in removed_now) if removed_now & set(p.sources) else None
+            if first:
+                events.append(make_event(pid, "programme", p.name, None, first, VerificationStatus.needs_review,
+                                         ChangeEventType.removed, now))
+        elif SourceStatus.stale in states and p.tuition_status in (VerificationStatus.verified,
+                                                                   VerificationStatus.unverified):
+            programmes[pid] = p.model_copy(update={"tuition_status": VerificationStatus.stale})
+    return events
+
+
+def crawl(data: Mapping[str, list], adapters: dict[str, ModuleType], results: Mapping[str, FetchResult],
+          now: datetime) -> Outcome:
+    programmes = {p.id: p for p in data["programmes"]}
+    sources = {s.id: s for s in data["sources"]}
+    originals = dict(sources)
+    report: list[str] = []
+    pending: dict[str, dict[str, list[Evidenced]]] = defaultdict(dict)
+    removed_now: set[str] = set()
+    for sid, result in sorted(results.items()):
+        src, facts, removed = _read_source(sources[sid], adapters[sid], result, now, report)
+        sources[sid] = src
+        if removed and originals[sid].status != SourceStatus.removed:
+            removed_now.add(sid)
+        if facts is not None:
+            pending[adapters[sid].IDENTITY.id][sid] = facts
+    scholarship_ids = {s.id for s in data["scholarships"]}
+    events = _merge_all(pending, adapters, programmes, sources, originals, scholarship_ids, now, report)
+    events += _after_failures(programmes, sources, removed_now, now)
+    return Outcome(sorted(programmes.values(), key=lambda p: p.id), sorted(sources.values(), key=lambda s: s.id),
+                   merge_events(data["changes"], events), report)
+
+
+def run(data_dir: Path, *, only: list[str] | None = None, dry_run: bool = False, fetcher: Fetcher = fetch_all,
+        now: datetime | None = None, adapters: dict[str, ModuleType] | None = None) -> tuple[int, list[str]]:
+    adapters = load_adapters() if adapters is None else adapters
+    errors: list[str] = []
+    data = validate.load(data_dir, errors)
+    errors += validate.check(data)[0] if not errors else []
+    if errors:
+        return 1, [f"input data invalid, nothing written: {e}" for e in errors]
+    now = now or datetime.now(UTC).replace(microsecond=0)
+    registry = {s.id: s for s in data["sources"]}
+    unknown = [s for s in (only or []) if s not in adapters or s not in registry]
+    if unknown:
+        return 2, [f"no adapter or registry entry for: {', '.join(unknown)}"]
+    chosen = [registry[sid] for sid in (only or adapters) if sid in registry]
+    outcome = crawl(data, adapters, fetcher(chosen), now)
+    after = {"programmes": outcome.programmes, "scholarships": data["scholarships"],
+             "sources": outcome.sources, "changes": outcome.changes}
+    problems = validate.check(after)[0]
+    if problems:
+        return 1, [*outcome.report, *[f"output invalid, nothing written: {p}" for p in problems]]
+    if not dry_run:
+        for name, rows in (("programmes", outcome.programmes), ("sources", outcome.sources),
+                           ("changes", outcome.changes)):
+            jsonio.write(data_dir / f"{name}.json", [r.model_dump(mode="json") for r in rows])
+    return 0, outcome.report
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-dir", type=Path, default=validate.DATA_DIR)
+    parser.add_argument("--dry-run", action="store_true", help="fetch and report, write nothing")
+    parser.add_argument("--only", action="append", metavar="SOURCE_ID", help="restrict to a source (repeatable)")
+    args = parser.parse_args(argv)
+    code, lines = run(args.data_dir, only=args.only, dry_run=args.dry_run)
+    print("\n".join(lines), file=sys.stderr if code else sys.stdout)
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

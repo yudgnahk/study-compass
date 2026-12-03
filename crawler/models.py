@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
-CURRENCIES = frozenset({"AUD", "CAD", "CHF", "EUR", "GBP", "NZD", "USD", "VND"})
+CURRENCIES = frozenset({"AUD", "CAD", "CHF", "DKK", "EUR", "GBP", "NOK", "NZD", "SEK", "USD", "VND"})
 ID_PATTERN = r"^[a-z0-9]+(-[a-z0-9]+)*$"
 PARTIAL_DATE_PATTERN = r"^\d{4}-\d{2}(-\d{2})?$"
 ACADEMIC_YEAR_PATTERN = r"^\d{4}$"
@@ -211,6 +211,8 @@ class Source(Strict):
     last_checked_at: datetime | None = None
     last_success_at: datetime | None = None
     content_hash: str | None = None
+    etag: str | None = None
+    last_modified: str | None = None
     status: SourceStatus = SourceStatus.pending
     error: str | None = None
 

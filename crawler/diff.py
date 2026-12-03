@@ -1,0 +1,79 @@
+"""Deterministic change events: ids hash entity, field, old, new and source; timestamps never matter."""
+
+from datetime import datetime
+from typing import Any
+
+from jsonio import canon
+from models import ChangeEvent, ChangeEventType, Programme, VerificationStatus, change_event_id
+
+TRACKED = ("name", "city", "duration_months", "credits", "currency", "tuition_raw", "tuition_basis")
+TUITION_FIELDS = frozenset({"currency", "tuition_raw", "tuition_basis"})
+INTAKE_FIELDS = ("start_date", "application_deadline", "status")
+MAX_EVENTS = 200
+
+
+def _status(programme: Programme, path: str) -> VerificationStatus:
+    matches = [e for e in programme.evidence if e.field_path == path]
+    if not matches:
+        return VerificationStatus.unverified
+    return max(matches, key=lambda e: (e.retrieved_at, e.source_id)).verification_status
+
+
+def _source(programme: Programme, path: str) -> str | None:
+    matches = [e for e in programme.evidence if e.field_path == path]
+    return max(matches, key=lambda e: (e.retrieved_at, e.source_id)).source_id if matches else None
+
+
+def make_event(entity_id: str, field: str, old: Any, new: Any, source_id: str | None,
+               status: VerificationStatus, event_type: ChangeEventType, now: datetime) -> ChangeEvent:
+    old, new = canon(old), canon(new)
+    return ChangeEvent(id=change_event_id(entity_id, field, old, new, source_id), entity_id=entity_id,
+                       field=field, old_value=old, new_value=new, detected_at=now, source_id=source_id,
+                       verification_status=status, event_type=event_type)
+
+
+def _intake_events(old: Programme | None, new: Programme, now: datetime) -> list[ChangeEvent]:
+    before = {i.id: i for i in old.intakes} if old else {}
+    events = []
+    for intake in new.intakes:
+        prior = before.get(intake.id)
+        path = f"intakes.{intake.id}"
+        if prior is None:
+            snapshot = {k: getattr(intake, k) for k in INTAKE_FIELDS if getattr(intake, k) not in (None, "unknown")}
+            events.append(make_event(new.id, path, None, snapshot, intake.source_id,
+                                     _status(new, f"{path}.start_date"), ChangeEventType.field_changed, now))
+            continue
+        for key in INTAKE_FIELDS:
+            was, now_value = getattr(prior, key), getattr(intake, key)
+            if was != now_value:
+                kind = ChangeEventType.deadline_changed if key == "application_deadline" else ChangeEventType.field_changed
+                events.append(make_event(new.id, f"{path}.{key}", was, now_value, intake.source_id,
+                                         _status(new, f"{path}.{key}"), kind, now))
+    return events
+
+
+def diff_programme(old: Programme | None, new: Programme, now: datetime) -> list[ChangeEvent]:
+    if old is None:
+        status = VerificationStatus.verified if new.tuition_status == VerificationStatus.verified else VerificationStatus.unverified
+        return [make_event(new.id, "programme", None, new.name, (new.sources or [None])[0], status,
+                           ChangeEventType.new_programme, now)]
+    events = []
+    for field in TRACKED:
+        was, now_value = getattr(old, field), getattr(new, field)
+        if canon(was) == canon(now_value):
+            continue
+        path = "tuition_raw" if field in TUITION_FIELDS else field
+        kind = ChangeEventType.tuition_changed if field in TUITION_FIELDS else ChangeEventType.field_changed
+        events.append(make_event(new.id, field, was, now_value, _source(new, path), _status(new, path), kind, now))
+    return events + _intake_events(old, new, now)
+
+
+def merge_events(existing: list[ChangeEvent], new: list[ChangeEvent], limit: int = MAX_EVENTS) -> list[ChangeEvent]:
+    """Adds events whose id is unseen; the feed is newest first and bounded."""
+    seen = {e.id for e in existing}
+    fresh = []
+    for event in new:
+        if event.id not in seen:
+            seen.add(event.id)
+            fresh.append(event)
+    return sorted([*existing, *fresh], key=lambda e: (e.detected_at, e.id), reverse=True)[:limit]

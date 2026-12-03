@@ -95,6 +95,8 @@ export interface Source {
   last_checked_at: string | null;
   last_success_at: string | null;
   content_hash: string | null;
+  etag: string | null;
+  last_modified: string | null;
   status: SourceStatus;
   error: string | null;
 }

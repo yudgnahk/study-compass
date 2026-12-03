@@ -1,1 +1,68 @@
-[]
+[
+  {
+    "detected_at": "2026-12-03T10:49:44Z",
+    "entity_id": "ie-ucc-master-business-analytics-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "f2bd80be2bff471f",
+    "new_value": "Business Analytics MSc",
+    "old_value": null,
+    "source_id": "src-ie-ucc-business-analytics-programme",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T10:49:44Z",
+    "entity_id": "au-adelaide-master-aiml-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "e5b220908459a3f4",
+    "new_value": "Master of Artificial Intelligence and Machine Learning",
+    "old_value": null,
+    "source_id": "src-au-adelaide-maiml-programme",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T10:49:44Z",
+    "entity_id": "de-mannheim-master-ds-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "b9211293a1564b48",
+    "new_value": "Mannheim Master in Data Science",
+    "old_value": null,
+    "source_id": "src-de-mannheim-mmds-programme",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T10:49:44Z",
+    "entity_id": "nl-rug-master-cs-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "70a6782b9cf46e6b",
+    "new_value": "MSc in Computing Science",
+    "old_value": null,
+    "source_id": "src-nl-rug-cs-programme",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T10:49:44Z",
+    "entity_id": "nz-auckland-master-ds-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "6ba828282d16e0cf",
+    "new_value": "Master of Data Science",
+    "old_value": null,
+    "source_id": "src-nz-auckland-mds-programme",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T10:49:44Z",
+    "entity_id": "nz-auckland-phd-general-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "456f8525a26d5de0",
+    "new_value": "Doctor of Philosophy (PhD)",
+    "old_value": null,
+    "source_id": "src-nz-auckland-doctoral-fees",
+    "verification_status": "verified"
+  }
+]

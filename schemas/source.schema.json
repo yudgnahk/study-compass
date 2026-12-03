@@ -49,6 +49,18 @@
       "default": null,
       "title": "Error"
     },
+    "etag": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Etag"
+    },
     "id": {
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
       "title": "Id",
@@ -69,6 +81,18 @@
       ],
       "default": null,
       "title": "Last Checked At"
+    },
+    "last_modified": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Last Modified"
     },
     "last_success_at": {
       "anyOf": [
