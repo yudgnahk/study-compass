@@ -1781,6 +1781,102 @@
     "verification_status": "verified"
   },
   {
+    "amount_is_cap": true,
+    "amount_levels": [
+      "master"
+    ],
+    "award_period": "First 12 months of the programme",
+    "award_type": "tuition_fixed",
+    "competitive": null,
+    "country": "NZ",
+    "currency": "NZD",
+    "deadlines": [],
+    "eligibility_text": "Normally a New Zealand B grade average in the qualifying degree; must intend to study on campus for the whole programme",
+    "eligible_nationalities": [
+      "BD",
+      "CN",
+      "HK",
+      "ID",
+      "IN",
+      "KR",
+      "LK",
+      "MO",
+      "MY",
+      "SG",
+      "TH",
+      "TW",
+      "VN"
+    ],
+    "eligible_programme_ids": [
+      "nz-otago-master-mbus-accounting-finance-2027",
+      "nz-otago-master-mbus-business-analytics-2027",
+      "nz-otago-master-mbus-finance-2027",
+      "nz-otago-master-mbus-international-business-2027",
+      "nz-otago-master-mbus-leadership-management-2027",
+      "nz-otago-master-mbus-marketing-2027"
+    ],
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Tenure of the scholarship will be concurrent with the first 12 months of the programme of study, regardless of its overall duration.",
+        "field_path": "scholarship.award_period",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-global-masters-scholarship",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "to at least a New Zealand B in their qualifying degree, and intend to study on campus for the entirety of their chosen master’s programme.",
+        "field_path": "scholarship.eligibility_text",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-global-masters-scholarship",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Business – all subjects",
+        "field_path": "scholarship.eligible_programme_ids",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-global-masters-scholarship",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "student with a valid passport from the following list: Bangladesh China Hong Kong India Indonesia Macau Malaysia Singapore South Korea Sri Lanka Taiwan Thailand Vietnam",
+        "field_path": "scholarship.international_eligible",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-global-masters-scholarship",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "The total value of the scholarship (per recipient) will be $15,000, regardless of the overall length of the recipient’s master’s programme. The scholarship will provide",
+        "field_path": "scholarship.tuition_amount",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-global-masters-scholarship",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-otago-global-masters-scholarship",
+    "international_eligible": true,
+    "name": "University of Otago Global Master's Scholarship",
+    "renewal_conditions": null,
+    "scope_all_programmes": null,
+    "scope_levels": null,
+    "scope_university": null,
+    "source_ids": [
+      "src-nz-otago-global-masters-scholarship"
+    ],
+    "stacking_allowed": null,
+    "stacking_rules": null,
+    "stipend_amount": null,
+    "stipend_period": null,
+    "tuition_amount": 15000,
+    "tuition_percent": null,
+    "university": "University of Otago",
+    "verification_status": "unverified"
+  },
+  {
     "amount_is_cap": false,
     "amount_levels": null,
     "award_period": "Applied to fees paid for the first year of study (first 120 credits)",
@@ -1886,6 +1982,81 @@
     "tuition_percent": null,
     "university": "Unitec",
     "verification_status": "unverified"
+  },
+  {
+    "amount_is_cap": false,
+    "amount_levels": null,
+    "award_period": "One year of study, first enrolment in the programme",
+    "award_type": "tuition_fixed",
+    "competitive": null,
+    "country": "NZ",
+    "currency": "NZD",
+    "deadlines": [],
+    "eligibility_text": "New international students paying full international fees, with an offer of place for a Master's degree of 120, 180 or 240 points or a 120-point Postgraduate Diploma; not government-sponsored students",
+    "eligible_nationalities": null,
+    "eligible_programme_ids": [],
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "The scholarship applies for one year of study only, for a student’s first enrolment in that programme.",
+        "field_path": "scholarship.award_period",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-vuw-pg-international-scholarship",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "International students who are paying full international fees; and",
+        "field_path": "scholarship.international_eligible",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-vuw-pg-international-scholarship",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Intending to attain a Master’s degree at Victoria University of Wellington of 120, 180 or 240 points, or a Postgraduate Diploma of 120 points; and",
+        "field_path": "scholarship.scope_university",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-vuw-pg-international-scholarship",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "This scholarship may be held in conjunction with other scholarships, as long as this is permitted within the regulations of the other scholarship(s).",
+        "field_path": "scholarship.stacking_rules",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-vuw-pg-international-scholarship",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "The value of the scholarship is NZ$10,000.",
+        "field_path": "scholarship.tuition_amount",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-vuw-pg-international-scholarship",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "nz-vuw-pg-international-scholarship",
+    "international_eligible": true,
+    "name": "VUW Postgraduate International Scholarship",
+    "renewal_conditions": null,
+    "scope_all_programmes": true,
+    "scope_levels": [
+      "master"
+    ],
+    "scope_university": "nz-vuw",
+    "source_ids": [
+      "src-nz-vuw-pg-international-scholarship"
+    ],
+    "stacking_allowed": null,
+    "stacking_rules": "May be held with other scholarships if their regulations permit",
+    "stipend_amount": null,
+    "stipend_period": null,
+    "tuition_amount": 10000,
+    "tuition_percent": null,
+    "university": "Victoria University of Wellington",
+    "verification_status": "verified"
   },
   {
     "amount_is_cap": true,

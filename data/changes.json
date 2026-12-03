@@ -1,5 +1,148 @@
 [
   {
+    "detected_at": "2026-12-03T14:07:01Z",
+    "entity_id": "de-saarland-master-dsai-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "ff5a1ca57c6077b0",
+    "new_value": "Data Science and Artificial Intelligence",
+    "old_value": null,
+    "source_id": "src-de-saarland-dsai-programme",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T14:07:01Z",
+    "entity_id": "nz-otago-master-mbus-marketing-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "fbafbcd3962a8749",
+    "new_value": "Master of Business (MBus) in Marketing",
+    "old_value": null,
+    "source_id": "src-nz-otago-business-intl-fees",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T14:07:01Z",
+    "entity_id": "ie-tcd-master-cs-intelligent-systems-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "ebc877a0a195b16b",
+    "new_value": "Computer Science - Intelligent Systems",
+    "old_value": null,
+    "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T14:07:01Z",
+    "entity_id": "nz-otago-master-mbus-accounting-finance-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "e7175f123a414745",
+    "new_value": "Master of Business (MBus) in Accounting and Finance",
+    "old_value": null,
+    "source_id": "src-nz-otago-business-intl-fees",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T14:07:01Z",
+    "entity_id": "nz-vuw-master-commerce-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "d122ae03c66ababf",
+    "new_value": "Master of Commerce",
+    "old_value": null,
+    "source_id": "src-nz-vuw-international-fees",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T14:07:01Z",
+    "entity_id": "nz-vuw-pg-international-scholarship",
+    "event_type": "new_scholarship",
+    "field": "scholarship",
+    "id": "acc9e953b94381d1",
+    "new_value": "VUW Postgraduate International Scholarship",
+    "old_value": null,
+    "source_id": "src-nz-vuw-pg-international-scholarship",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T14:07:01Z",
+    "entity_id": "nz-vuw-master-ai-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "985576f0c347b7f6",
+    "new_value": "Master of Artificial Intelligence",
+    "old_value": null,
+    "source_id": "src-nz-vuw-mai-programme",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T14:07:01Z",
+    "entity_id": "nz-otago-master-mbus-leadership-management-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "8afdbccb5cc71855",
+    "new_value": "Master of Business (MBus) in Leadership and Management",
+    "old_value": null,
+    "source_id": "src-nz-otago-business-intl-fees",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T14:07:01Z",
+    "entity_id": "nz-otago-global-masters-scholarship",
+    "event_type": "new_scholarship",
+    "field": "scholarship",
+    "id": "70934427be7d508f",
+    "new_value": "University of Otago Global Master's Scholarship",
+    "old_value": null,
+    "source_id": "src-nz-otago-global-masters-scholarship",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T14:07:01Z",
+    "entity_id": "nz-otago-master-mbus-international-business-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "437e64e21fe31431",
+    "new_value": "Master of Business (MBus) in International Business",
+    "old_value": null,
+    "source_id": "src-nz-otago-business-intl-fees",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T14:07:01Z",
+    "entity_id": "nz-otago-master-mbus-finance-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "37381e5e62b55eed",
+    "new_value": "Master of Business (MBus) in Finance",
+    "old_value": null,
+    "source_id": "src-nz-otago-business-intl-fees",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T14:07:01Z",
+    "entity_id": "nz-vuw-master-global-business-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "2a0213b88f482623",
+    "new_value": "Master of Global Business",
+    "old_value": null,
+    "source_id": "src-nz-vuw-mgb-programme",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T14:07:01Z",
+    "entity_id": "nz-otago-master-mbus-business-analytics-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "2029b67dd2cd3448",
+    "new_value": "Master of Business (MBus) in Business Analytics",
+    "old_value": null,
+    "source_id": "src-nz-otago-business-intl-fees",
+    "verification_status": "unverified"
+  },
+  {
     "detected_at": "2026-12-03T13:52:16Z",
     "entity_id": "nz-auckland-international-student-excellence-scholarship",
     "event_type": "new_scholarship",

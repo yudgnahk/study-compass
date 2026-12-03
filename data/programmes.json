@@ -691,6 +691,82 @@
     "academic_year": "2027",
     "city": null,
     "country": "DE",
+    "credits": 120,
+    "currency": null,
+    "degree_level": "master",
+    "duration_months": 24,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "The master's programme comprises 120 CP:",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-de-saarland-dsai-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Standard period of study 4 semesters",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-de-saarland-dsai-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Data Science and Artificial Intelligence (M.Sc.) | Universität des Saarlandes",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-de-saarland-dsai-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Tuition fees Not applicable Semester fee See",
+        "field_path": "tuition_note",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-de-saarland-dsai-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "If you are studying for a first degree or you are on a consecutive Master's degree programme, there are no tuition fees, but you will",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-de-saarland-fees",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "de-saarland-master-dsai-2027",
+    "intakes": [],
+    "name": "Data Science and Artificial Intelligence",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-de-saarland-dsai-programme",
+      "src-de-saarland-fees"
+    ],
+    "subjects": [
+      "AI",
+      "Data Science"
+    ],
+    "tuition_academic_year": null,
+    "tuition_basis": null,
+    "tuition_basis_credits": null,
+    "tuition_note": "Programme page: tuition fees not applicable; semester fee applies",
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 0,
+    "tuition_status": "verified",
+    "university": "Saarland University",
+    "verified_at": "2026-12-03T14:07:01Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "DE",
     "credits": null,
     "currency": null,
     "degree_level": "master",
@@ -1230,6 +1306,98 @@
     "tuition_status": "verified",
     "university": "University of Galway",
     "verified_at": "2026-12-03T12:40:08Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "IE",
+    "credits": 90,
+    "currency": null,
+    "degree_level": "master",
+    "duration_months": 12,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "The full M.Sc. programme, comprising 90 ECTS credits, takes one full calendar year to complete and leads to the qualification of M.Sc. in Computer Science",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "1 year full-time",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Closing Date 30 June 2027",
+        "field_path": "intakes.ie-tcd-master-cs-intelligent-systems-2027-sep.application_deadline",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Next Intake September 2027",
+        "field_path": "intakes.ie-tcd-master-cs-intelligent-systems-2027-sep.start_date",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Computer Science - Intelligent Systems (M.Sc./P.Grad.Dip)",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Course Fees For a full list of postgraduate fees, click here .",
+        "field_path": "tuition_note",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "ie-tcd-master-cs-intelligent-systems-2027",
+    "intakes": [
+      {
+        "application_deadline": "2027-06-30",
+        "deadline_timezone": null,
+        "id": "ie-tcd-master-cs-intelligent-systems-2027-sep",
+        "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
+        "start_date": "2027-09",
+        "status": "unknown"
+      }
+    ],
+    "name": "Computer Science - Intelligent Systems",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-ie-tcd-cs-intelligent-systems-programme"
+    ],
+    "subjects": [
+      "AI",
+      "Computer Science"
+    ],
+    "tuition_academic_year": null,
+    "tuition_basis": null,
+    "tuition_basis_credits": null,
+    "tuition_note": "The programme page prints no fee; TCD lists fees in a separate table",
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": null,
+    "tuition_status": "unverified",
+    "university": "Trinity College Dublin",
+    "verified_at": "2026-12-03T14:07:01Z"
   },
   {
     "academic_year": "2027",
@@ -3548,6 +3716,415 @@
     "credits": 180,
     "currency": "NZD",
     "degree_level": "master",
+    "duration_months": 12,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Master of Business (MBus) 180",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-business-intl-fees",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "1 year",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-mbus-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Business (MBus) in: Select subject Accounting and Finance",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-mbus-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Accounting and Finance $64,785",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-business-intl-fees",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-otago-master-mbus-accounting-finance-2027",
+    "intakes": [],
+    "name": "Master of Business (MBus) in Accounting and Finance",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-otago-business-intl-fees",
+      "src-nz-otago-mbus-programme"
+    ],
+    "subjects": [
+      "Business",
+      "Finance",
+      "Accounting"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 64785,
+    "tuition_status": "unverified",
+    "university": "University of Otago",
+    "verified_at": null
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": 180,
+    "currency": "NZD",
+    "degree_level": "master",
+    "duration_months": 12,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Master of Business (MBus) 180",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-business-intl-fees",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "1 year",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-mbus-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Business (MBus) in: Select subject Accounting and Finance Business Analytics",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-mbus-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Business Analytics $68,145",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-business-intl-fees",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-otago-master-mbus-business-analytics-2027",
+    "intakes": [],
+    "name": "Master of Business (MBus) in Business Analytics",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-otago-business-intl-fees",
+      "src-nz-otago-mbus-programme"
+    ],
+    "subjects": [
+      "Business",
+      "Business Analytics"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 68145,
+    "tuition_status": "unverified",
+    "university": "University of Otago",
+    "verified_at": null
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": 180,
+    "currency": "NZD",
+    "degree_level": "master",
+    "duration_months": 12,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Master of Business (MBus) 180",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-business-intl-fees",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "1 year",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-mbus-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Business (MBus) in: Select subject Accounting and Finance Business Analytics Economics Economics and Econometrics Entrepreneurship and Innovation Finance",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-mbus-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Finance $64,785",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-business-intl-fees",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-otago-master-mbus-finance-2027",
+    "intakes": [],
+    "name": "Master of Business (MBus) in Finance",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-otago-business-intl-fees",
+      "src-nz-otago-mbus-programme"
+    ],
+    "subjects": [
+      "Business",
+      "Finance"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 64785,
+    "tuition_status": "unverified",
+    "university": "University of Otago",
+    "verified_at": null
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": 180,
+    "currency": "NZD",
+    "degree_level": "master",
+    "duration_months": 12,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Master of Business (MBus) 180",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-business-intl-fees",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "1 year",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-mbus-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Business (MBus) in: Select subject Accounting and Finance Business Analytics Economics Economics and Econometrics Entrepreneurship and Innovation Finance Human Resource Management International Business",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-mbus-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "International Business $64,785",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-business-intl-fees",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-otago-master-mbus-international-business-2027",
+    "intakes": [],
+    "name": "Master of Business (MBus) in International Business",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-otago-business-intl-fees",
+      "src-nz-otago-mbus-programme"
+    ],
+    "subjects": [
+      "Business",
+      "International Business"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 64785,
+    "tuition_status": "unverified",
+    "university": "University of Otago",
+    "verified_at": null
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": 180,
+    "currency": "NZD",
+    "degree_level": "master",
+    "duration_months": 12,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Master of Business (MBus) 180",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-business-intl-fees",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "1 year",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-mbus-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Business (MBus) in: Select subject Accounting and Finance Business Analytics Economics Economics and Econometrics Entrepreneurship and Innovation Finance Human Resource Management International Business",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-mbus-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Leadership and Management $64,785",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-business-intl-fees",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-otago-master-mbus-leadership-management-2027",
+    "intakes": [],
+    "name": "Master of Business (MBus) in Leadership and Management",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-otago-business-intl-fees",
+      "src-nz-otago-mbus-programme"
+    ],
+    "subjects": [
+      "Business",
+      "Management"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 64785,
+    "tuition_status": "unverified",
+    "university": "University of Otago",
+    "verified_at": null
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": 180,
+    "currency": "NZD",
+    "degree_level": "master",
+    "duration_months": 12,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Master of Business (MBus) 180",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-business-intl-fees",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "1 year",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-mbus-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "in: Select subject Accounting and Finance Business Analytics Economics Economics and Econometrics Entrepreneurship and Innovation Finance Human Resource Management International Business Leadership and Management Marketing",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-mbus-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Marketing $64,785",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-otago-business-intl-fees",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-otago-master-mbus-marketing-2027",
+    "intakes": [],
+    "name": "Master of Business (MBus) in Marketing",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-otago-business-intl-fees",
+      "src-nz-otago-mbus-programme"
+    ],
+    "subjects": [
+      "Business",
+      "Marketing"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 64785,
+    "tuition_status": "unverified",
+    "university": "University of Otago",
+    "verified_at": null
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": 180,
+    "currency": "NZD",
+    "degree_level": "master",
     "duration_months": 18,
     "duration_months_max": null,
     "duration_months_min": null,
@@ -3615,6 +4192,256 @@
     "tuition_status": "unverified",
     "university": "Unitec",
     "verified_at": "2026-12-03T12:16:01Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": 180,
+    "currency": null,
+    "degree_level": "master",
+    "duration_months": 12,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Points 180",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-vuw-mai-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "1 year",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-vuw-mai-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Artificial Intelligence | Future students | Te Herenga Waka—Victoria University of Wellington",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-vuw-mai-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "At a glance Get accepted into this qualification",
+        "field_path": "tuition_note",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-vuw-mai-programme",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "nz-vuw-master-ai-2027",
+    "intakes": [],
+    "name": "Master of Artificial Intelligence",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-vuw-mai-programme"
+    ],
+    "subjects": [
+      "AI",
+      "Computer Science"
+    ],
+    "tuition_academic_year": null,
+    "tuition_basis": null,
+    "tuition_basis_credits": null,
+    "tuition_note": "VUW: international applications are not available",
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": null,
+    "tuition_status": "unverified",
+    "university": "Victoria University of Wellington",
+    "verified_at": "2026-12-03T14:07:01Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": 180,
+    "currency": "NZD",
+    "degree_level": "master",
+    "duration_months": 18,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Points 180",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-vuw-mcom-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "1.5 Years",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-vuw-mcom-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "2027 – Trimester 1 Apply by 7 Dec 2026",
+        "field_path": "intakes.nz-vuw-master-commerce-2027-t1.application_deadline",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-vuw-mcom-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "2027 – Trimester 1 Apply by 7 Dec 2026 Start study 22 Feb 2027",
+        "field_path": "intakes.nz-vuw-master-commerce-2027-t1.start_date",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-vuw-mcom-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "2027 – Trimester 2 Apply by 4 May 2027",
+        "field_path": "intakes.nz-vuw-master-commerce-2027-t2.application_deadline",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-vuw-mcom-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "2027 – Trimester 2 Apply by 4 May 2027 Start study 5 Jul 2027",
+        "field_path": "intakes.nz-vuw-master-commerce-2027-t2.start_date",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-vuw-mcom-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Commerce | Future students | Te Herenga Waka—Victoria University of Wellington",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-vuw-mcom-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Commerce 342.65 41,118.00",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-vuw-international-fees",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-vuw-master-commerce-2027",
+    "intakes": [
+      {
+        "application_deadline": "2026-12-07",
+        "deadline_timezone": null,
+        "id": "nz-vuw-master-commerce-2027-t1",
+        "source_id": "src-nz-vuw-mcom-programme",
+        "start_date": "2027-02-22",
+        "status": "unknown"
+      },
+      {
+        "application_deadline": "2027-05-04",
+        "deadline_timezone": null,
+        "id": "nz-vuw-master-commerce-2027-t2",
+        "source_id": "src-nz-vuw-mcom-programme",
+        "start_date": "2027-07-05",
+        "status": "unknown"
+      }
+    ],
+    "name": "Master of Commerce",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-vuw-international-fees",
+      "src-nz-vuw-mcom-programme"
+    ],
+    "subjects": [
+      "Business",
+      "Finance"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "per_credits",
+    "tuition_basis_credits": 120,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 41118,
+    "tuition_status": "unverified",
+    "university": "Victoria University of Wellington",
+    "verified_at": "2026-12-03T14:07:01Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": 180,
+    "currency": null,
+    "degree_level": "master",
+    "duration_months": 12,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Points 180",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-vuw-mgb-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "1 Year",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-vuw-mgb-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Global Business | Future students | Te Herenga Waka—Victoria University of Wellington",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-vuw-mgb-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "At a glance Get accepted into this qualification",
+        "field_path": "tuition_note",
+        "retrieved_at": "2026-12-03T14:07:01Z",
+        "source_id": "src-nz-vuw-mgb-programme",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "nz-vuw-master-global-business-2027",
+    "intakes": [],
+    "name": "Master of Global Business",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-vuw-mgb-programme"
+    ],
+    "subjects": [
+      "Business"
+    ],
+    "tuition_academic_year": null,
+    "tuition_basis": null,
+    "tuition_basis_credits": null,
+    "tuition_note": "VUW: international applications are not available",
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": null,
+    "tuition_status": "unverified",
+    "university": "Victoria University of Wellington",
+    "verified_at": "2026-12-03T14:07:01Z"
   },
   {
     "academic_year": "2027",

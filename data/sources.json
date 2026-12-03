@@ -384,39 +384,39 @@
     "url": "https://www.uni-mannheim.de/en/academics/during-your-studies/organizing-your-studies/fees/tuition-fees-for-international-students/"
   },
   {
-    "adapter_hash": null,
+    "adapter_hash": "d8fc8a9ea441154b",
     "browser_ua": "honest",
-    "content_hash": null,
+    "content_hash": "c1833f89fa48dc2d13dfbb8ea36301f6e59e25bc54bed8023ed3e3cd245c07cb",
     "error": null,
     "etag": null,
     "fetch_mode": "browser",
     "id": "src-de-saarland-dsai-programme",
     "kind": "programme",
-    "last_checked_at": null,
+    "last_checked_at": "2026-12-03T14:07:01Z",
     "last_modified": null,
-    "last_success_at": null,
+    "last_success_at": "2026-12-03T14:07:01Z",
     "related_ids": [
       "de-saarland-master-dsai-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.uni-saarland.de/en/study/programmes/master/data-science.html"
   },
   {
-    "adapter_hash": null,
+    "adapter_hash": "b1d700b49c710621",
     "browser_ua": "honest",
-    "content_hash": null,
+    "content_hash": "07e8ff6fe45fe6d4283c2927ee2eab08af7094c5128046ee2317b7de70493708",
     "error": null,
     "etag": null,
     "fetch_mode": "browser",
     "id": "src-de-saarland-fees",
     "kind": "tuition",
-    "last_checked_at": null,
+    "last_checked_at": "2026-12-03T14:07:01Z",
     "last_modified": null,
-    "last_success_at": null,
+    "last_success_at": "2026-12-03T14:07:01Z",
     "related_ids": [
       "de-saarland-master-dsai-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.uni-saarland.de/en/study/organisation/fees.html"
   },
   {
@@ -672,40 +672,22 @@
     "url": "https://hea.ie/policy/internationalisation/goi-ies"
   },
   {
-    "adapter_hash": null,
+    "adapter_hash": "4d4e3cbc20c9c3fb",
     "browser_ua": "default",
-    "content_hash": null,
+    "content_hash": "d933839c85372198e2597b7e349ddf5a2c314c5cc4e35ef0145e4dfc7835d83e",
     "error": null,
     "etag": null,
     "fetch_mode": "browser",
     "id": "src-ie-tcd-cs-intelligent-systems-programme",
     "kind": "programme",
-    "last_checked_at": null,
+    "last_checked_at": "2026-12-03T14:07:01Z",
     "last_modified": null,
-    "last_success_at": null,
+    "last_success_at": "2026-12-03T14:07:01Z",
     "related_ids": [
       "ie-tcd-master-cs-intelligent-systems-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---intelligent-systems--mscpgraddip/"
-  },
-  {
-    "adapter_hash": null,
-    "browser_ua": "default",
-    "content_hash": null,
-    "error": null,
-    "etag": null,
-    "fetch_mode": "browser",
-    "id": "src-ie-tcd-postgraduate-fees",
-    "kind": "tuition",
-    "last_checked_at": null,
-    "last_modified": null,
-    "last_success_at": null,
-    "related_ids": [
-      "ie-tcd-master-cs-intelligent-systems-2027"
-    ],
-    "status": "pending",
-    "url": "https://www.tcd.ie/courses/postgraduate/fees"
   },
   {
     "adapter_hash": "4ce6835493710e93",
@@ -1856,58 +1838,73 @@
     "url": "https://www.massey.ac.nz/study/scholarships-and-awards/postgraduate-international-study-grants/"
   },
   {
-    "adapter_hash": null,
+    "adapter_hash": "d7b6156ee5c87a0e",
     "browser_ua": "honest",
-    "content_hash": null,
+    "content_hash": "bfb97434fac2c090df53bbd723584260a2775128565c38223097f1043aa36c6a",
     "error": null,
     "etag": null,
     "fetch_mode": "browser",
     "id": "src-nz-otago-business-intl-fees",
     "kind": "tuition",
-    "last_checked_at": null,
+    "last_checked_at": "2026-12-03T14:07:01Z",
     "last_modified": null,
-    "last_success_at": null,
+    "last_success_at": "2026-12-03T14:07:01Z",
     "related_ids": [
-      "nz-otago-master-business-2027"
+      "nz-otago-master-mbus-accounting-finance-2027",
+      "nz-otago-master-mbus-business-analytics-2027",
+      "nz-otago-master-mbus-finance-2027",
+      "nz-otago-master-mbus-international-business-2027",
+      "nz-otago-master-mbus-leadership-management-2027",
+      "nz-otago-master-mbus-marketing-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/business-school"
   },
   {
-    "adapter_hash": null,
+    "adapter_hash": "ad1e02b924344644",
     "browser_ua": "honest",
-    "content_hash": null,
+    "content_hash": "57cee579e5b316b78dae65e63b2e70a98ba9ba5044740f3a2f4603d80b4c11dc",
     "error": null,
     "etag": null,
     "fetch_mode": "browser",
     "id": "src-nz-otago-global-masters-scholarship",
     "kind": "scholarship",
-    "last_checked_at": null,
+    "last_checked_at": "2026-12-03T14:07:01Z",
     "last_modified": null,
-    "last_success_at": null,
+    "last_success_at": "2026-12-03T14:07:01Z",
     "related_ids": [
       "nz-otago-global-masters-scholarship",
-      "nz-otago-master-business-2027"
+      "nz-otago-master-mbus-accounting-finance-2027",
+      "nz-otago-master-mbus-business-analytics-2027",
+      "nz-otago-master-mbus-finance-2027",
+      "nz-otago-master-mbus-international-business-2027",
+      "nz-otago-master-mbus-leadership-management-2027",
+      "nz-otago-master-mbus-marketing-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.otago.ac.nz/courses/scholarships/university-of-otago-global-masters-scholarship"
   },
   {
-    "adapter_hash": null,
+    "adapter_hash": "965c01568cf6e592",
     "browser_ua": "honest",
-    "content_hash": null,
+    "content_hash": "9202f6cc8e84737572f8540cb1c1a95dc00ed5555dca47f7c9eb4ff073cc6919",
     "error": null,
     "etag": null,
     "fetch_mode": "browser",
     "id": "src-nz-otago-mbus-programme",
     "kind": "programme",
-    "last_checked_at": null,
+    "last_checked_at": "2026-12-03T14:07:01Z",
     "last_modified": null,
-    "last_success_at": null,
+    "last_success_at": "2026-12-03T14:07:01Z",
     "related_ids": [
-      "nz-otago-master-business-2027"
+      "nz-otago-master-mbus-accounting-finance-2027",
+      "nz-otago-master-mbus-business-analytics-2027",
+      "nz-otago-master-mbus-finance-2027",
+      "nz-otago-master-mbus-international-business-2027",
+      "nz-otago-master-mbus-leadership-management-2027",
+      "nz-otago-master-mbus-marketing-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.otago.ac.nz/courses/qualifications/master-of-business"
   },
   {
@@ -1966,98 +1963,96 @@
     "url": "https://www.unitec.ac.nz/career-and-study-options/business/management/master-of-applied-business/"
   },
   {
-    "adapter_hash": null,
+    "adapter_hash": "ed27e699b560a9b5",
     "browser_ua": "honest",
-    "content_hash": null,
+    "content_hash": "05264879327b067d9376acb62caf1e37261754fc50e689cc79966cff9edfb837",
     "error": null,
     "etag": null,
     "fetch_mode": "browser",
     "id": "src-nz-vuw-international-fees",
     "kind": "tuition",
-    "last_checked_at": null,
+    "last_checked_at": "2026-12-03T14:07:01Z",
     "last_modified": null,
-    "last_success_at": null,
+    "last_success_at": "2026-12-03T14:07:01Z",
     "related_ids": [
-      "nz-vuw-master-commerce-2027",
-      "nz-vuw-master-global-business-2027",
-      "nz-vuw-master-ai-2027"
+      "nz-vuw-master-commerce-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.wgtn.ac.nz/students/money/fees/international"
   },
   {
-    "adapter_hash": null,
+    "adapter_hash": "ad4aacdfd651951f",
     "browser_ua": "honest",
-    "content_hash": null,
+    "content_hash": "6ec04baec41cfd33c8324c247d98406ecf55f297a9379d8eeeb8fba8078d4ef4",
     "error": null,
     "etag": null,
     "fetch_mode": "browser",
     "id": "src-nz-vuw-mai-programme",
     "kind": "programme",
-    "last_checked_at": null,
+    "last_checked_at": "2026-12-03T14:07:01Z",
     "last_modified": null,
-    "last_success_at": null,
+    "last_success_at": "2026-12-03T14:07:01Z",
     "related_ids": [
       "nz-vuw-master-ai-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.wgtn.ac.nz/explore/postgraduate-programmes/master-of-artificial-intelligence/overview"
   },
   {
-    "adapter_hash": null,
+    "adapter_hash": "a95debada6f644b7",
     "browser_ua": "honest",
-    "content_hash": null,
+    "content_hash": "3071189927ab311b60311913185f969fba1c9c94e4e921024a5267b03f2ba367",
     "error": null,
     "etag": null,
     "fetch_mode": "browser",
     "id": "src-nz-vuw-mcom-programme",
     "kind": "programme",
-    "last_checked_at": null,
+    "last_checked_at": "2026-12-03T14:07:01Z",
     "last_modified": null,
-    "last_success_at": null,
+    "last_success_at": "2026-12-03T14:07:01Z",
     "related_ids": [
       "nz-vuw-master-commerce-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.wgtn.ac.nz/study/sq/qualifications/postgraduate/master-of-commerce"
   },
   {
-    "adapter_hash": null,
+    "adapter_hash": "2f880b75de3e5f6f",
     "browser_ua": "honest",
-    "content_hash": null,
+    "content_hash": "10d4b88dc741fae45636f5f45a6ded1cd64a20b1595fa1a2a40c27e8e39b792a",
     "error": null,
     "etag": null,
     "fetch_mode": "browser",
     "id": "src-nz-vuw-mgb-programme",
     "kind": "programme",
-    "last_checked_at": null,
+    "last_checked_at": "2026-12-03T14:07:01Z",
     "last_modified": null,
-    "last_success_at": null,
+    "last_success_at": "2026-12-03T14:07:01Z",
     "related_ids": [
       "nz-vuw-master-global-business-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.wgtn.ac.nz/study/sq/qualifications/postgraduate/master-of-global-business"
   },
   {
-    "adapter_hash": null,
+    "adapter_hash": "5fec0bb2bbbb7b93",
     "browser_ua": "honest",
-    "content_hash": null,
+    "content_hash": "d168aa5e37d852f9b1403e942e1bb51e3b49a1a670db12d1cdb46e4ecc9418b0",
     "error": null,
     "etag": null,
     "fetch_mode": "browser",
     "id": "src-nz-vuw-pg-international-scholarship",
     "kind": "scholarship",
-    "last_checked_at": null,
+    "last_checked_at": "2026-12-03T14:07:01Z",
     "last_modified": null,
-    "last_success_at": null,
+    "last_success_at": "2026-12-03T14:07:01Z",
     "related_ids": [
       "nz-vuw-pg-international-scholarship",
       "nz-vuw-master-commerce-2027",
       "nz-vuw-master-global-business-2027",
       "nz-vuw-master-ai-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.wgtn.ac.nz/scholarships/current/vuw-postgraduate-international-scholarship"
   },
   {
