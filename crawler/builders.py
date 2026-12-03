@@ -3,8 +3,10 @@
 import re
 
 from facts import ExtractionError, Fact
+from models import date_precision
 from page import Page
-from parsing import EU_AMOUNT_RE, Money, MONEY_RE, parse_duration_months, parse_eu_amount, parse_money
+from parsing import (EU_AMOUNT_RE, Money, MONEY_RE, DURATION_RANGE_RE, parse_duration_months, parse_duration_range,
+                     parse_eu_amount, parse_money)
 
 CREDITS_RE = re.compile(r"(\d{2,3})\s*(?:ECTS|EC|credits?|points?)\b|(?:ECTS credits|credits)\D{0,12}(\d{2,3})", re.I)
 
@@ -14,8 +16,13 @@ def name_fact(page: Page, i: int, value: str, year: str | None, last: int | None
 
 
 def duration_fact(page: Page, i: int, year: str | None, last: int | None = None) -> Fact:
+    """A single duration, or a "duration_range" fact when the page prints "12-18 months" (never one bound)."""
     end = i if last is None else last
     text = " ".join(page.lines[i : end + 1])
+    if (bounds := parse_duration_range(text)) is not None:
+        printed = DURATION_RANGE_RE.search(text)
+        return Fact("duration_range", {"duration_months_min": bounds[0], "duration_months_max": bounds[1]},
+                    page.excerpt(i, end, printed["a"]), year)
     m = re.search(r"\d+(?:\.\d+)?\s*(?:months?|years?|year\(s\))", text, re.I)
     months = parse_duration_months(text)
     if not m or months is None:
@@ -45,11 +52,13 @@ def _money_text(page: Page, i: int, span: int, after: str | None) -> str:
 
 def tuition_fact(page: Page, i: int, *, basis: str, year: str | None, assumed_currency: str | None = None,
                  assumed_basis: bool = False, first: int | None = None, last: int | None = None,
-                 after: str | None = None, span: int = 1, eu: bool = False, less: float = 0) -> Fact:
+                 after: str | None = None, span: int = 1, eu: bool = False, less: float = 0,
+                 credits: int | None = None) -> Fact:
     """Tuition from lines[i:i+span] (text after the `after` pattern, if given).
 
     An unprinted currency or unstated basis is `assumed`; basis "unknown" is never assumed. `eu` reads
     Belgian-format numbers; `less` takes an included fee (stored via other_fee_fact) out of the printed amount.
+    basis "per_credits" needs `credits`: the number of credits the printed fee covers.
     """
     text = _money_text(page, i, span, after)
     if eu:
@@ -68,6 +77,10 @@ def tuition_fact(page: Page, i: int, *, basis: str, year: str | None, assumed_cu
     if currency is None:
         raise ExtractionError("tuition currency not stated")
     value = {"tuition_raw": round(amount - less, 2), "currency": currency, "tuition_basis": basis}
+    if (basis == "per_credits") != (credits is not None):
+        raise ExtractionError("per_credits basis needs the credit count, and only it uses one")
+    if credits is not None:
+        value["tuition_basis_credits"] = credits
     end = i + span - 1 if last is None else last
     excerpt = page.excerpt(i if first is None else first, end, printed)
     return Fact("tuition", value, excerpt, year, assumed=not explicit or assumed_basis,
@@ -131,6 +144,11 @@ def percent_at(page: Page, i: int) -> float:
 def scholarship_fact(page: Page, first: int, last: int, token: str, *, assumed: bool = False, **attrs) -> Fact:
     """Scholarship attributes shown together by one excerpt; the first keyword names the evidence path."""
     return Fact("scholarship", attrs, page.excerpt(first, last, token), assumed=assumed)
+
+
+def deadline_entry(date: str, intake: str | None = None) -> dict:
+    """One scholarship deadline row: ISO date (day or month precision), intake label, precision."""
+    return {"date": date, "intake": intake, "precision": date_precision(date)}
 
 
 def intake_fact(page: Page, programme_id: str, slug: str, *, key: str, value: str, first: int,

@@ -7,6 +7,7 @@ import httpx
 
 from fetch import USER_AGENT, FetchConfig, FetchStatus, fetch_all
 from models import Source
+from page import text_to_page
 
 CFG = FetchConfig(retries=2, backoff=0.0, domain_delay=0.0)
 PAGE = "<html><head><title>Fees</title></head><body>fees</body></html>"
@@ -154,7 +155,9 @@ def test_one_request_in_flight_per_domain_but_domains_run_together():
 
 def test_non_html_and_oversized_are_failed():
     pdf = httpx.Response(200, content=b"%PDF", headers={"content-type": "application/pdf"})
-    assert run(robots_then(pdf), [src("src-a", "https://a.example/f")])[0]["src-a"].error == "not an HTML page"
+    assert run(robots_then(pdf), [src("src-a", "https://a.example/f")])[0]["src-a"].error == "PDF not permitted for this source kind"
+    other = httpx.Response(200, content=b"{}", headers={"content-type": "application/json"})
+    assert run(robots_then(other), [src("src-a", "https://a.example/f")])[0]["src-a"].error == "not an HTML page"
     big = httpx.Response(200, text="x" * 50)
     small = FetchConfig(retries=0, backoff=0.0, domain_delay=0.0, max_bytes=10)
     assert run(robots_then(big), [src("src-a", "https://a.example/f")], small)[0]["src-a"].error == "response too large"
@@ -171,3 +174,66 @@ def test_no_conditional_headers_while_source_is_failed():
     s = src("src-a", "https://a.example/fees", content_hash="h", status="failed", etag='"v1"')
     _, seen = run(robots_then(httpx.Response(200, text=PAGE, headers=HTML)), [s])
     assert "if-none-match" not in next(r for r in seen if r.url.path == "/fees").headers
+
+
+def make_pdf(*lines: str) -> bytes:
+    """A minimal one-page PDF whose text layer is `lines`."""
+    body = "BT /F1 12 Tf 72 700 Td 14 TL " + " T* ".join(f"({line}) Tj" for line in lines) + " ET"
+    objects = [b"<< /Type /Catalog /Pages 2 0 R >>", b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+               b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R "
+               b"/Resources << /Font << /F1 5 0 R >> >> >>",
+               f"<< /Length {len(body)} >>\nstream\n{body}\nendstream".encode(),
+               b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
+    out, offsets = bytearray(b"%PDF-1.4\n"), []
+    for n, obj in enumerate(objects, 1):
+        offsets.append(len(out))
+        out += f"{n} 0 obj\n".encode() + obj + b"\nendobj\n"
+    xref = len(out)
+    out += f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n".encode()
+    out += b"".join(f"{o:010d} 00000 n \n".encode() for o in offsets)
+    out += f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF".encode()
+    return bytes(out)
+
+
+def pdf_source(sid="src-pdf", path="/regs.pdf", kind="scholarship"):
+    return Source(id=sid, url=f"https://a.example{path}", kind=kind)
+
+
+def pdf_response(content, **headers):
+    return httpx.Response(200, content=content, headers={"content-type": "application/pdf", **headers})
+
+
+def test_pdf_text_is_extracted_for_a_kind_that_permits_it():
+    pdf = make_pdf("Closing date", "24 October 2026")
+    results, seen = run(robots_then(pdf_response(pdf, etag='"p1"')), [pdf_source()])
+    r = results["src-pdf"]
+    assert (r.status, r.html, r.etag) == (FetchStatus.ok, None, '"p1"')
+    page = text_to_page("src-pdf", "https://a.example/regs.pdf", r.pdf_text)
+    assert page.lines[1:] == ("Closing date", "24 October 2026")
+    assert "application/pdf" in next(q for q in seen if q.url.path == "/regs.pdf").headers["accept"]
+
+
+def test_pdf_hash_follows_normalised_text_only():
+    a, b = make_pdf("Value  $1,000", "", "Tenure"), make_pdf("Value $1,000", "Tenure")
+    texts = [run(robots_then(pdf_response(x)), [pdf_source()])[0]["src-pdf"].pdf_text for x in (a, b)]
+    hashes = {text_to_page("s", "u", t).content_hash for t in texts}
+    assert len(hashes) == 1
+    changed = run(robots_then(pdf_response(make_pdf("Value $2,000", "Tenure"))), [pdf_source()])[0]["src-pdf"].pdf_text
+    assert text_to_page("s", "u", changed).content_hash not in hashes
+
+
+def test_pdf_is_still_robots_checked_and_size_capped():
+    results, seen = run(robots_then(pdf_response(make_pdf("x"))), [pdf_source(path="/private/regs.pdf")])
+    assert results["src-pdf"].error == "disallowed by robots.txt"
+    assert not [q for q in seen if q.url.path.endswith(".pdf")]
+    small = FetchConfig(retries=0, backoff=0.0, domain_delay=0.0, max_bytes=100)
+    results, _ = run(robots_then(pdf_response(make_pdf("x" * 200))), [pdf_source()], small)
+    assert results["src-pdf"].error == "response too large"
+
+
+def test_pdf_that_is_not_readable_is_failed_not_a_crash():
+    for content, error in ((b"<html>not a pdf</html>", "not a PDF file"), (b"%PDF-1.4 garbage", None)):
+        r = run(robots_then(pdf_response(content)), [pdf_source()])[0]["src-pdf"]
+        assert r.status == FetchStatus.failed and (error is None or r.error == error)
+    pages = FetchConfig(retries=0, backoff=0.0, domain_delay=0.0, max_pdf_pages=0)
+    assert run(robots_then(pdf_response(make_pdf("x"))), [pdf_source()], pages)[0]["src-pdf"].error == "PDF has too many pages"

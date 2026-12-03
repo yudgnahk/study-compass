@@ -84,9 +84,21 @@ export function rawTuition(p: Programme): { amount: number | null; estimated: bo
       return p.credits === null
         ? unknownRaw()
         : { amount: t * p.credits, estimated: true, assumption: `per-credit rate x ${p.credits} credits` };
+    case "per_credits":
+      return perCredits(t, p.tuition_basis_credits, p.credits);
     default:
       return unknownRaw();
   }
+}
+
+/** A fee for N credits scales to the programme only when both N and the programme credits are explicit. */
+function perCredits(t: number, basisCredits: number | null, credits: number | null) {
+  if (basisCredits === null || basisCredits <= 0 || credits === null) return unknownRaw();
+  return {
+    amount: (t * credits) / basisCredits,
+    estimated: true,
+    assumption: `fee for ${basisCredits} credits x ${credits} programme credits / ${basisCredits}`,
+  };
 }
 
 function scaled(t: number, months: number | null, per: number, lead: string, unit: string) {
@@ -122,10 +134,16 @@ function candidate(s: Scholarship, p: Programme, raw: number | null): Candidate 
     return { ...base, full: false, amount: raw === null ? null : (raw * pct) / 100, percent: pct };
   }
   if (s.tuition_amount === null) return { ...base, full: false, amount: null, note: `${s.name}: amount unknown` };
-  if (s.currency !== p.currency) {
-    return { ...base, full: false, amount: null, note: `${s.name}: currency differs from tuition, amount unknown` };
+  const unknown = (note: string): Candidate => ({ ...base, full: false, amount: null, note: `${s.name}: ${note}` });
+  if (s.amount_levels !== null && !s.amount_levels.includes(p.degree_level)) {
+    return unknown(`amount is documented for ${s.amount_levels.join(", ")} only, unknown for this level`);
   }
-  return { ...base, full: false, amount: s.tuition_amount };
+  if (s.amount_is_cap && s.amount_levels === null) {
+    return unknown('"up to" cap is not stated for this level, so it is not counted');
+  }
+  if (s.currency !== p.currency) return unknown("currency differs from tuition, amount unknown");
+  const note = s.amount_is_cap ? `${s.name}: "up to" maximum, the actual award may be lower` : null;
+  return { ...base, full: false, amount: s.tuition_amount, note };
 }
 
 function emptyMax(currency: string | null): MaxScholarship {

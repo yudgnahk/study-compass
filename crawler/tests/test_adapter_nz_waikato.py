@@ -65,14 +65,14 @@ def test_management_page_yields_two_programmes():
     assert not [k for k in rows["nz-waikato-master-management-marketing-2027"] if k.startswith("intakes.")]
 
 
-def test_scholarship_states_only_what_the_page_says(tmp_path):
+def test_web_page_keeps_the_all_levels_cap_as_text_and_counts_nothing(tmp_path):
     data = make_data_dir(tmp_path, [sea.SOURCE_ID])
     crawl_once(data, {sea.SOURCE_ID: html_of("nz_waikato_vcies_sea_scholarship.html")})
     (award,) = read(data, "scholarships")
-    assert (award["tuition_amount"], award["currency"], award["stipend_amount"]) == (15000, "NZD", None)
+    assert (award["tuition_amount"], award["stipend_amount"], award["amount_is_cap"]) == (None, None, False)
     assert award["international_eligible"] is None and award["eligible_nationalities"] is None
     assert award["stacking_allowed"] is None and award["eligible_programme_ids"] == []
-    assert award["deadline"] is None and "Up to NZD$15,000" in award["eligibility_text"]
+    assert award["deadlines"] == [] and "Up to NZD$15,000" in award["eligibility_text"]
 
 
 def test_programmes_merge_across_sources(tmp_path):
@@ -96,4 +96,4 @@ def test_programme_unchanged_and_changed(tmp_path):
 
 def test_scholarship_unchanged_and_changed(tmp_path):
     check_unchanged_and_changed(tmp_path, sea, "nz_waikato_vcies_sea_scholarship.html", "NZD$15,000", "NZD$12,000",
-                                "tuition_amount")
+                                "eligibility_text")

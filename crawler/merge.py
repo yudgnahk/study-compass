@@ -8,7 +8,8 @@ from facts import ExtractionError, Identity
 from models import Programme, VerificationStatus
 
 SCALARS = ("name", "city", "duration_months", "credits")
-NO_TUITION = {"tuition_raw": None, "tuition_range_min": None, "tuition_range_max": None}
+NO_TUITION = {"tuition_raw": None, "tuition_range_min": None, "tuition_range_max": None, "tuition_basis_credits": None}
+NO_DURATION = {"duration_months": None, "duration_months_min": None, "duration_months_max": None}
 
 
 def _identity_fields(identity: Identity) -> dict:
@@ -40,7 +41,11 @@ def merge_programme(identity: Identity, existing: Programme | None, results: dic
             fact, ev = item.fact, item.evidence
             evidence[(source_id, ev.field_path)] = ev.model_dump(mode="json")
             verified_now |= ev.verification_status == VerificationStatus.verified
-            if fact.field in SCALARS:
+            if fact.field == "duration_months":
+                data.update(NO_DURATION, duration_months=fact.value)
+            elif fact.field == "duration_range":
+                data.update(NO_DURATION, **fact.value)
+            elif fact.field in SCALARS:
                 data[fact.field] = fact.value
             elif fact.field in ("tuition", "tuition_range"):
                 data.update(NO_TUITION, **fact.value, tuition_academic_year=fact.academic_year,

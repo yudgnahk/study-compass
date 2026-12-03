@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { loadProgrammes, loadScholarships } from "../lib/data";
-import { STATUS_LABEL, formatMoney, formatPartialDate } from "../lib/format";
+import { STATUS_LABEL, formatDeadline, formatMoney, formatTuitionAward } from "../lib/format";
 
 const list = loadScholarships();
 const names = new Map(loadProgrammes().map((p) => [p.id, p]));
@@ -10,7 +10,7 @@ const award = (s: (typeof list)[number]) => {
   if (s.award_type === "tuition_waiver") return "Full tuition waiver";
   const parts: string[] = [];
   if (s.tuition_percent !== null) parts.push(`${s.tuition_percent}% of tuition`);
-  if (s.tuition_amount !== null) parts.push(`${formatMoney(s.tuition_amount, s.currency)} tuition`);
+  if (s.tuition_amount !== null) parts.push(`${formatTuitionAward(s)} tuition`);
   if (s.stipend_amount !== null) parts.push(`${formatMoney(s.stipend_amount, s.currency)} stipend (living costs, not counted in net tuition)`);
   return parts.length ? parts.join(" + ") : "Amount unknown";
 };
@@ -35,7 +35,7 @@ const award = (s: (typeof list)[number]) => {
           <p class="text-sm text-slate-600">{[s.university, s.country].filter(Boolean).join(" · ") || "Provider not stated"}</p>
           <dl class="mt-2 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
             <div><dt class="inline text-slate-500">Award: </dt><dd class="inline">{award(s)}</dd></div>
-            <div><dt class="inline text-slate-500">Deadline: </dt><dd class="inline">{formatPartialDate(s.deadline)}</dd></div>
+            <div><dt class="inline text-slate-500">{s.deadlines.length > 1 ? "Deadlines" : "Deadline"}: </dt><dd class="inline">{s.deadlines.length ? s.deadlines.map(formatDeadline).join("; ") : "Not stated"}</dd></div>
             <div><dt class="inline text-slate-500">Eligibility: </dt><dd class="inline">{[s.international_eligible === true ? "Open to international students" : s.international_eligible === false ? "Not open to international students" : "International eligibility unknown", s.eligibility_text].filter(Boolean).join(". ")}</dd></div>
             <div><dt class="inline text-slate-500">Stacking: </dt><dd class="inline">{s.stacking_rules ?? (s.stacking_allowed === null ? "Unknown" : s.stacking_allowed ? "Allowed" : "Not allowed")}</dd></div>
           </dl>

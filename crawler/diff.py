@@ -6,13 +6,15 @@ from typing import Any
 from jsonio import canon
 from models import ChangeEvent, ChangeEventType, Programme, Scholarship, VerificationStatus, change_event_id
 
-TRACKED = ("name", "city", "duration_months", "credits", "currency", "tuition_raw", "tuition_basis",
-           "tuition_academic_year", "tuition_range_min", "tuition_range_max", "other_fees")
-TUITION_FIELDS = frozenset(TRACKED[4:])
+TRACKED = ("name", "city", "duration_months", "duration_months_min", "duration_months_max", "credits", "currency",
+           "tuition_raw", "tuition_basis", "tuition_basis_credits", "tuition_academic_year", "tuition_range_min",
+           "tuition_range_max", "other_fees")
+TUITION_FIELDS = frozenset(TRACKED[6:])
 RANGE_FIELDS = frozenset({"tuition_range_min", "tuition_range_max"})
 SCHOLARSHIP_TRACKED = ("name", "currency", "award_type", "tuition_amount", "tuition_percent", "stipend_amount",
-                       "award_period", "deadline", "eligible_nationalities", "international_eligible",
-                       "eligible_programme_ids", "stacking_allowed")
+                       "amount_is_cap", "amount_levels", "award_period", "deadlines", "eligible_nationalities",
+                       "international_eligible", "eligible_programme_ids", "eligibility_text", "stacking_allowed",
+                       "stacking_rules")
 INTAKE_FIELDS = ("start_date", "application_deadline", "status")
 MAX_EVENTS = 200
 
@@ -62,6 +64,11 @@ def _value(programme: Programme, field: str) -> Any:
     return [fee.model_dump() for fee in value] if field == "other_fees" else value
 
 
+def _scholarship_value(scholarship: Scholarship, field: str) -> Any:
+    value = getattr(scholarship, field)
+    return [row.model_dump(mode="json") for row in value] if field == "deadlines" else value
+
+
 def diff_scholarship(old: Scholarship | None, new: Scholarship, now: datetime) -> list[ChangeEvent]:
     source = (new.source_ids or [None])[0]
     status = new.verification_status
@@ -70,9 +77,9 @@ def diff_scholarship(old: Scholarship | None, new: Scholarship, now: datetime) -
                            ChangeEventType.new_scholarship, now)]
     events = []
     for field in SCHOLARSHIP_TRACKED:
-        was, now_value = getattr(old, field), getattr(new, field)
+        was, now_value = _scholarship_value(old, field), _scholarship_value(new, field)
         if canon(was) != canon(now_value):
-            kind = ChangeEventType.deadline_changed if field == "deadline" else ChangeEventType.award_changed
+            kind = ChangeEventType.deadline_changed if field == "deadlines" else ChangeEventType.award_changed
             events.append(make_event(new.id, field, was, now_value, source, status, kind, now))
     return events
 

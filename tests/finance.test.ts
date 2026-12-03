@@ -25,10 +25,13 @@ const prog = (o: Partial<Programme> = {}): Programme => ({
   subjects: [],
   academic_year: "2027",
   duration_months: 24,
+  duration_months_min: null,
+  duration_months_max: null,
   credits: 120,
   currency: "NZD",
   tuition_raw: 40000,
   tuition_basis: "full_programme",
+  tuition_basis_credits: null,
   tuition_academic_year: null,
   tuition_range_min: null,
   tuition_range_max: null,
@@ -61,7 +64,9 @@ const sch = (o: Partial<Scholarship> = {}): Scholarship => ({
   renewal_conditions: null,
   stacking_rules: null,
   stacking_allowed: null,
-  deadline: null,
+  amount_is_cap: false,
+  amount_levels: null,
+  deadlines: [],
   source_ids: [],
   evidence: [],
   verification_status: "unverified",
@@ -111,6 +116,65 @@ describe("rawTuition", () => {
   });
   it("keeps confirmed zero without needing a basis", () => {
     expect(rawTuition(prog({ tuition_raw: 0, tuition_basis: null })).amount).toBe(0);
+  });
+});
+
+describe("per_credits fee basis", () => {
+  const unitec = { tuition_raw: 31327.2, tuition_basis: "per_credits" as const, tuition_basis_credits: 120 };
+  it("scales to the programme only when the programme credits are explicit, labelled as an estimate", () => {
+    const r = rawTuition(prog({ ...unitec, credits: 180 }));
+    expect(r.amount).toBeCloseTo(46990.8, 5);
+    expect(r.estimated).toBe(true);
+    expect(r.assumption).toMatch(/120 credits x 180 programme credits/);
+  });
+  it("stays unknown without programme credits or without the basis credit count", () => {
+    expect(rawTuition(prog({ ...unitec, credits: null })).amount).toBeNull();
+    expect(rawTuition(prog({ ...unitec, credits: 180, tuition_basis_credits: null })).amount).toBeNull();
+  });
+  it("makes net an estimate too", () => {
+    const f = computeFinance(prog({ ...unitec, credits: 180 }), [], fx);
+    expect(f.net.estimated).toBe(true);
+    expect(f.net.native).toBeCloseTo(46990.8, 5);
+  });
+});
+
+describe("duration ranges", () => {
+  it("never annualise a per-year fee when the duration is a range", () => {
+    const p = prog({ tuition_raw: 20000, tuition_basis: "per_year", duration_months: null, duration_months_min: 12, duration_months_max: 18 });
+    expect(rawTuition(p).amount).toBeNull();
+  });
+});
+
+describe("scholarship caps and levels", () => {
+  const linked = (o: Partial<Scholarship>) => [sch({ eligible_programme_ids: ["p1"], ...o })];
+  it("does not count an up-to cap that is not documented for the programme's level, and keeps the note", () => {
+    const f = computeFinance(prog(), linked({ tuition_amount: 15000, amount_is_cap: true }), fx);
+    expect(f.max.kind).toBe("unknown");
+    expect(f.max.native).toBeNull();
+    expect(f.max.notes.join(" ")).toMatch(/up to/);
+    expect(f.net.native).toBeNull();
+  });
+  it("counts a cap documented for the level and labels it as a maximum", () => {
+    const f = computeFinance(prog(), linked({ tuition_amount: 10000, amount_is_cap: true, amount_levels: ["master"] }), fx);
+    expect(f.max).toMatchObject({ kind: "amount", native: 10000 });
+    expect(f.max.notes.join(" ")).toMatch(/maximum/);
+    expect(f.net.native).toBe(30000);
+  });
+  it("does not count an amount documented for another level", () => {
+    const awards = linked({ tuition_amount: 10000, amount_levels: ["phd"] });
+    expect(computeFinance(prog(), awards, fx).max.kind).toBe("unknown");
+    expect(computeFinance(prog({ degree_level: "phd" }), awards, fx).max.native).toBe(10000);
+  });
+  it("a non-cap amount with no level restriction still counts", () => {
+    expect(computeFinance(prog(), linked({ tuition_amount: 8000 }), fx).max.native).toBe(8000);
+  });
+  it("uses another award's known amount when a cap is not counted", () => {
+    const awards = [
+      sch({ id: "cap", eligible_programme_ids: ["p1"], tuition_amount: 15000, amount_is_cap: true }),
+      sch({ id: "fixed", eligible_programme_ids: ["p1"], tuition_amount: 3000 }),
+    ];
+    const f = computeFinance(prog(), awards, fx);
+    expect(f.max).toMatchObject({ kind: "amount", native: 3000, awardIds: ["fixed"] });
   });
 });
 

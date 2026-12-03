@@ -1,7 +1,8 @@
 import pytest
 from pydantic import ValidationError
 
-from models import (ChangeEvent, FxSnapshot, Intake, Programme, Source, change_event_id, date_precision)
+from models import (ChangeEvent, FxSnapshot, Intake, Programme, Scholarship, ScholarshipDeadline, Source,
+                    change_event_id, date_precision)
 
 BASE = {
     "id": "nz-x-master-ai-2027", "university": "Mockland University", "country": "NZ",
@@ -114,3 +115,35 @@ def test_other_fees_are_validated_and_unknown_basis_is_allowed():
     assert p.other_fees[0].amount == 104
     with pytest.raises(ValidationError):
         prog(other_fees=[{"label": "x", "amount": -1, "currency": "EUR"}])
+
+
+def test_duration_is_a_single_value_or_a_range_never_both():
+    assert prog(duration_months_min=12, duration_months_max=18).duration_months is None
+    assert prog(duration_months=18).duration_months_min is None
+    for bad in ({"duration_months_min": 12}, {"duration_months_min": 18, "duration_months_max": 12},
+                {"duration_months_min": 12, "duration_months_max": 12},
+                {"duration_months": 18, "duration_months_min": 12, "duration_months_max": 18}):
+        with pytest.raises(ValidationError):
+            prog(**bad)
+
+
+def test_per_credits_basis_needs_its_credit_count_and_nothing_else_has_one():
+    ok = prog(currency="NZD", tuition_raw=31327.2, tuition_basis="per_credits", tuition_basis_credits=120)
+    assert ok.tuition_basis_credits == 120
+    for bad in ({"tuition_basis": "per_credits"}, {"tuition_basis": "per_year", "tuition_basis_credits": 120},
+                {"tuition_basis": "per_credits", "tuition_basis_credits": 0}):
+        with pytest.raises(ValidationError):
+            prog(currency="NZD", tuition_raw=1, **bad)
+
+
+def test_scholarship_cap_levels_and_deadlines():
+    s = Scholarship.model_validate({"id": "s", "name": "S", "amount_is_cap": True, "amount_levels": ["master"],
+                                    "deadlines": [{"date": "2026-10-24", "intake": "S1 2027", "precision": "day"},
+                                                  {"date": "2027-04", "precision": "month"}]})
+    assert s.amount_is_cap and s.amount_levels == ["master"] and s.deadlines[1].intake is None
+    assert Scholarship.model_validate({"id": "s", "name": "S"}).amount_is_cap is False
+    for bad in ({"amount_levels": ["bachelor"]}, {"deadline": "2027-01"},
+                {"deadlines": [{"date": "2027-04", "precision": "day"}]}):
+        with pytest.raises(ValidationError):
+            Scholarship.model_validate({"id": "s", "name": "S", **bad})
+    assert ScholarshipDeadline(date="2027-04-30", precision="day").intake is None

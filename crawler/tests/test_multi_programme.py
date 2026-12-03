@@ -117,10 +117,38 @@ def test_all_rows_failing_rejects_the_source(data):
 
 
 def test_registry_rejects_duplicate_programme_ids(monkeypatch):
-    from adapters import _check_programmes
+    from adapters import _check_lists
 
     twin = SimpleNamespace(SOURCE_ID="s", PROGRAMMES=[entry("a-2027", "x"), entry("a-2027", "y")])
     with pytest.raises(ImportError):
-        _check_programmes("twin", twin)
-    _check_programmes("ok", ADAPTER)
+        _check_lists("twin", twin)
+    _check_lists("ok", ADAPTER)
     assert load_adapters()  # real adapters still load
+
+
+def test_registry_accepts_scholarship_lists_and_rejects_mixing_with_single_row_names():
+    from adapters import _check_lists
+    from facts import ScholarshipEntry, ScholarshipIdentity
+
+    def award(sid):
+        return ScholarshipEntry(ScholarshipIdentity(sid, "Award", "U", "NZ"), ("scholarship",), lambda page: [])
+
+    _check_lists("awards", SimpleNamespace(SOURCE_ID="s", SCHOLARSHIPS=[award("a"), award("b")]))
+    for bad in (SimpleNamespace(SOURCE_ID="s", SCHOLARSHIPS=[award("a"), award("a")]),
+                SimpleNamespace(SOURCE_ID="s", SCHOLARSHIPS=[award("a")], SCHOLARSHIP=object()),
+                SimpleNamespace(SOURCE_ID="s", PROGRAMMES=ADAPTER.PROGRAMMES, SCHOLARSHIPS=[award("rows-2027")],
+                                IDENTITY=object())):
+        with pytest.raises(ImportError):
+            _check_lists("bad", bad)
+
+
+def test_adapter_gaining_a_row_re_extracts_an_unchanged_page(data):
+    first_two = dict(list(ROWS.items())[:2])
+    smaller = SimpleNamespace(SOURCE_ID=SID, PROGRAMMES=[entry(p, label) for p, label in first_two.items()])
+    code, report = run(data, fetcher=FakeFetcher({SID: HTML}), now=NOW, adapters={SID: smaller})
+    assert code == 0, report
+    assert set(tuitions(data)) == set(first_two)
+
+    report = crawl(data, HTML, 1)
+    assert "extraction skipped" not in report
+    assert tuitions(data)["nz-example-master-eng-2027"] == 44250

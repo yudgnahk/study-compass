@@ -1,6 +1,7 @@
 """Polite HTTP fetching: robots.txt, per-domain serialisation, backoff, conditional GET. Never bypasses blocks."""
 
 import asyncio
+import io
 import re
 from collections import defaultdict
 from collections.abc import Awaitable, Callable, Sequence
@@ -10,8 +11,10 @@ from urllib.parse import urlsplit
 from urllib.robotparser import RobotFileParser
 
 import httpx
+from pypdf import PdfReader
+from pypdf.errors import PyPdfError
 
-from models import Source, SourceStatus
+from models import Source, SourceKind, SourceStatus
 
 USER_AGENT = "StudyCompassBot/0.1 (+https://study.codience.tech)"
 ROBOTS_TOKEN = "StudyCompassBot"
@@ -19,6 +22,10 @@ RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
 REMOVED_STATUSES = frozenset({404, 410})
 DENIED_STATUSES = frozenset({401, 403})
 MAX_RETRY_AFTER = 30.0
+PDF_KINDS = frozenset({SourceKind.scholarship, SourceKind.tuition, SourceKind.admission})
+PDF_MAGIC = b"%PDF-"
+HTML_ACCEPT = "text/html,application/xhtml+xml"
+PDF_ACCEPT = f"{HTML_ACCEPT},application/pdf;q=0.9"
 CHALLENGE_RE = re.compile(r"<title>\s*(just a moment|attention required|access denied|verify you are human)", re.I)
 Sleep = Callable[[float], Awaitable[None]]
 
@@ -38,6 +45,7 @@ class FetchConfig:
     domain_delay: float = 2.0
     max_concurrency: int = 4
     max_bytes: int = 5_000_000
+    max_pdf_pages: int = 30
 
 
 @dataclass(frozen=True)
@@ -49,6 +57,7 @@ class FetchResult:
     etag: str | None = None
     last_modified: str | None = None
     error: str | None = None
+    pdf_text: str | None = None  # extracted text when the source is a PDF; html is then None
 
 
 def _failed(source_id: str, error: str, http_status: int | None = None) -> FetchResult:
@@ -98,6 +107,35 @@ async def _robots(client: httpx.AsyncClient, origin: str, cfg: FetchConfig, slee
     return parser
 
 
+def pdf_text(content: bytes, max_pages: int) -> str:
+    """Text of a PDF (pure Python, no rendering); raises ValueError with a short reason."""
+    if not content.startswith(PDF_MAGIC):
+        raise ValueError("not a PDF file")
+    try:
+        reader = PdfReader(io.BytesIO(content))
+        if reader.is_encrypted:
+            raise ValueError("PDF is encrypted")
+        if len(reader.pages) > max_pages:
+            raise ValueError("PDF has too many pages")
+        text = "\n".join(page.extract_text() or "" for page in reader.pages)
+    except (PyPdfError, RecursionError, OSError) as exc:
+        raise ValueError(f"PDF unreadable ({type(exc).__name__})") from exc
+    if not text.strip():
+        raise ValueError("PDF has no extractable text")
+    return text
+
+
+def _classify_pdf(source: Source, resp: httpx.Response, cfg: FetchConfig) -> FetchResult:
+    if source.kind not in PDF_KINDS:
+        return _failed(source.id, "PDF not permitted for this source kind", resp.status_code)
+    try:
+        text = pdf_text(resp.content, cfg.max_pdf_pages)
+    except ValueError as exc:
+        return _failed(source.id, str(exc), resp.status_code)
+    return FetchResult(source.id, FetchStatus.ok, resp.status_code, None, pdf_text=text, etag=resp.headers.get("etag"),
+                       last_modified=resp.headers.get("last-modified"))
+
+
 def _classify(source: Source, resp: httpx.Response, cfg: FetchConfig) -> FetchResult:
     code = resp.status_code
     if code == 304:
@@ -110,7 +148,10 @@ def _classify(source: Source, resp: httpx.Response, cfg: FetchConfig) -> FetchRe
         return _failed(source.id, f"HTTP {code}", code)
     if len(resp.content) > cfg.max_bytes:
         return _failed(source.id, "response too large", code)
-    if "html" not in resp.headers.get("content-type", "text/html").lower():
+    content_type = resp.headers.get("content-type", "text/html").lower()
+    if "application/pdf" in content_type:
+        return _classify_pdf(source, resp, cfg)
+    if "html" not in content_type:
         return _failed(source.id, "not an HTML page", code)
     if CHALLENGE_RE.search(resp.text[:4000]):
         return _failed(source.id, "access challenge page (not bypassed)", code)
@@ -124,7 +165,7 @@ async def _fetch_source(client: httpx.AsyncClient, source: Source, robots: Robot
         return _failed(source.id, "robots.txt unavailable or access denied; not fetched")
     if not robots.can_fetch(ROBOTS_TOKEN, source.url):
         return _failed(source.id, "disallowed by robots.txt")
-    headers: dict[str, str] = {}
+    headers: dict[str, str] = {"Accept": PDF_ACCEPT} if source.kind in PDF_KINDS else {}
     known_good = source.content_hash is not None and source.status == SourceStatus.ok  # recovery needs a full fetch
     if known_good and source.etag:
         headers["If-None-Match"] = source.etag
@@ -144,7 +185,7 @@ async def _fetch_all(sources: Sequence[Source], cfg: FetchConfig, transport: htt
         by_domain[f"{parts.scheme}://{parts.netloc}"].append(source)
     results: dict[str, FetchResult] = {}
     gate = asyncio.Semaphore(cfg.max_concurrency)
-    headers = {"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"}
+    headers = {"User-Agent": USER_AGENT, "Accept": HTML_ACCEPT}
     async with httpx.AsyncClient(headers=headers, timeout=cfg.timeout, follow_redirects=True,
                                  max_redirects=5, transport=transport) as client:
         async def worker(origin: str, group: list[Source]) -> None:

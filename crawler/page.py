@@ -63,3 +63,9 @@ def to_page(source_id: str, url: str, html: str, selector: str | None = None) ->
         raise ExtractionError(f"selector not found: {selector!r}")
     lines = [squash(s) for s in root.get_text("\n").split("\n")]
     return Page(source_id, url, tuple([title, *[line for line in lines if line]]))
+
+
+def text_to_page(source_id: str, url: str, text: str) -> Page:
+    """A PDF's extracted text as a Page: blank lines dropped, whitespace squashed, empty title."""
+    lines = [squash(line) for line in text.split("\n")]
+    return Page(source_id, url, tuple(["", *[line for line in lines if line]]))

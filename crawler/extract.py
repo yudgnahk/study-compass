@@ -1,5 +1,7 @@
 """Runs an adapter on a page and turns its facts into evidence-backed values (SPEC §5, §8)."""
 
+import hashlib
+import inspect
 import re
 from dataclasses import dataclass, replace
 from datetime import datetime
@@ -8,10 +10,10 @@ from types import ModuleType
 from pydantic import ValidationError
 
 from builders import CREDITS_RE, ZERO_TUITION_RE
-from facts import EXCERPT_MAX_WORDS, SCHOLARSHIP_FIELD, ExtractionError, Fact, ProgrammeEntry
+from facts import EXCERPT_MAX_WORDS, SCHOLARSHIP_FIELD, ExtractionError, Fact, ProgrammeEntry, ScholarshipEntry
 from models import CURRENCIES, PERCENT_MAX, FieldEvidence, VerificationStatus
 from page import Page, squash
-from parsing import MONTHS, parse_duration_months
+from parsing import MONTHS, parse_duration_months, parse_duration_range
 
 MAX_TUITION = 1_000_000
 DISCONTINUED_RE = re.compile(r"\b(discontinued|no longer (?:offered|available|accepting applications))\b", re.I)
@@ -31,6 +33,8 @@ def slug(text: str) -> str:
 
 
 def evidence_path(fact: Fact) -> str:
+    if fact.field == "duration_range":
+        return "duration_months"
     if fact.field == "tuition":
         return "tuition_raw"
     if fact.field == "tuition_range":
@@ -38,7 +42,8 @@ def evidence_path(fact: Fact) -> str:
     if fact.field == "other_fee":
         return f"other_fees.{slug(fact.value['label'])}"
     if fact.field == SCHOLARSHIP_FIELD:
-        return f"scholarship.{next(iter(fact.value))}"
+        key = next(iter(fact.value))
+        return f"scholarship.deadlines.{fact.value[key][0]['date']}" if key == "deadlines" else f"scholarship.{key}"
     if fact.field == "intake":
         key = next(k for k in fact.value if k != "id")
         return f"intakes.{fact.value['id']}.{key}"
@@ -57,7 +62,9 @@ def _supports_scholarship(value: dict, text: str) -> bool:
             return False
         if key == "tuition_percent" and f"{item:.10g}" not in text:
             return False
-        if key == "deadline" and not (item[:4] in text and MONTHS[int(item[5:7]) - 1] in text.lower()):
+        if key == "deadlines" and not all(
+            row["date"][:4] in text and MONTHS[int(row["date"][5:7]) - 1] in text.lower() for row in item
+        ):
             return False
     return True
 
@@ -81,6 +88,8 @@ def _supports(fact: Fact) -> bool:
         return _supports_scholarship(value, text)
     if fact.field == "duration_months":
         return parse_duration_months(text) == value
+    if fact.field == "duration_range":
+        return parse_duration_range(text) == (value["duration_months_min"], value["duration_months_max"])
     if fact.field == "credits":
         m = CREDITS_RE.search(text)
         return bool(m) and int(m.group(1) or m.group(2)) == value
@@ -100,7 +109,17 @@ def _sane_scholarship(value: dict) -> bool:
         if key in value and not _sane_amount(value[key], value.get("currency")):
             return False
     percent = value.get("tuition_percent")
+    if "deadlines" in value and not value["deadlines"]:
+        return False
     return bool(value) and (percent is None or 0 < percent <= PERCENT_MAX)
+
+
+def _sane_credits(value: dict) -> bool:
+    """A per_credits fee names a plausible credit count; no other basis carries one."""
+    credits = value.get("tuition_basis_credits")
+    if value["tuition_basis"] == "per_credits":
+        return credits is not None and 0 < credits <= 600
+    return credits is None
 
 
 def _sane(fact: Fact) -> bool:
@@ -108,7 +127,7 @@ def _sane(fact: Fact) -> bool:
     if fact.field == "tuition":
         if value["tuition_raw"] == 0:
             return bool(ZERO_TUITION_RE.search(fact.excerpt))
-        return _sane_amount(value["tuition_raw"], value["currency"])
+        return _sane_amount(value["tuition_raw"], value["currency"]) and _sane_credits(value)
     if fact.field == "tuition_range":
         lo, hi = value["tuition_range_min"], value["tuition_range_max"]
         return _sane_amount(lo, value["currency"]) and _sane_amount(hi, value["currency"]) and lo <= hi
@@ -118,6 +137,8 @@ def _sane(fact: Fact) -> bool:
         return _sane_scholarship(value)
     if fact.field == "duration_months":
         return 0 < value <= 120
+    if fact.field == "duration_range":
+        return 0 < value["duration_months_min"] < value["duration_months_max"] <= 120
     if fact.field == "credits":
         return 0 < value <= 600
     return bool(value)
@@ -157,7 +178,7 @@ def _run(extract, expected, identity, page: Page, retrieved_at: datetime) -> lis
         raise
     except Exception as exc:  # adapters parse untrusted text; any surprise is a rejected extraction
         raise ExtractionError(f"adapter failed: {type(exc).__name__}") from exc
-    missing = sorted(set(expected) - {f.field for f in facts})
+    missing = sorted(set(expected) - {"duration_months" if f.field == "duration_range" else f.field for f in facts})
     if missing:
         raise ExtractionError(f"expected fields missing: {', '.join(missing)}")
     out = []
@@ -189,33 +210,59 @@ def programme_entries(adapter: ModuleType) -> list[ProgrammeEntry]:
     return [ProgrammeEntry(identity, tuple(adapter.EXPECTED), adapter.extract)] if identity else []
 
 
+def scholarship_entries(adapter: ModuleType) -> list[ScholarshipEntry]:
+    """The scholarships an adapter reads: its SCHOLARSHIPS, or the single SCHOLARSHIP."""
+    if hasattr(adapter, "SCHOLARSHIPS"):
+        return list(adapter.SCHOLARSHIPS)
+    identity = getattr(adapter, "SCHOLARSHIP", None)
+    return [ScholarshipEntry(identity, tuple(adapter.EXPECTED), adapter.extract)] if identity else []
+
+
 @dataclass(frozen=True)
 class Extracted:
     programmes: dict[str, list[Evidenced]]  # programme id -> facts
-    scholarship: list[Evidenced]
-    errors: dict[str, str]  # programme id -> why its row was rejected; the other rows are still usable
+    scholarships: dict[str, list[Evidenced]]  # scholarship id -> facts
+    errors: dict[str, str]  # entry id -> why its row was rejected; the other rows are still usable
+
+
+def _extract_rows(adapter: ModuleType, page: Page, retrieved_at: datetime) -> Extracted:
+    programmes: dict[str, list[Evidenced]] = {}
+    scholarships: dict[str, list[Evidenced]] = {}
+    errors: dict[str, str] = {}
+    rows = [(e, programmes) for e in getattr(adapter, "PROGRAMMES", [])]
+    rows += [(e, scholarships) for e in getattr(adapter, "SCHOLARSHIPS", [])]
+    for entry, target in rows:
+        try:
+            target[entry.identity.id] = _run(entry.extract, entry.expected, entry.identity, page, retrieved_at)
+        except ExtractionError as exc:
+            errors[entry.identity.id] = str(exc)
+    if not programmes and not scholarships:
+        raise ExtractionError("; ".join(f"{pid}: {why}" for pid, why in errors.items()) or "no rows")
+    return Extracted(programmes, scholarships, errors)
 
 
 def extract_source(adapter: ModuleType, page: Page, retrieved_at: datetime) -> Extracted:
-    """Raises ExtractionError when nothing is usable; with PROGRAMMES, one bad row never drops the others."""
-    if not hasattr(adapter, "PROGRAMMES"):
-        facts = run_adapter(adapter, page, retrieved_at)
-        rows = [f for f in facts if f.fact.field != SCHOLARSHIP_FIELD]
-        awards = [f for f in facts if f.fact.field == SCHOLARSHIP_FIELD]
-        entries = programme_entries(adapter)
-        return Extracted({entries[0].identity.id: rows} if rows else {}, awards, {})
-    programmes: dict[str, list[Evidenced]] = {}
-    errors: dict[str, str] = {}
-    for entry in adapter.PROGRAMMES:
-        try:
-            programmes[entry.identity.id] = _run(entry.extract, entry.expected, entry.identity, page, retrieved_at)
-        except ExtractionError as exc:
-            errors[entry.identity.id] = str(exc)
-    if not programmes:
-        raise ExtractionError("; ".join(f"{pid}: {why}" for pid, why in errors.items()) or "no programmes")
-    return Extracted(programmes, [], errors)
+    """Raises ExtractionError when nothing is usable; with PROGRAMMES/SCHOLARSHIPS, one bad row never drops the others."""
+    if hasattr(adapter, "PROGRAMMES") or hasattr(adapter, "SCHOLARSHIPS"):
+        return _extract_rows(adapter, page, retrieved_at)
+    facts = run_adapter(adapter, page, retrieved_at)
+    rows = [f for f in facts if f.fact.field != SCHOLARSHIP_FIELD]
+    awards = [f for f in facts if f.fact.field == SCHOLARSHIP_FIELD]
+    programmes = {programme_entries(adapter)[0].identity.id: rows} if rows else {}
+    scholarships = {scholarship_entries(adapter)[0].identity.id: awards} if awards else {}
+    return Extracted(programmes, scholarships, {})
 
 
 def is_discontinued(page: Page) -> bool:
     return any(len(line) <= DISCONTINUED_MAX_LINE and DISCONTINUED_RE.search(line)
                for line in page.lines[:DISCONTINUED_SCAN_LINES])
+
+
+def adapter_fingerprint(adapter: ModuleType) -> str:
+    """Hash of what an adapter reads (rows, expected fields) and, for real modules, its code."""
+    rows = [(repr(e.identity), e.expected) for e in (*programme_entries(adapter), *scholarship_entries(adapter))]
+    try:
+        code = inspect.getsource(adapter)
+    except (TypeError, OSError):
+        code = ""
+    return hashlib.sha256(repr((rows, code)).encode()).hexdigest()[:16]

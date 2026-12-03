@@ -173,6 +173,7 @@
         "per_year",
         "per_semester",
         "per_credit",
+        "per_credits",
         "unknown"
       ],
       "title": "TuitionBasis",
@@ -254,6 +255,32 @@
       ],
       "default": null,
       "title": "Duration Months"
+    },
+    "duration_months_max": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Duration Months Max"
+    },
+    "duration_months_min": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Duration Months Min"
     },
     "evidence": {
       "default": [],
@@ -338,6 +365,19 @@
         }
       ],
       "default": null
+    },
+    "tuition_basis_credits": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tuition Basis Credits"
     },
     "tuition_note": {
       "anyOf": [

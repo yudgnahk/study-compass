@@ -1,4 +1,4 @@
-import type { PartialDate, VerificationStatus } from "./types";
+import type { PartialDate, Programme, Scholarship, ScholarshipDeadline, VerificationStatus } from "./types";
 
 export const DASH = "—";
 
@@ -32,6 +32,21 @@ export function formatDuration(months: number | null): string {
   return `${months} mo`;
 }
 
+export interface DurationView {
+  months: number | null;
+  min: number | null;
+  max: number | null;
+}
+
+/** A range is shown as a range ("12–18 mo"); a single value as before; never one bound alone. */
+export function formatDurationView(d: DurationView): string {
+  if (d.min !== null && d.max !== null) {
+    if (d.min % 12 === 0 && d.max % 12 === 0) return `${d.min / 12}–${d.max / 12} yr`;
+    return `${d.min}–${d.max} mo`;
+  }
+  return formatDuration(d.months);
+}
+
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** Keeps the stored precision: YYYY-MM never gains an invented day. */
@@ -51,3 +66,28 @@ export const STATUS_LABEL: Record<VerificationStatus, string> = {
 };
 
 export const LEVEL_LABEL = { master: "Master", phd: "PhD" } as const;
+
+/** "24 Oct 2026 (Semester 1 2027)"; the stored precision is kept. */
+export function formatDeadline(d: ScholarshipDeadline): string {
+  const date = formatPartialDate(d.date);
+  return d.intake ? `${date} (${d.intake})` : date;
+}
+
+export function formatBasis(basis: Programme["tuition_basis"], credits: number | null): string {
+  if (basis === "per_credits") return credits === null ? "per credit block" : `per ${credits} credits`;
+  const labels = {
+    full_programme: "full programme",
+    per_year: "per year",
+    per_semester: "per semester",
+    per_credit: "per credit",
+    unknown: "basis not stated",
+  } as const;
+  return basis === null ? "basis not stated" : labels[basis];
+}
+
+/** A tuition amount as stated, with "up to" when it is a cap and the levels it is documented for. */
+export function formatTuitionAward(s: Pick<Scholarship, "tuition_amount" | "currency" | "amount_is_cap" | "amount_levels">): string | null {
+  if (s.tuition_amount === null) return null;
+  const levels = s.amount_levels === null ? "" : ` (${s.amount_levels.map((l) => LEVEL_LABEL[l]).join(", ")} level)`;
+  return `${s.amount_is_cap ? "up to " : ""}${formatMoney(s.tuition_amount, s.currency)}${levels}`;
+}

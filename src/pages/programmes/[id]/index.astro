@@ -2,7 +2,7 @@
 import Layout from "../../../layouts/Layout.astro";
 import { loadFx, loadProgrammes, loadScholarships, loadSources } from "../../../lib/data";
 import { computeFinance, DEFAULT_AUDIENCE, isStackable } from "../../../lib/finance";
-import { DASH, LEVEL_LABEL, STATUS_LABEL, feeYearLabel, formatDuration, formatMoney, formatPartialDate, formatRange, formatVnd } from "../../../lib/format";
+import { DASH, LEVEL_LABEL, STATUS_LABEL, feeYearLabel, formatBasis, formatDeadline, formatDurationView, formatMoney, formatPartialDate, formatRange, formatTuitionAward, formatVnd } from "../../../lib/format";
 import type { Programme } from "../../../lib/types";
 
 export function getStaticPaths() {
@@ -18,7 +18,9 @@ const sources = new Map(loadSources().map((s) => [s.id, s]));
 const linked = allSch.filter((s) => p.scholarship_ids.includes(s.id) || s.eligible_programme_ids.includes(p.id));
 const used = new Set(f.max.awardIds);
 const rate = p.currency ? fx.rates[p.currency] : undefined;
-const BASIS: Record<string, string> = { full_programme: "full programme", per_year: "per year", per_semester: "per semester", per_credit: "per credit", unknown: "basis not stated" };
+const basis = formatBasis(p.tuition_basis, p.tuition_basis_credits);
+const duration = { months: p.duration_months, min: p.duration_months_min, max: p.duration_months_max };
+const durationMonths = duration.min !== null && duration.max !== null ? `${duration.min}–${duration.max} months` : duration.months !== null ? `${duration.months} months` : null;
 const feeYear = feeYearLabel(p.tuition_academic_year, p.academic_year);
 const hasRange = p.tuition_range_min !== null && p.tuition_range_max !== null;
 const nat = (s: (typeof linked)[number]) => {
@@ -49,7 +51,7 @@ const nat = (s: (typeof linked)[number]) => {
       <dl class="mt-2 grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-sm">
         <dt class="text-slate-500">Subjects</dt><dd>{p.subjects.join(", ") || DASH}</dd>
         <dt class="text-slate-500">Academic year</dt><dd>{p.academic_year}</dd>
-        <dt class="text-slate-500">Duration</dt><dd>{formatDuration(p.duration_months)}{p.duration_months !== null && ` (${p.duration_months} months)`}</dd>
+        <dt class="text-slate-500">Duration</dt><dd>{formatDurationView(duration)}{durationMonths && formatDurationView(duration) !== durationMonths && ` (${durationMonths})`}</dd>
         <dt class="text-slate-500">Credits</dt><dd>{p.credits ?? DASH}</dd>
         <dt class="text-slate-500">Tuition status</dt><dd>{STATUS_LABEL[p.tuition_status]}</dd>
         <dt class="text-slate-500">Fee year</dt>
@@ -85,10 +87,11 @@ const nat = (s: (typeof linked)[number]) => {
       <li>
         <p class="font-medium">1. Raw tuition: {formatMoney(f.raw.native, f.raw.currency)} <span class="font-normal text-slate-500">{f.raw.vnd !== null && formatVnd(f.raw.vnd)}</span></p>
         <p class="text-slate-600">
-          Listed as {hasRange ? `a range of ${formatRange(p.tuition_range_min!, p.tuition_range_max!, p.currency)} (${p.tuition_basis ? BASIS[p.tuition_basis] : "basis not stated"}), not used in calculations` : p.tuition_raw === null ? "unknown" : p.tuition_raw === 0 ? "confirmed zero tuition" : `${formatMoney(p.tuition_raw, p.currency)} (${p.tuition_basis ? BASIS[p.tuition_basis] : "basis not stated"})`}.
+          Listed as {hasRange ? `a range of ${formatRange(p.tuition_range_min!, p.tuition_range_max!, p.currency)} (${basis}), not used in calculations` : p.tuition_raw === null ? "unknown" : p.tuition_raw === 0 ? "confirmed zero tuition" : `${formatMoney(p.tuition_raw, p.currency)} (${basis})`}.
           {feeYear && ` This is the ${feeYear.label}${feeYear.previous ? " (previous-year fee)" : ""}.`}
           {p.tuition_note && ` ${p.tuition_note}.`}
           {p.tuition_basis === "unknown" && " The basis is not stated, so it is not annualised or converted."}
+          {p.tuition_basis === "per_credits" && f.raw.native === null && " The programme credits are not stated, so the fee is not scaled to a total."}
           {f.raw.assumption && ` Estimate: ${f.raw.assumption}.`}
           {f.raw.native === null && " The total cannot be computed, so it stays unknown rather than zero."}
           {" "}Excludes living costs and administrative fees.
@@ -151,13 +154,14 @@ const nat = (s: (typeof linked)[number]) => {
             <p class="text-slate-600">
               {s.award_type.replace(/_/g, " ")}
               {s.tuition_percent !== null && ` · ${s.tuition_percent}%`}
-              {s.tuition_amount !== null && ` · ${formatMoney(s.tuition_amount, s.currency)}`}
+              {s.tuition_amount !== null && ` · ${formatTuitionAward(s)}`}
               {s.stipend_amount !== null && ` · stipend ${formatMoney(s.stipend_amount, s.currency)}`}
               {" · "}{nat(s)}
               {isStackable(s.stacking_allowed) ? " · stackable" : ""}
             </p>
             {s.eligibility_text && <p class="text-slate-600">{s.eligibility_text}</p>}
             {s.renewal_conditions && <p class="text-slate-600">Renewal: {s.renewal_conditions}</p>}
+            {s.deadlines.length > 0 && <p class="text-slate-600">Deadlines: {s.deadlines.map(formatDeadline).join("; ")}</p>}
           </li>
         ))}
       </ul>

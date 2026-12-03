@@ -7,8 +7,8 @@ import pytest
 from extract import run_adapter
 from facts import ExtractionError, Fact, Identity
 from page import to_page
-from parsing import (academic_year_of, parse_date, parse_duration_months, parse_eu_amount, parse_money,
-                     parse_us_date)
+from parsing import (academic_year_of, countries_in, parse_date, parse_duration_months, parse_duration_range,
+                     parse_eu_amount, parse_money, parse_us_date)
 
 NOW = datetime(2026, 12, 3, tzinfo=UTC)
 
@@ -42,6 +42,26 @@ def test_parse_date_keeps_precision(text, expected):
 ])
 def test_parse_duration(text, months):
     assert parse_duration_months(text) == months
+
+
+@pytest.mark.parametrize("text,bounds", [
+    ("12-18 months", (12, 18)), ("12–18 months full-time", (12, 18)), ("13 – 18 months", (13, 18)),
+    ("1-2 years", (12, 24)), ("1 to 2 years", (12, 24)), ("6 months - 2 years", (6, 24)),
+    ("18 months", None), ("2027 - 18 months", None), ("1.5-2 years", (18, 24)), ("varies", None),
+])
+def test_parse_duration_range(text, bounds):
+    assert parse_duration_range(text) == bounds
+
+
+@pytest.mark.parametrize("text", ["12-18 months", "1-2 years", "12 to 18 months full-time"])
+def test_a_range_is_never_one_duration(text):
+    assert parse_duration_months(text) is None
+
+
+def test_countries_in_maps_names_to_sorted_iso_codes():
+    text = "Burma, Cambodia, Myanmar, Timor Leste, or Vietnam; also Narnia"
+    assert countries_in(text) == ["KH", "MM", "TL", "VN"]
+    assert countries_in("nowhere") == []
 
 
 @pytest.mark.parametrize("text,amount", [
@@ -162,4 +182,19 @@ def test_every_registered_adapter_has_a_registry_source_and_test_fixture():
 
     for sid, module in load_adapters().items():
         assert sid in REGISTRY, sid
-        assert (FIXTURES / f"{module.__name__.rsplit('.', 1)[1]}.html").exists(), sid
+        name = module.__name__.rsplit(".", 1)[1]
+        assert (FIXTURES / f"{name}.html").exists() or (FIXTURES / f"{name}.txt").exists(), sid
+
+
+def test_per_credits_fee_carries_its_credit_count_and_nothing_else_does():
+    from builders import tuition_fact
+
+    page = to_page("src", "https://example.test", "<html><head><title>T</title></head><body><p>NZ$31,327.20</p></body></html>")
+    i = page.index("31,327")
+    fact = tuition_fact(page, i, basis="per_credits", credits=120, year="2027")
+    assert fact.value == {"tuition_raw": 31327.2, "currency": "NZD", "tuition_basis": "per_credits",
+                          "tuition_basis_credits": 120}
+    assert "tuition_basis_credits" not in tuition_fact(page, i, basis="per_year", year="2027").value
+    for kwargs in ({"basis": "per_credits"}, {"basis": "per_year", "credits": 120}):
+        with pytest.raises(ExtractionError):
+            tuition_fact(page, i, year="2027", **kwargs)

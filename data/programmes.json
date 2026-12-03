@@ -7,12 +7,14 @@
     "currency": "AUD",
     "degree_level": "master",
     "duration_months": 24,
+    "duration_months_max": null,
+    "duration_months_min": null,
     "evidence": [
       {
         "academic_year": null,
         "excerpt": "2 year(s) full-time",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-au-adelaide-maiml-programme",
         "verification_status": "unverified"
       },
@@ -20,7 +22,7 @@
         "academic_year": null,
         "excerpt": "February, July",
         "field_path": "intakes.au-adelaide-master-aiml-2027-feb.start_date",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-au-adelaide-maiml-programme",
         "verification_status": "unverified"
       },
@@ -28,7 +30,7 @@
         "academic_year": null,
         "excerpt": "February, July",
         "field_path": "intakes.au-adelaide-master-aiml-2027-jul.start_date",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-au-adelaide-maiml-programme",
         "verification_status": "unverified"
       },
@@ -36,7 +38,7 @@
         "academic_year": null,
         "excerpt": "Study Master of Artificial Intelligence and Machine Learning at Adelaide University - Information for International students | Adelaide University",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-au-adelaide-maiml-programme",
         "verification_status": "unverified"
       },
@@ -44,7 +46,7 @@
         "academic_year": "2027",
         "excerpt": "Fees are subject to change annually. Fees are based on the total number of units studied in this program on a full-time annual basis. $57,100",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-au-adelaide-maiml-programme",
         "verification_status": "unverified"
       }
@@ -80,6 +82,7 @@
     ],
     "tuition_academic_year": "2027",
     "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
     "tuition_note": null,
     "tuition_range_max": null,
     "tuition_range_min": null,
@@ -96,12 +99,14 @@
     "currency": "AUD",
     "degree_level": "master",
     "duration_months": 24,
+    "duration_months_max": null,
+    "duration_months_min": null,
     "evidence": [
       {
         "academic_year": "2027",
         "excerpt": "2 year full-time",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-au-anu-mmlcv-programme",
         "verification_status": "verified"
       },
@@ -109,7 +114,7 @@
         "academic_year": "2027",
         "excerpt": "Master of Machine Learning and Computer Vision - ANU",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-au-anu-mmlcv-programme",
         "verification_status": "verified"
       },
@@ -117,7 +122,7 @@
         "academic_year": "2027",
         "excerpt": "Annual indicative fee for international students $57,640.00",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-au-anu-mmlcv-programme",
         "verification_status": "unverified"
       }
@@ -136,13 +141,14 @@
     ],
     "tuition_academic_year": "2027",
     "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
     "tuition_note": null,
     "tuition_range_max": null,
     "tuition_range_min": null,
     "tuition_raw": 57640,
     "tuition_status": "unverified",
     "university": "Australian National University",
-    "verified_at": "2026-12-03T11:16:07Z"
+    "verified_at": "2026-12-03T12:16:01Z"
   },
   {
     "academic_year": "2026",
@@ -152,12 +158,14 @@
     "currency": "AUD",
     "degree_level": "master",
     "duration_months": 24,
+    "duration_months_max": null,
+    "duration_months_min": null,
     "evidence": [
       {
         "academic_year": null,
         "excerpt": "2 Year(s)",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-au-unsw-mit-programme",
         "verification_status": "unverified"
       },
@@ -165,7 +173,7 @@
         "academic_year": null,
         "excerpt": "Master of Information Technology",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-au-unsw-mit-programme",
         "verification_status": "unverified"
       },
@@ -173,7 +181,7 @@
         "academic_year": "2026",
         "excerpt": "2026 Indicative full fee to complete degree $130,500*",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-au-unsw-mit-programme",
         "verification_status": "unverified"
       }
@@ -191,6 +199,7 @@
     ],
     "tuition_academic_year": "2026",
     "tuition_basis": "full_programme",
+    "tuition_basis_credits": null,
     "tuition_note": null,
     "tuition_range_max": null,
     "tuition_range_min": null,
@@ -207,12 +216,14 @@
     "currency": "EUR",
     "degree_level": "master",
     "duration_months": null,
+    "duration_months_max": null,
+    "duration_months_min": null,
     "evidence": [
       {
         "academic_year": "2027",
         "excerpt": "for the academic year 2027-2028: for non-EEA-citizens: before March 1, 2027",
         "field_path": "intakes.be-kuleuven-master-ai-2027-main.application_deadline",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-be-kuleuven-mai-application",
         "verification_status": "verified"
       },
@@ -220,7 +231,7 @@
         "academic_year": "2027",
         "excerpt": "Eligible programme(s) Advanced Master of Artificial Intelligence",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-be-kuleuven-mai-fee-waiver",
         "verification_status": "verified"
       },
@@ -228,7 +239,7 @@
         "academic_year": "2026",
         "excerpt": "For all the other admitted students : 9.493,92 euro.",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-be-kuleuven-mai-application",
         "verification_status": "unverified"
       }
@@ -256,13 +267,14 @@
     ],
     "tuition_academic_year": "2026",
     "tuition_basis": "unknown",
+    "tuition_basis_credits": null,
     "tuition_note": null,
     "tuition_range_max": null,
     "tuition_range_min": null,
     "tuition_raw": 9493.92,
     "tuition_status": "unverified",
     "university": "KU Leuven",
-    "verified_at": "2026-12-03T11:16:07Z"
+    "verified_at": "2026-12-03T12:16:01Z"
   },
   {
     "academic_year": "2027",
@@ -272,12 +284,14 @@
     "currency": "EUR",
     "degree_level": "master",
     "duration_months": 24,
+    "duration_months_max": null,
+    "duration_months_min": null,
     "evidence": [
       {
         "academic_year": null,
         "excerpt": "ECTS credits : approx. 120",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-de-mannheim-mmds-programme",
         "verification_status": "unverified"
       },
@@ -285,7 +299,7 @@
         "academic_year": null,
         "excerpt": "Standard period of study : 4 semesters (2 years)",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-de-mannheim-mmds-programme",
         "verification_status": "unverified"
       },
@@ -293,7 +307,7 @@
         "academic_year": null,
         "excerpt": "Mannheim Master in Data Science (taught in English) 1 April – 15 May 15 October – 15 November",
         "field_path": "intakes.de-mannheim-master-ds-2027-fall.application_deadline",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-de-mannheim-application-deadlines",
         "verification_status": "unverified"
       },
@@ -301,7 +315,7 @@
         "academic_year": null,
         "excerpt": "Mannheim Master in Data Science (taught in English) 1 April – 15 May 15 October – 15 November",
         "field_path": "intakes.de-mannheim-master-ds-2027-spring.application_deadline",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-de-mannheim-application-deadlines",
         "verification_status": "unverified"
       },
@@ -309,7 +323,7 @@
         "academic_year": null,
         "excerpt": "Mannheim Master in Data Science (taught in English) 1 April – 15 May 15 October – 15 November",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-de-mannheim-application-deadlines",
         "verification_status": "unverified"
       },
@@ -317,7 +331,7 @@
         "academic_year": null,
         "excerpt": "Mannheim Master in Data Science | University of Mannheim",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-de-mannheim-mmds-programme",
         "verification_status": "unverified"
       },
@@ -325,7 +339,7 @@
         "academic_year": null,
         "excerpt": "education institution in Baden-Württemberg are obliged to pay tuition fees for international students in the amount of 1,500 euros per semester, in addition to the",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-de-mannheim-tuition-international",
         "verification_status": "unverified"
       }
@@ -362,6 +376,7 @@
     ],
     "tuition_academic_year": null,
     "tuition_basis": "per_semester",
+    "tuition_basis_credits": null,
     "tuition_note": null,
     "tuition_range_max": null,
     "tuition_range_min": null,
@@ -378,12 +393,14 @@
     "currency": null,
     "degree_level": "master",
     "duration_months": 24,
+    "duration_months_max": null,
+    "duration_months_min": null,
     "evidence": [
       {
         "academic_year": null,
         "excerpt": "Credits: 120 ECTS",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-de-tum-informatics-programme",
         "verification_status": "unverified"
       },
@@ -391,7 +408,7 @@
         "academic_year": null,
         "excerpt": "Standard Duration of Studies : 4 semesters",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-de-tum-informatics-programme",
         "verification_status": "unverified"
       },
@@ -399,7 +416,7 @@
         "academic_year": null,
         "excerpt": "Master Informatics Interdisciplinary Project Curriculum",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-de-tum-informatics-programme",
         "verification_status": "unverified"
       }
@@ -417,6 +434,7 @@
     ],
     "tuition_academic_year": null,
     "tuition_basis": null,
+    "tuition_basis_credits": null,
     "tuition_note": null,
     "tuition_range_max": null,
     "tuition_range_min": null,
@@ -433,12 +451,14 @@
     "currency": null,
     "degree_level": "phd",
     "duration_months": null,
+    "duration_months_max": null,
+    "duration_months_min": null,
     "evidence": [
       {
         "academic_year": null,
         "excerpt": "Aalto Doctoral Programme in Science (SCI) continuous within a month (excluding July)",
         "field_path": "intakes.fi-aalto-phd-general-2027-rolling.status",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-fi-aalto-doctoral-how-to-apply",
         "verification_status": "unverified"
       },
@@ -446,7 +466,7 @@
         "academic_year": null,
         "excerpt": "Aalto Doctoral Programme in Science (SCI)",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-fi-aalto-doctoral-how-to-apply",
         "verification_status": "unverified"
       },
@@ -454,7 +474,7 @@
         "academic_year": null,
         "excerpt": "Aalto University doctoral studies are free of tuition fees. Aalto University does not charge fees for enrollment to the University. Doctoral students are welcome to",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-fi-aalto-doctoral-how-to-apply",
         "verification_status": "verified"
       }
@@ -481,13 +501,14 @@
     ],
     "tuition_academic_year": null,
     "tuition_basis": null,
+    "tuition_basis_credits": null,
     "tuition_note": null,
     "tuition_range_max": null,
     "tuition_range_min": null,
     "tuition_raw": 0,
     "tuition_status": "verified",
     "university": "Aalto University",
-    "verified_at": "2026-12-03T11:16:07Z"
+    "verified_at": "2026-12-03T12:16:01Z"
   },
   {
     "academic_year": "2027",
@@ -497,12 +518,14 @@
     "currency": "EUR",
     "degree_level": "master",
     "duration_months": 12,
+    "duration_months_max": null,
+    "duration_months_min": null,
     "evidence": [
       {
         "academic_year": null,
         "excerpt": "Across 90 credits, you will explore data analysis, visualisation, predictive modelling, forecasting and optimisation alongside business strategy, design thinking, sustainability and the responsible use of",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-ie-ucc-business-analytics-programme",
         "verification_status": "unverified"
       },
@@ -510,7 +533,7 @@
         "academic_year": "2027",
         "excerpt": "12 Months Full-time",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-ie-ucc-business-analytics-programme",
         "verification_status": "verified"
       },
@@ -518,7 +541,7 @@
         "academic_year": "2027",
         "excerpt": "Start Date 6 September 2027",
         "field_path": "intakes.ie-ucc-master-business-analytics-2027-sep.start_date",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-ie-ucc-business-analytics-programme",
         "verification_status": "verified"
       },
@@ -526,7 +549,7 @@
         "academic_year": "2027",
         "excerpt": "Closing Date Rolling deadline. Open until all places have been filled. Early application is advised.",
         "field_path": "intakes.ie-ucc-master-business-analytics-2027-sep.status",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-ie-ucc-business-analytics-programme",
         "verification_status": "verified"
       },
@@ -534,7 +557,7 @@
         "academic_year": null,
         "excerpt": "Business Analytics MSc | University College Cork | UCC | Ireland | Postgraduate Degree | Courses",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-ie-ucc-business-analytics-programme",
         "verification_status": "unverified"
       },
@@ -542,7 +565,7 @@
         "academic_year": "2027",
         "excerpt": "Non-EU Fees €23,314",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-ie-ucc-business-analytics-programme",
         "verification_status": "unverified"
       }
@@ -569,13 +592,14 @@
     ],
     "tuition_academic_year": "2027",
     "tuition_basis": "full_programme",
+    "tuition_basis_credits": null,
     "tuition_note": null,
     "tuition_range_max": null,
     "tuition_range_min": null,
     "tuition_raw": 23314,
     "tuition_status": "unverified",
     "university": "University College Cork",
-    "verified_at": "2026-12-03T10:49:44Z"
+    "verified_at": "2026-12-03T12:16:01Z"
   },
   {
     "academic_year": "2027",
@@ -585,12 +609,14 @@
     "currency": "EUR",
     "degree_level": "master",
     "duration_months": 12,
+    "duration_months_max": null,
+    "duration_months_min": null,
     "evidence": [
       {
         "academic_year": null,
         "excerpt": "Students must attain 90 credits through a combination of:",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-ie-ucc-computing-science-programme",
         "verification_status": "unverified"
       },
@@ -598,7 +624,7 @@
         "academic_year": "2027",
         "excerpt": "1 Year Full-time",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-ie-ucc-computing-science-programme",
         "verification_status": "verified"
       },
@@ -606,7 +632,7 @@
         "academic_year": "2027",
         "excerpt": "Start Date 6 September 2027",
         "field_path": "intakes.ie-ucc-master-cs-2027-sep.start_date",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-ie-ucc-computing-science-programme",
         "verification_status": "verified"
       },
@@ -614,7 +640,7 @@
         "academic_year": "2027",
         "excerpt": "Closing Date Rolling deadline. Open until all places have been filled. Early application is advised.",
         "field_path": "intakes.ie-ucc-master-cs-2027-sep.status",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-ie-ucc-computing-science-programme",
         "verification_status": "verified"
       },
@@ -622,7 +648,7 @@
         "academic_year": null,
         "excerpt": "Computing Science MSc | University College Cork | UCC | Ireland | Postgraduate Degree | Courses",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-ie-ucc-computing-science-programme",
         "verification_status": "unverified"
       },
@@ -630,7 +656,7 @@
         "academic_year": "2027",
         "excerpt": "Non-EU Fees €29,614",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-ie-ucc-computing-science-programme",
         "verification_status": "unverified"
       }
@@ -657,13 +683,14 @@
     ],
     "tuition_academic_year": "2027",
     "tuition_basis": "full_programme",
+    "tuition_basis_credits": null,
     "tuition_note": null,
     "tuition_range_max": null,
     "tuition_range_min": null,
     "tuition_raw": 29614,
     "tuition_status": "unverified",
     "university": "University College Cork",
-    "verified_at": "2026-12-03T11:16:07Z"
+    "verified_at": "2026-12-03T12:16:01Z"
   },
   {
     "academic_year": "2027",
@@ -673,12 +700,14 @@
     "currency": "EUR",
     "degree_level": "master",
     "duration_months": 12,
+    "duration_months_max": null,
+    "duration_months_min": null,
     "evidence": [
       {
         "academic_year": null,
         "excerpt": "(90 credits)",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-ie-ucd-business-analytics-ai-programme",
         "verification_status": "unverified"
       },
@@ -686,7 +715,7 @@
         "academic_year": null,
         "excerpt": "1 Year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-ie-ucd-business-analytics-ai-programme",
         "verification_status": "unverified"
       },
@@ -694,7 +723,7 @@
         "academic_year": null,
         "excerpt": "Business Analytics & AI (MSc)",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-ie-ucd-business-analytics-ai-programme",
         "verification_status": "unverified"
       },
@@ -702,7 +731,7 @@
         "academic_year": null,
         "excerpt": "MSc Business Analytics & AI (B857) Full Time EU Year 1 - € 17755 nonEU Year 1 - € 26710",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-ie-ucd-business-analytics-ai-programme",
         "verification_status": "unverified"
       }
@@ -721,6 +750,7 @@
     ],
     "tuition_academic_year": null,
     "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
     "tuition_note": null,
     "tuition_range_max": null,
     "tuition_range_min": null,
@@ -737,6 +767,8 @@
     "currency": "EUR",
     "degree_level": "master",
     "duration_months": null,
+    "duration_months_max": null,
+    "duration_months_min": null,
     "evidence": [
       {
         "academic_year": "2026",
@@ -782,6 +814,7 @@
     ],
     "tuition_academic_year": "2026",
     "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
     "tuition_note": null,
     "tuition_range_max": null,
     "tuition_range_min": null,
@@ -798,12 +831,14 @@
     "currency": "EUR",
     "degree_level": "master",
     "duration_months": null,
+    "duration_months_max": null,
+    "duration_months_min": null,
     "evidence": [
       {
         "academic_year": "2027",
         "excerpt": "September 2027 intake (1st semester) - General call",
         "field_path": "intakes.it-polimi-master-general-2027-sep.start_date",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-it-polimi-lm-deadlines",
         "verification_status": "verified"
       },
@@ -811,7 +846,7 @@
         "academic_year": null,
         "excerpt": "Admission to laurea magistrale",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-it-polimi-lm-deadlines",
         "verification_status": "unverified"
       },
@@ -819,7 +854,7 @@
         "academic_year": null,
         "excerpt": "Laurea, Laurea Magistrale and Single-cycle programmes - polimi",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T11:17:24Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-it-polimi-lm-fees",
         "verification_status": "unverified"
       },
@@ -827,7 +862,7 @@
         "academic_year": null,
         "excerpt": "in Master’s degree programmes with a first-level qualification obtained abroad, who have not been awarded a scholarship by Politecnico di Milano or by other institutions.",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-03T11:17:24Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-it-polimi-lm-fees",
         "verification_status": "verified"
       },
@@ -835,7 +870,7 @@
         "academic_year": "2026",
         "excerpt": "; for a higher-value ISEE, the amount gradually increases up to a maximum of € 3,943.04",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T11:17:24Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-it-polimi-lm-fees",
         "verification_status": "verified"
       }
@@ -863,13 +898,14 @@
     ],
     "tuition_academic_year": "2026",
     "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
     "tuition_note": "Maximum band: charged automatically to international students with a foreign first-level degree and no scholarship",
     "tuition_range_max": null,
     "tuition_range_min": null,
     "tuition_raw": 3943.04,
     "tuition_status": "verified",
     "university": "Politecnico di Milano",
-    "verified_at": "2026-12-03T11:17:24Z"
+    "verified_at": "2026-12-03T12:16:01Z"
   },
   {
     "academic_year": "2027",
@@ -879,12 +915,14 @@
     "currency": "EUR",
     "degree_level": "master",
     "duration_months": 24,
+    "duration_months_max": null,
+    "duration_months_min": null,
     "evidence": [
       {
         "academic_year": null,
         "excerpt": "24 months (120 EC)",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nl-rug-cs-programme",
         "verification_status": "unverified"
       },
@@ -892,7 +930,7 @@
         "academic_year": null,
         "excerpt": "24 months (120 EC)",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nl-rug-cs-programme",
         "verification_status": "unverified"
       },
@@ -900,7 +938,7 @@
         "academic_year": "2027",
         "excerpt": "non-EU/EEA students 01 May 2027 01 September 2027",
         "field_path": "intakes.nl-rug-master-cs-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nl-rug-cs-programme",
         "verification_status": "verified"
       },
@@ -908,7 +946,7 @@
         "academic_year": "2027",
         "excerpt": "non-EU/EEA students 01 May 2027 01 September 2027",
         "field_path": "intakes.nl-rug-master-cs-2027-sep.start_date",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nl-rug-cs-programme",
         "verification_status": "verified"
       },
@@ -916,7 +954,7 @@
         "academic_year": null,
         "excerpt": "MSc in Computing Science",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nl-rug-cs-programme",
         "verification_status": "unverified"
       },
@@ -924,7 +962,7 @@
         "academic_year": "2027",
         "excerpt": "non-EU/EEA 2027-2028 € 24900 full-time",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nl-rug-cs-programme",
         "verification_status": "unverified"
       }
@@ -951,13 +989,14 @@
     ],
     "tuition_academic_year": "2027",
     "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
     "tuition_note": null,
     "tuition_range_max": null,
     "tuition_range_min": null,
     "tuition_raw": 24900,
     "tuition_status": "unverified",
     "university": "University of Groningen",
-    "verified_at": "2026-12-03T10:49:44Z"
+    "verified_at": "2026-12-03T12:16:01Z"
   },
   {
     "academic_year": "2027",
@@ -967,12 +1006,14 @@
     "currency": "EUR",
     "degree_level": "phd",
     "duration_months": null,
+    "duration_months_max": null,
+    "duration_months_min": null,
     "evidence": [
       {
         "academic_year": null,
         "excerpt": "PhD Programme Learn more about the PhD Programme at TU Delft.",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nl-tudelft-phd-fees-funding",
         "verification_status": "unverified"
       },
@@ -980,7 +1021,7 @@
         "academic_year": null,
         "excerpt": "to the cost of supporting and training you as a PhD candidate, and use general campus facilities: 11,000 euros per PhD programme at TU Delft.",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nl-tudelft-phd-fees-funding",
         "verification_status": "unverified"
       }
@@ -998,6 +1039,7 @@
     ],
     "tuition_academic_year": null,
     "tuition_basis": "full_programme",
+    "tuition_basis_credits": null,
     "tuition_note": null,
     "tuition_range_max": null,
     "tuition_range_min": null,
@@ -1014,12 +1056,14 @@
     "currency": "NZD",
     "degree_level": "master",
     "duration_months": 15,
+    "duration_months_max": null,
+    "duration_months_min": null,
     "evidence": [
       {
         "academic_year": null,
         "excerpt": "180 points: Taught masters",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-auckland-mbusan-programme",
         "verification_status": "unverified"
       },
@@ -1027,7 +1071,7 @@
         "academic_year": null,
         "excerpt": "Full-time: 15 months",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-auckland-mbusan-programme",
         "verification_status": "unverified"
       },
@@ -1035,7 +1079,7 @@
         "academic_year": "2027",
         "excerpt": "Quarter Two 2027 Domestic 1 March 2027 International 1 February 2027",
         "field_path": "intakes.nz-auckland-master-ba-2027-q2.application_deadline",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-auckland-mbusan-programme",
         "verification_status": "verified"
       },
@@ -1043,7 +1087,7 @@
         "academic_year": "2027",
         "excerpt": "2027 Quarter Two – 12 April",
         "field_path": "intakes.nz-auckland-master-ba-2027-q2.start_date",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-auckland-mbusan-programme",
         "verification_status": "verified"
       },
@@ -1051,7 +1095,7 @@
         "academic_year": "2027",
         "excerpt": "Quarter Four 2027 Domestic 1 August 2027 International 1 July 2027",
         "field_path": "intakes.nz-auckland-master-ba-2027-q4.application_deadline",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-auckland-mbusan-programme",
         "verification_status": "verified"
       },
@@ -1059,7 +1103,7 @@
         "academic_year": "2027",
         "excerpt": "2027 Quarter Four – 27 September",
         "field_path": "intakes.nz-auckland-master-ba-2027-q4.start_date",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-auckland-mbusan-programme",
         "verification_status": "verified"
       },
@@ -1067,7 +1111,7 @@
         "academic_year": null,
         "excerpt": "Master of Business Analytics – University of Auckland",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-auckland-mbusan-programme",
         "verification_status": "unverified"
       },
@@ -1075,7 +1119,7 @@
         "academic_year": "2027",
         "excerpt": "2027 fees The estimated programme fees for the full 180-point programme are: Domestic students: NZ$35,599.28 International students: NZ$81,989.80",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-auckland-mbusan-programme",
         "verification_status": "verified"
       }
@@ -1110,13 +1154,14 @@
     ],
     "tuition_academic_year": "2027",
     "tuition_basis": "full_programme",
+    "tuition_basis_credits": null,
     "tuition_note": null,
     "tuition_range_max": null,
     "tuition_range_min": null,
     "tuition_raw": 81989.8,
     "tuition_status": "verified",
     "university": "University of Auckland",
-    "verified_at": "2026-12-03T11:16:07Z"
+    "verified_at": "2026-12-03T12:16:01Z"
   },
   {
     "academic_year": "2027",
@@ -1126,12 +1171,14 @@
     "currency": "NZD",
     "degree_level": "master",
     "duration_months": null,
+    "duration_months_max": null,
+    "duration_months_min": null,
     "evidence": [
       {
         "academic_year": "2027",
         "excerpt": "Semester One 2027 8 December 2026",
         "field_path": "intakes.nz-auckland-master-ds-2027-sem1.application_deadline",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-auckland-mds-programme",
         "verification_status": "verified"
       },
@@ -1139,7 +1186,7 @@
         "academic_year": "2027",
         "excerpt": "2027 Semester One – 1 March",
         "field_path": "intakes.nz-auckland-master-ds-2027-sem1.start_date",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-auckland-mds-programme",
         "verification_status": "verified"
       },
@@ -1147,7 +1194,7 @@
         "academic_year": "2027",
         "excerpt": "Semester Two 2027 4 July 2027",
         "field_path": "intakes.nz-auckland-master-ds-2027-sem2.application_deadline",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-auckland-mds-programme",
         "verification_status": "verified"
       },
@@ -1155,7 +1202,7 @@
         "academic_year": "2027",
         "excerpt": "2027 Semester Two – 19 July",
         "field_path": "intakes.nz-auckland-master-ds-2027-sem2.start_date",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-auckland-mds-programme",
         "verification_status": "verified"
       },
@@ -1163,7 +1210,7 @@
         "academic_year": null,
         "excerpt": "Master of Data Science – University of Auckland",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-auckland-mds-programme",
         "verification_status": "unverified"
       },
@@ -1171,7 +1218,7 @@
         "academic_year": "2027",
         "excerpt": "2027 fees Domestic students NZ$12,237.60 * International students NZ$58,258",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-auckland-mds-programme",
         "verification_status": "verified"
       }
@@ -1206,13 +1253,14 @@
     ],
     "tuition_academic_year": "2027",
     "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
     "tuition_note": null,
     "tuition_range_max": null,
     "tuition_range_min": null,
     "tuition_raw": 58258,
     "tuition_status": "verified",
     "university": "University of Auckland",
-    "verified_at": "2026-12-03T10:49:44Z"
+    "verified_at": "2026-12-03T12:16:01Z"
   },
   {
     "academic_year": "2027",
@@ -1222,12 +1270,14 @@
     "currency": "NZD",
     "degree_level": "phd",
     "duration_months": null,
+    "duration_months_max": null,
+    "duration_months_min": null,
     "evidence": [
       {
         "academic_year": "2027",
         "excerpt": "Doctor of Philosophy (PhD) NZ$9,378.00*",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-auckland-doctoral-fees",
         "verification_status": "verified"
       },
@@ -1235,7 +1285,7 @@
         "academic_year": "2027",
         "excerpt": "international PhD student, you will pay the same annual tuition fee as New Zealand PhD students. The 2027 PhD tuition fee is NZ$9,378.00 per annum.",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T10:49:44Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-auckland-doctoral-fees",
         "verification_status": "verified"
       }
@@ -1253,13 +1303,14 @@
     ],
     "tuition_academic_year": "2027",
     "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
     "tuition_note": null,
     "tuition_range_max": null,
     "tuition_range_min": null,
     "tuition_raw": 9378,
     "tuition_status": "verified",
     "university": "University of Auckland",
-    "verified_at": "2026-12-03T10:49:44Z"
+    "verified_at": "2026-12-03T12:16:01Z"
   },
   {
     "academic_year": "2027",
@@ -1269,12 +1320,14 @@
     "currency": "NZD",
     "degree_level": "master",
     "duration_months": 18,
+    "duration_months_max": null,
+    "duration_months_min": null,
     "evidence": [
       {
         "academic_year": null,
         "excerpt": "The Master of Artificial Intelligence is made up of 180 points, involving a mixture of compulsory and elective taught courses (120 points) and a 60-point",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-canterbury-mai-programme",
         "verification_status": "unverified"
       },
@@ -1282,7 +1335,7 @@
         "academic_year": null,
         "excerpt": "18 months full-time, up to 3 years part-time",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-canterbury-mai-programme",
         "verification_status": "unverified"
       },
@@ -1290,7 +1343,7 @@
         "academic_year": null,
         "excerpt": "Master of Artificial Intelligence | Master's degree in AI | UC",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-canterbury-mai-programme",
         "verification_status": "unverified"
       },
@@ -1298,7 +1351,7 @@
         "academic_year": "2027",
         "excerpt": "Master of Artificial Intelligence (MAI) 2026 Special Programme Fee: $67,950 (180 points) 2027 Special Programme Fee: $59,400 (180 points)",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-canterbury-pg-intl-fee-estimates",
         "verification_status": "unverified"
       }
@@ -1318,6 +1371,345 @@
     ],
     "tuition_academic_year": "2027",
     "tuition_basis": "full_programme",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 59400,
+    "tuition_status": "unverified",
+    "university": "University of Canterbury",
+    "verified_at": null
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": 180,
+    "currency": "NZD",
+    "degree_level": "master",
+    "duration_months": null,
+    "duration_months_max": 18,
+    "duration_months_min": 12,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "2027 Special Programme Fee: $59,400 (180 points)",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-applied-finance-economics-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "12–18 months full-time, up to 4 years part-time",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-applied-finance-economics-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Applied Finance and Economics | UC",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-applied-finance-economics-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Master of Applied Finance and Economics (MAFE) 2026 Special Programme Fee: $56,850 (180 points) 2027 Special Programme Fee: $59,400 (180 points)",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-pg-intl-fee-estimates",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-canterbury-master-applied-finance-economics-2027",
+    "intakes": [],
+    "name": "Master of Applied Finance and Economics",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-canterbury-applied-finance-economics-programme",
+      "src-nz-canterbury-pg-intl-fee-estimates"
+    ],
+    "subjects": [
+      "Finance",
+      "Economics"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "full_programme",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 59400,
+    "tuition_status": "unverified",
+    "university": "University of Canterbury",
+    "verified_at": null
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": 180,
+    "currency": "NZD",
+    "degree_level": "master",
+    "duration_months": 18,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "2027 Special Programme Fee: $59,400 (180 points)",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-business-management-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "1.5 years full-time, up to 4 years part-time",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-business-management-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Business Management | MBM | UC",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-business-management-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Master of Business Management (MBM) 2026 Special Programme Fee: $56,850 (180 points) 2027 Special Programme Fee: $59,400 (180 points)",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-pg-intl-fee-estimates",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-canterbury-master-business-management-2027",
+    "intakes": [],
+    "name": "Master of Business Management",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-canterbury-business-management-programme",
+      "src-nz-canterbury-pg-intl-fee-estimates"
+    ],
+    "subjects": [
+      "Business"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "full_programme",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 59400,
+    "tuition_status": "unverified",
+    "university": "University of Canterbury",
+    "verified_at": null
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": 180,
+    "currency": "NZD",
+    "degree_level": "master",
+    "duration_months": null,
+    "duration_months_max": 18,
+    "duration_months_min": 12,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "2027 Special Programme Fee: $59,400 (180 points)",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-commerce-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "12–18 months full-time, up to 4 years part-time",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-commerce-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Commerce | MCom | UC",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-commerce-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Master of Commerce (MCom) 2026 Special Programme Fee: $56,850 (180 points) 2027 Special Programme Fee: $59,400 (180 points)",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-pg-intl-fee-estimates",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-canterbury-master-commerce-2027",
+    "intakes": [],
+    "name": "Master of Commerce",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-canterbury-commerce-programme",
+      "src-nz-canterbury-pg-intl-fee-estimates"
+    ],
+    "subjects": [
+      "Business",
+      "Finance"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "full_programme",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 59400,
+    "tuition_status": "unverified",
+    "university": "University of Canterbury",
+    "verified_at": null
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": 180,
+    "currency": "NZD",
+    "degree_level": "master",
+    "duration_months": 18,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "2027 Special Programme Fee: $59,400 (180 points)",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-financial-analysis-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "18 months full-time, up to 4 years part-time",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-financial-analysis-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Financial Analysis | UC",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-financial-analysis-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Master of Financial Analysis (MFinA) 2026 Special Programme Fee: $56,850 (180 points) 2027 Special Programme Fee: $59,400 (180 points)",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-pg-intl-fee-estimates",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-canterbury-master-financial-analysis-2027",
+    "intakes": [],
+    "name": "Master of Financial Analysis",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-canterbury-financial-analysis-programme",
+      "src-nz-canterbury-pg-intl-fee-estimates"
+    ],
+    "subjects": [
+      "Finance"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "full_programme",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 59400,
+    "tuition_status": "unverified",
+    "university": "University of Canterbury",
+    "verified_at": null
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": 180,
+    "currency": "NZD",
+    "degree_level": "master",
+    "duration_months": 18,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "2027 Special Programme Fee: $59,400 (180 points)",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-marketing-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "18 months full-time, up to 4 years part-time",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-marketing-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Marketing | NZ Master's Degree Programme | UC",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-marketing-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Master of Marketing (MMktg) 2026 Special Programme Fee: $56,850 (180 points) 2027 Special Programme Fee: $59,400 (180 points)",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-pg-intl-fee-estimates",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-canterbury-master-marketing-2027",
+    "intakes": [],
+    "name": "Master of Marketing",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-canterbury-marketing-programme",
+      "src-nz-canterbury-pg-intl-fee-estimates"
+    ],
+    "subjects": [
+      "Marketing",
+      "Business"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "full_programme",
+    "tuition_basis_credits": null,
     "tuition_note": null,
     "tuition_range_max": null,
     "tuition_range_min": null,
@@ -1334,12 +1726,14 @@
     "currency": "NZD",
     "degree_level": "phd",
     "duration_months": null,
+    "duration_months_max": null,
+    "duration_months_min": null,
     "evidence": [
       {
         "academic_year": null,
         "excerpt": "360 points",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-canterbury-phd-intl-fees",
         "verification_status": "unverified"
       },
@@ -1347,7 +1741,7 @@
         "academic_year": null,
         "excerpt": "Doctor of Philosophy (PhD)",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-canterbury-phd-intl-fees",
         "verification_status": "unverified"
       },
@@ -1355,7 +1749,7 @@
         "academic_year": "2027",
         "excerpt": "2027 annual fee estimate: $9,084 - $10,940 (subject-dependent) per 120 points",
         "field_path": "tuition_range_min",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-canterbury-phd-intl-fees",
         "verification_status": "unverified"
       }
@@ -1373,6 +1767,7 @@
     ],
     "tuition_academic_year": "2027",
     "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
     "tuition_note": null,
     "tuition_range_max": 10940,
     "tuition_range_min": 9084,
@@ -1384,17 +1779,747 @@
   {
     "academic_year": "2027",
     "city": null,
+    "country": "NZ",
+    "credits": 180,
+    "currency": "NZD",
+    "degree_level": "master",
+    "duration_months": null,
+    "duration_months_max": 18,
+    "duration_months_min": 12,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "180 credits",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-massey-mfin-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "12-18 months full-time",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-massey-mfin-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Semester One and Double Semester New international students 31 October 2026*",
+        "field_path": "intakes.nz-massey-master-finance-2027-s1.application_deadline",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-massey-admission-due-dates",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Semester Two New international students 1 May 2027*",
+        "field_path": "intakes.nz-massey-master-finance-2027-s2.application_deadline",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-massey-admission-due-dates",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Finance – MFin - Massey University",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-massey-mfin-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "The estimates do not include the Student Services Fee. This fee is $1,236 for on-campus students and $984 for distance students for full-time study (120",
+        "field_path": "other_fees.student-services-fee-on-campus-120-credits-full-time",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-massey-mfin-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "$41,040 – $61,560 (higher amount for 180 credits)",
+        "field_path": "tuition_note",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-massey-intl-tuition-fees",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "$41,040 – $61,560 (higher amount for 180 credits)",
+        "field_path": "tuition_range_min",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-massey-intl-tuition-fees",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-massey-master-finance-2027",
+    "intakes": [
+      {
+        "application_deadline": "2026-10-31",
+        "deadline_timezone": null,
+        "id": "nz-massey-master-finance-2027-s1",
+        "source_id": "src-nz-massey-admission-due-dates",
+        "start_date": null,
+        "status": "unknown"
+      },
+      {
+        "application_deadline": "2027-05-01",
+        "deadline_timezone": null,
+        "id": "nz-massey-master-finance-2027-s2",
+        "source_id": "src-nz-massey-admission-due-dates",
+        "start_date": null,
+        "status": "unknown"
+      }
+    ],
+    "name": "Master of Finance",
+    "other_fees": [
+      {
+        "amount": 1236,
+        "currency": "NZD",
+        "label": "Student Services Fee, on-campus, 120 credits full-time"
+      }
+    ],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-massey-admission-due-dates",
+      "src-nz-massey-intl-tuition-fees",
+      "src-nz-massey-mfin-programme"
+    ],
+    "subjects": [
+      "Finance"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "full_programme",
+    "tuition_basis_credits": null,
+    "tuition_note": "Higher amount is for 180 credits",
+    "tuition_range_max": 61560,
+    "tuition_range_min": 41040,
+    "tuition_raw": null,
+    "tuition_status": "unverified",
+    "university": "Massey University",
+    "verified_at": "2026-12-03T12:16:01Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": 180,
+    "currency": "NZD",
+    "degree_level": "master",
+    "duration_months": null,
+    "duration_months_max": 18,
+    "duration_months_min": 12,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "180 credits",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-massey-mmgt-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "12-18 months of full-time study, depending on location",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-massey-mmgt-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Semester One and Double Semester New international students 31 October 2026*",
+        "field_path": "intakes.nz-massey-master-management-2027-s1.application_deadline",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-massey-admission-due-dates",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Semester Two New international students 1 May 2027*",
+        "field_path": "intakes.nz-massey-master-management-2027-s2.application_deadline",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-massey-admission-due-dates",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Management – MMgt - Massey University",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-massey-mmgt-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "The estimates do not include the Student Services Fee. This fee is $1,236 for on-campus students and $984 for distance students for full-time study (120",
+        "field_path": "other_fees.student-services-fee-on-campus-120-credits-full-time",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-massey-mmgt-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Master of Management Estimate of fees for 2027 $61,640 (for 180 credits)",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-massey-intl-tuition-fees",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-massey-master-management-2027",
+    "intakes": [
+      {
+        "application_deadline": "2026-10-31",
+        "deadline_timezone": null,
+        "id": "nz-massey-master-management-2027-s1",
+        "source_id": "src-nz-massey-admission-due-dates",
+        "start_date": null,
+        "status": "unknown"
+      },
+      {
+        "application_deadline": "2027-05-01",
+        "deadline_timezone": null,
+        "id": "nz-massey-master-management-2027-s2",
+        "source_id": "src-nz-massey-admission-due-dates",
+        "start_date": null,
+        "status": "unknown"
+      }
+    ],
+    "name": "Master of Management",
+    "other_fees": [
+      {
+        "amount": 1236,
+        "currency": "NZD",
+        "label": "Student Services Fee, on-campus, 120 credits full-time"
+      }
+    ],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-massey-admission-due-dates",
+      "src-nz-massey-intl-tuition-fees",
+      "src-nz-massey-mmgt-programme"
+    ],
+    "subjects": [
+      "Management"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "full_programme",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 61640,
+    "tuition_status": "unverified",
+    "university": "Massey University",
+    "verified_at": "2026-12-03T12:16:01Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": 180,
+    "currency": "NZD",
+    "degree_level": "master",
+    "duration_months": 18,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Credits 180 (1.5 EFTS)",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-unitec-mab-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Full-time for 18 months. Part-time options available.",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-unitec-mab-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Applied Business – Unitec",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-unitec-mab-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "$31,327.20 (NZD) (approximate fees for 120 credits). Save up to $3,000 (NZD) with the Unitec International Study Grant 2027.",
+        "field_path": "tuition_note",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-unitec-mab-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Master Applied Business 9 Fulltime – 3 semesters (13 – 18 months) February, July and October $ 31327.20",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-unitec-international-fees",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-unitec-master-applied-business-2027",
+    "intakes": [],
+    "name": "Master of Applied Business",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-unitec-international-fees",
+      "src-nz-unitec-mab-programme"
+    ],
+    "subjects": [
+      "Business"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "per_credits",
+    "tuition_basis_credits": 120,
+    "tuition_note": "The international fee shown is approximate and stated for 120 credits; the programme is 180 credits.",
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 31327.2,
+    "tuition_status": "unverified",
+    "university": "Unitec",
+    "verified_at": "2026-12-03T12:16:01Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": 180,
+    "currency": "NZD",
+    "degree_level": "master",
+    "duration_months": 12,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "180 points, 12 months full-time (option to study 2 years part-time)",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-maf-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "180 points, 12 months full-time (option to study 2 years part-time)",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-maf-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Applied Finance | Apply to Study | University of Waikato",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-maf-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Master of Applied Finance $59,760 $62,748",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-intl-tuition-fees",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-waikato-master-applied-finance-2027",
+    "intakes": [],
+    "name": "Master of Applied Finance",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-waikato-intl-tuition-fees",
+      "src-nz-waikato-maf-programme"
+    ],
+    "subjects": [
+      "Finance"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "full_programme",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 62748,
+    "tuition_status": "unverified",
+    "university": "University of Waikato",
+    "verified_at": null
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": null,
+    "currency": "NZD",
+    "degree_level": "master",
+    "duration_months": null,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Master of Business | University of Waikato",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-mbus-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Business $41,180 $61,770 $43,239 $64,859",
+        "field_path": "tuition_note",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-intl-tuition-fees",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Master of Business $41,180 $61,770 $43,239 $64,859",
+        "field_path": "tuition_range_min",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-intl-tuition-fees",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-waikato-master-business-2027",
+    "intakes": [],
+    "name": "Master of Business",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-waikato-intl-tuition-fees",
+      "src-nz-waikato-mbus-programme"
+    ],
+    "subjects": [
+      "Business"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "full_programme",
+    "tuition_basis_credits": null,
+    "tuition_note": "Lower amount is for 120 points, higher amount for 180 points",
+    "tuition_range_max": 64859,
+    "tuition_range_min": 43239,
+    "tuition_raw": null,
+    "tuition_status": "unverified",
+    "university": "University of Waikato",
+    "verified_at": "2026-12-03T12:16:01Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": 180,
+    "currency": "NZD",
+    "degree_level": "master",
+    "duration_months": 12,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "180 points, 12 months full-time study over three trimesters. Part-time study also available for domestic students.",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-mbm-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "180 points, 12 months full-time study over three trimesters. Part-time study also available for domestic students.",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-mbm-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Business and Management | University of Waikato",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-mbm-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Master of Business and Management $59,760 $62,748",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-intl-tuition-fees",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-waikato-master-business-management-2027",
+    "intakes": [],
+    "name": "Master of Business and Management",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-waikato-intl-tuition-fees",
+      "src-nz-waikato-mbm-programme"
+    ],
+    "subjects": [
+      "Business",
+      "Management"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "full_programme",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 62748,
+    "tuition_status": "unverified",
+    "university": "University of Waikato",
+    "verified_at": null
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": null,
+    "currency": "NZD",
+    "degree_level": "master",
+    "duration_months": 12,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "180 points, 12 months (full-time study over three trimesters). Part-time study also available for domestic students.",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-mdigibus-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Digital Business | Apply to Study | University of Waikato",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-mdigibus-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Digital Business $39,840 $59,760 $41,832 $62,748",
+        "field_path": "tuition_note",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-intl-tuition-fees",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Master of Digital Business $39,840 $59,760 $41,832 $62,748",
+        "field_path": "tuition_range_min",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-intl-tuition-fees",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-waikato-master-digital-business-2027",
+    "intakes": [],
+    "name": "Master of Digital Business",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-waikato-intl-tuition-fees",
+      "src-nz-waikato-mdigibus-programme"
+    ],
+    "subjects": [
+      "Business",
+      "Digital"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "full_programme",
+    "tuition_basis_credits": null,
+    "tuition_note": "Lower amount is for 120 points, higher amount for 180 points",
+    "tuition_range_max": 62748,
+    "tuition_range_min": 41832,
+    "tuition_raw": null,
+    "tuition_status": "unverified",
+    "university": "University of Waikato",
+    "verified_at": "2026-12-03T12:16:01Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": 180,
+    "currency": "NZD",
+    "degree_level": "master",
+    "duration_months": 12,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "180 points, 12 months (full-time study over three trimesters). Part-time study also available for domestic students.",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-mmgt-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "180 points, 12 months (full-time study over three trimesters). Part-time study also available for domestic students.",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-mmgt-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Finance and Technology (Tauranga) (starting July 2027)",
+        "field_path": "intakes.nz-waikato-master-management-fintech-2027-start.start_date",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-mmgt-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Management in Finance and Technology (FinTech)",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-mmgt-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Master of Management $59,760 $62,748",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-intl-tuition-fees",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-waikato-master-management-fintech-2027",
+    "intakes": [
+      {
+        "application_deadline": null,
+        "deadline_timezone": null,
+        "id": "nz-waikato-master-management-fintech-2027-start",
+        "source_id": "src-nz-waikato-mmgt-programme",
+        "start_date": "2027-07",
+        "status": "unknown"
+      }
+    ],
+    "name": "Master of Management in Finance and Technology (FinTech)",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-waikato-intl-tuition-fees",
+      "src-nz-waikato-mmgt-programme"
+    ],
+    "subjects": [
+      "Management",
+      "Finance"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "full_programme",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 62748,
+    "tuition_status": "unverified",
+    "university": "University of Waikato",
+    "verified_at": "2026-12-03T12:16:01Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": 180,
+    "currency": "NZD",
+    "degree_level": "master",
+    "duration_months": 12,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "180 points, 12 months (full-time study over three trimesters). Part-time study also available for domestic students.",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-mmgt-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "180 points, 12 months (full-time study over three trimesters). Part-time study also available for domestic students.",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-mmgt-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Management in Marketing",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-mmgt-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Master of Management $59,760 $62,748",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-intl-tuition-fees",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-waikato-master-management-marketing-2027",
+    "intakes": [],
+    "name": "Master of Management in Marketing",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-waikato-intl-tuition-fees",
+      "src-nz-waikato-mmgt-programme"
+    ],
+    "subjects": [
+      "Management",
+      "Marketing"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "full_programme",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 62748,
+    "tuition_status": "unverified",
+    "university": "University of Waikato",
+    "verified_at": null
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
     "country": "SE",
     "credits": null,
     "currency": null,
     "degree_level": "phd",
     "duration_months": 48,
+    "duration_months_max": null,
+    "duration_months_min": null,
     "evidence": [
       {
         "academic_year": null,
         "excerpt": "Doctoral studies at KTH can lead to a Doctor of Philosophy (four years of full-time study) or a Licentiate of Engineering (possible intermediate degree after",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-se-kth-phd-introduction",
         "verification_status": "unverified"
       },
@@ -1402,7 +2527,7 @@
         "academic_year": null,
         "excerpt": "Doctoral studies (PhD) Become a doctoral student",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-se-kth-phd-introduction",
         "verification_status": "unverified"
       }
@@ -1420,6 +2545,7 @@
     ],
     "tuition_academic_year": null,
     "tuition_basis": null,
+    "tuition_basis_credits": null,
     "tuition_note": null,
     "tuition_range_max": null,
     "tuition_range_min": null,

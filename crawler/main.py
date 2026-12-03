@@ -4,7 +4,7 @@ import argparse
 import sys
 from collections import defaultdict
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from types import ModuleType
@@ -15,14 +15,15 @@ import jsonio
 import validate
 from adapters import load_adapters
 from diff import diff_programme, diff_scholarship, make_event, merge_events
-from extract import Evidenced, Extracted, extract_source, is_discontinued, programme_entries
+from extract import (Evidenced, adapter_fingerprint, Extracted, extract_source, is_discontinued, programme_entries,
+                     scholarship_entries)
 from fetch import FetchResult, FetchStatus, fetch_all
 from facts import ExtractionError
 from merge import merge_programme
 from merge_scholarship import merge_scholarship
 from models import (ChangeEvent, ChangeEventType, Programme, Scholarship, Source, SourceStatus,
                     VerificationStatus)
-from page import to_page
+from page import text_to_page, to_page
 
 STALE_AFTER_DAYS = 7
 PLAUSIBLE_RATIO = 3
@@ -73,7 +74,8 @@ def _read_source(src: Source, adapter: ModuleType, result: FetchResult, now: dat
         report.append(f"unchanged  {src.id}: HTTP 304")
         return _success(src, result, None, now), None, False
     try:
-        page = to_page(src.id, src.url, result.html or "", getattr(adapter, "SELECTOR", None))
+        page = (text_to_page(src.id, src.url, result.pdf_text) if result.pdf_text is not None
+                else to_page(src.id, src.url, result.html or "", getattr(adapter, "SELECTOR", None)))
         if is_discontinued(page):
             report.append(f"removed    {src.id}: page reports programme discontinued")
             return src.model_copy(update={"status": SourceStatus.removed, "last_checked_at": now,
@@ -85,7 +87,7 @@ def _read_source(src: Source, adapter: ModuleType, result: FetchResult, now: dat
     except ExtractionError as exc:
         report.append(f"rejected   {src.id}: {exc}")
         return _failure(src, f"extraction rejected: {exc}", now), None, False
-    count = sum(len(f) for f in (*extracted.programmes.values(), extracted.scholarship))
+    count = sum(len(f) for f in (*extracted.programmes.values(), *extracted.scholarships.values()))
     report.append(f"extracted  {src.id}: {count} facts")
     if extracted.errors:  # failed rows keep last-known values; the hash stays old so the source is retried
         for pid, why in sorted(extracted.errors.items()):
@@ -126,8 +128,8 @@ def _merge_scholarships(pending: dict[str, dict[str, list[Evidenced]]], adapters
                         report: list[str]) -> list[ChangeEvent]:
     events: list[ChangeEvent] = []
     for sid_, by_source in sorted(pending.items()):
-        identity = next(a.SCHOLARSHIP for a in adapters.values()
-                        if getattr(a, "SCHOLARSHIP", None) and a.SCHOLARSHIP.id == sid_)
+        identity = next(e.identity for a in adapters.values() for e in scholarship_entries(a)
+                        if e.identity.id == sid_)
         old = scholarships.get(sid_)
         try:
             candidate = merge_scholarship(identity, old, by_source)
@@ -188,17 +190,32 @@ def crawl(data: Mapping[str, list], adapters: dict[str, ModuleType], results: Ma
         sources[sid] = src
         if removed and originals[sid].status != SourceStatus.removed:
             removed_now.add(sid)
-        for pid, rows in (extracted or Extracted({}, [], {})).programmes.items():
+        extracted = extracted or Extracted({}, {}, {})
+        for pid, rows in extracted.programmes.items():
             if rows:
                 pending[pid][sid] = rows
-        if extracted and extracted.scholarship:
-            pending_awards[adapters[sid].SCHOLARSHIP.id][sid] = extracted.scholarship
+        for award_id, rows in extracted.scholarships.items():
+            if rows:
+                pending_awards[award_id][sid] = rows
     events = _merge_all(pending, adapters, programmes, sources, originals, set(scholarships), now, report)
     events += _merge_scholarships(pending_awards, adapters, scholarships, programmes, sources, originals, now, report)
     events += _after_failures(programmes, sources, removed_now, now)
     _scholarship_states(scholarships, sources)
     return Outcome(sorted(programmes.values(), key=lambda p: p.id), sorted(scholarships.values(), key=lambda s: s.id),
                    sorted(sources.values(), key=lambda s: s.id), merge_events(data["changes"], events), report)
+
+
+def _expect_adapter(src: Source, fingerprint: str | None) -> Source:
+    """A changed adapter (new rows, new parsing) must re-read an unchanged page, so drop the cached hash."""
+    if fingerprint is None or src.adapter_hash == fingerprint:
+        return src
+    return src.model_copy(update={"content_hash": None, "etag": None, "last_modified": None})
+
+
+def _record_adapter(src: Source, fingerprint: str | None) -> Source:
+    if fingerprint is None or src.status != SourceStatus.ok or src.content_hash is None:
+        return src
+    return src.model_copy(update={"adapter_hash": fingerprint})
 
 
 def run(data_dir: Path, *, only: list[str] | None = None, dry_run: bool = False, fetcher: Fetcher = fetch_all,
@@ -214,8 +231,13 @@ def run(data_dir: Path, *, only: list[str] | None = None, dry_run: bool = False,
     unknown = [s for s in (only or []) if s not in adapters or s not in registry]
     if unknown:
         return 2, [f"no adapter or registry entry for: {', '.join(unknown)}"]
-    chosen = [registry[sid] for sid in (only or adapters) if sid in registry]
+    prints = {sid: adapter_fingerprint(adapters[sid]) for sid in (only or adapters) if sid in registry}
+    registry = {sid: _expect_adapter(src, prints.get(sid)) for sid, src in registry.items()}
+    data = {**data, "sources": list(registry.values())}
+    chosen = [registry[sid] for sid in prints]
     outcome = crawl(data, adapters, fetcher(chosen), now)
+    sources = [_record_adapter(s, prints.get(s.id)) for s in outcome.sources]
+    outcome = replace(outcome, sources=sources)
     after = {"programmes": outcome.programmes, "scholarships": outcome.scholarships,
              "sources": outcome.sources, "changes": outcome.changes}
     problems = validate.check(after)[0]

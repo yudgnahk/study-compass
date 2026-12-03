@@ -73,7 +73,8 @@ Goal: ship SPEC.md MVP. This file is the single checklist; agents update only th
 - [ ] Core: multi-programme adapters (one source → many programmes)
 - [ ] Research NZ business leads → research/new-sources-nz-business.json
 - [ ] Research AI/ML EU+NZ leads → research/new-sources-ai-ml.json
-- [ ] Core follow-ups from NZ business adapters: PDF fetch (robots-respecting); several scholarships per source; diff tracks eligibility_text/stacking_rules; fee basis per N credits (Unitec 31,327.20 per 120 cr) with labelled estimate; scholarship multi-deadlines; duration ranges ("12–18 months" must not be stored as 18)
+- [x] Core follow-ups from NZ business adapters (2026-12-03): PDF fetch (robots-respecting, size-capped, pinned pypdf; adapters for UC Dean's Award, UC SEA High Achievers, Waikato VCIES regulations); several scholarships per source (`SCHOLARSHIPS`; UC Vietnam page also yields SEA High Achievers); diff tracks eligibility_text/stacking_rules; fee basis per N credits (`per_credits` + `tuition_basis_credits`; Unitec 31,327.20 per 120 cr, estimate only when programme credits are explicit); scholarship multi-deadlines (`deadlines`; Unitec grant intakes, UC SEA closing dates); duration ranges (`duration_months_min/max`; Massey, UC MAFE/MCom); "up to" caps (`amount_is_cap`, `amount_levels`; Waikato VCIES web page 15,000 is text only, regulations give up to 10,000 for postgraduate)
+- [ ] Open from that wave: Waikato VCIES trimester cut-offs (30 Nov / 31 May ...) print no year, so no `deadlines` yet; Unitec fee basis stays unverified (basis is on the programme page, fee table prints a bare "$"); SEA/VCIES scholarships are not linked to programmes (pages name no programme)
 - [ ] Blocked by WAF (no bypass): AUT, VUW, Lincoln, Otago (+ UQ, TCD, Monash, Melbourne, Bocconi) — Kelvin to choose: alt official sources / manual evidence entries / skip
 - [ ] Merge registries, fan out adapters, real crawl, cross-check vs consultant values
 

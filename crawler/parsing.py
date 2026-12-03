@@ -17,6 +17,11 @@ DATE_RE = re.compile(
     r"(?:(?P<d>\d{1,2})(?:st|nd|rd|th)?\s+)?(?P<m>" + "|".join(MONTHS) + r")\s*,?\s+(?P<y>\d{4})", re.I
 )
 DURATION_RE = re.compile(r"(?P<n>\d+(?:\.\d+)?)\s*(?P<unit>months?|years?|year\(s\))", re.I)
+DURATION_RANGE_RE = re.compile(
+    r"(?<![\d.])(?P<a>\d+(?:\.\d+)?)\s*(?P<ua>months?|years?)?\s*(?:-|–|—|to)\s*(?P<b>\d+(?:\.\d+)?)\s*"
+    r"(?P<ub>months?|years?|year\(s\))",
+    re.I,
+)
 YEAR_RE = re.compile(r"\b(20\d{2})\b")
 
 
@@ -50,13 +55,29 @@ def parse_date(text: str) -> str | None:
         return None
 
 
+def _whole_months(n: float, unit: str) -> int | None:
+    months = n if unit.lower().startswith("month") else n * 12
+    return int(months) if months == int(months) and months > 0 else None
+
+
+def parse_duration_range(text: str) -> tuple[int, int] | None:
+    """'12-18 months' / '1 to 2 years' as (low, high) months; None when absent or not whole months."""
+    m = DURATION_RANGE_RE.search(text)
+    if not m:
+        return None
+    low = _whole_months(float(m["a"]), m["ua"] or m["ub"])
+    high = _whole_months(float(m["b"]), m["ub"])
+    return (low, high) if low and high and low < high else None
+
+
 def parse_duration_months(text: str) -> int | None:
+    """A single duration; a range is not one value, so it never yields its upper (or lower) bound."""
+    if parse_duration_range(text):
+        return None
     m = DURATION_RE.search(text)
     if not m:
         return None
-    n = float(m["n"])
-    months = n if m["unit"].lower().startswith("month") else n * 12
-    return int(months) if months == int(months) and months > 0 else None
+    return _whole_months(float(m["n"]), m["unit"])
 
 
 def academic_year_of(label: str | None) -> str | None:
@@ -79,3 +100,14 @@ def parse_us_date(text: str) -> str | None:
     """First 'March 1, 2027' as YYYY-MM-DD; None when absent or not a real date."""
     m = US_DATE_RE.search(text)
     return parse_date(f"{m['d']} {m['m']} {m['y']}") if m else None
+
+
+COUNTRY_CODES = {"brunei": "BN", "burma": "MM", "cambodia": "KH", "indonesia": "ID", "laos": "LA", "malaysia": "MY",
+                 "myanmar": "MM", "philippines": "PH", "singapore": "SG", "thailand": "TH", "timor leste": "TL",
+                 "timor-leste": "TL", "vietnam": "VN"}
+
+
+def countries_in(text: str) -> list[str]:
+    """ISO codes of the South-East Asian countries named in `text`, sorted and unique."""
+    lowered = text.lower()
+    return sorted({code for name, code in COUNTRY_CODES.items() if name in lowered})

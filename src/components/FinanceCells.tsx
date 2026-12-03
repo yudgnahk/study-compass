@@ -1,5 +1,5 @@
 import type { Finance } from "../lib/finance";
-import { DASH, feeYearLabel, formatMoney, formatRange, formatVnd } from "../lib/format";
+import { DASH, feeYearLabel, formatBasis, formatMoney, formatRange, formatVnd } from "../lib/format";
 import type { Row } from "../lib/rows";
 
 function Stack({ main, sub, tag }: { main: string; sub?: string; tag?: string }) {
@@ -23,7 +23,7 @@ function amountView(native: number | null, currency: string | null, vnd: number 
   );
 }
 
-/** Raw tuition; a stored range or an amount with unknown basis is shown but never sorted or converted. */
+/** Raw tuition; a stored range, or a fee that cannot be scaled to the programme, is shown but never sorted or converted. */
 export function RawCell({ row }: { row: Row }) {
   const { raw } = row.finance;
   const t = row.tuition;
@@ -42,7 +42,7 @@ export function RawCell({ row }: { row: Row }) {
   if (raw.native === null && t.raw !== null) {
     return (
       <span className="block">
-        <Stack main="Unknown" sub={`${formatMoney(t.raw, raw.currency)} listed, basis not stated`} />
+        <Stack main="Unknown" sub={`${formatMoney(t.raw, raw.currency)} listed ${formatBasis(t.basis, t.basis_credits)}`} />
         {yearTag}
       </span>
     );

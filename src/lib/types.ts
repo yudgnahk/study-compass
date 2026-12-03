@@ -1,7 +1,7 @@
 // Mirrors crawler/models.py; crawler/tests/test_types_alignment.py keeps them in sync.
 
 export type DegreeLevel = "master" | "phd";
-export type TuitionBasis = "full_programme" | "per_year" | "per_semester" | "per_credit" | "unknown";
+export type TuitionBasis = "full_programme" | "per_year" | "per_semester" | "per_credit" | "per_credits" | "unknown";
 export type VerificationStatus = "unverified" | "verified" | "needs_review" | "stale";
 export type AwardType =
   | "tuition_fixed"
@@ -10,6 +10,7 @@ export type AwardType =
   | "stipend"
   | "mixed"
   | "unknown";
+export type DatePrecision = "day" | "month";
 export type IntakeStatus = "upcoming" | "open" | "closed" | "rolling" | "unknown";
 export type SourceKind = "programme" | "tuition" | "scholarship" | "admission" | "discovery";
 export type SourceStatus = "pending" | "ok" | "failed" | "stale" | "removed";
@@ -43,6 +44,12 @@ export interface Intake {
   source_id: string | null;
 }
 
+export interface ScholarshipDeadline {
+  date: PartialDate;
+  intake: string | null;
+  precision: DatePrecision;
+}
+
 export interface OtherFee {
   label: string;
   amount: number;
@@ -59,10 +66,13 @@ export interface Programme {
   subjects: string[];
   academic_year: string;
   duration_months: number | null;
+  duration_months_min: number | null;
+  duration_months_max: number | null;
   credits: number | null;
   currency: string | null;
   tuition_raw: number | null;
   tuition_basis: TuitionBasis | null;
+  tuition_basis_credits: number | null;
   tuition_academic_year: string | null;
   tuition_range_min: number | null;
   tuition_range_max: number | null;
@@ -94,7 +104,9 @@ export interface Scholarship {
   renewal_conditions: string | null;
   stacking_rules: string | null;
   stacking_allowed: boolean | null;
-  deadline: PartialDate | null;
+  amount_is_cap: boolean;
+  amount_levels: DegreeLevel[] | null;
+  deadlines: ScholarshipDeadline[];
   source_ids: string[];
   evidence: FieldEvidence[];
   verification_status: VerificationStatus;
@@ -108,6 +120,7 @@ export interface Source {
   last_checked_at: string | null;
   last_success_at: string | null;
   content_hash: string | null;
+  adapter_hash: string | null;
   etag: string | null;
   last_modified: string | null;
   status: SourceStatus;

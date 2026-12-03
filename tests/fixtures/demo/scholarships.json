@@ -15,7 +15,6 @@
     "award_period": null,
     "renewal_conditions": null,
     "stacking_rules": null,
-    "deadline": "2027-03",
     "source_ids": [
       "src-fake-1"
     ],
@@ -30,7 +29,16 @@
       }
     ],
     "verification_status": "unverified",
-    "stacking_allowed": null
+    "stacking_allowed": null,
+    "deadlines": [
+      {
+        "date": "2027-03",
+        "intake": null,
+        "precision": "month"
+      }
+    ],
+    "amount_is_cap": false,
+    "amount_levels": null
   },
   {
     "id": "fake-sch-a",
@@ -48,7 +56,6 @@
     "award_period": null,
     "renewal_conditions": null,
     "stacking_rules": "Can be combined with other awards.",
-    "deadline": "2027-03",
     "source_ids": [
       "src-fake-1"
     ],
@@ -63,7 +70,16 @@
       }
     ],
     "verification_status": "unverified",
-    "stacking_allowed": true
+    "stacking_allowed": true,
+    "deadlines": [
+      {
+        "date": "2027-03",
+        "intake": null,
+        "precision": "month"
+      }
+    ],
+    "amount_is_cap": false,
+    "amount_levels": null
   },
   {
     "id": "fake-sch-b",
@@ -81,7 +97,6 @@
     "award_period": null,
     "renewal_conditions": null,
     "stacking_rules": "May be stacked with other awards.",
-    "deadline": "2027-03",
     "source_ids": [
       "src-fake-1"
     ],
@@ -96,7 +111,16 @@
       }
     ],
     "verification_status": "unverified",
-    "stacking_allowed": true
+    "stacking_allowed": true,
+    "deadlines": [
+      {
+        "date": "2027-03",
+        "intake": null,
+        "precision": "month"
+      }
+    ],
+    "amount_is_cap": false,
+    "amount_levels": null
   },
   {
     "id": "fake-sch-waiver",
@@ -114,7 +138,6 @@
     "award_period": null,
     "renewal_conditions": null,
     "stacking_rules": null,
-    "deadline": "2027-03",
     "source_ids": [
       "src-fake-1"
     ],
@@ -129,7 +152,16 @@
       }
     ],
     "verification_status": "unverified",
-    "stacking_allowed": null
+    "stacking_allowed": null,
+    "deadlines": [
+      {
+        "date": "2027-03",
+        "intake": null,
+        "precision": "month"
+      }
+    ],
+    "amount_is_cap": false,
+    "amount_levels": null
   },
   {
     "id": "fake-sch-stipend",
@@ -147,7 +179,6 @@
     "award_period": null,
     "renewal_conditions": null,
     "stacking_rules": null,
-    "deadline": "2027-03",
     "source_ids": [
       "src-fake-1"
     ],
@@ -162,6 +193,15 @@
       }
     ],
     "verification_status": "unverified",
-    "stacking_allowed": null
+    "stacking_allowed": null,
+    "deadlines": [
+      {
+        "date": "2027-03",
+        "intake": null,
+        "precision": "month"
+      }
+    ],
+    "amount_is_cap": false,
+    "amount_levels": null
   }
 ]

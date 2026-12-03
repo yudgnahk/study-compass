@@ -14,9 +14,10 @@ def test_parse_programme_and_credit_band_note():
     assert "tuition_raw" not in facts
 
 
-def test_fee_is_stored_as_printed_never_scaled():
+def test_fee_is_a_per_120_credits_amount_never_scaled_by_the_crawler():
     fee = parse(fees, FEES)["tuition_raw"]
-    assert fee.fact.value == {"tuition_raw": 31327.2, "currency": "NZD", "tuition_basis": "unknown"}
+    assert fee.fact.value == {"tuition_raw": 31327.2, "currency": "NZD", "tuition_basis": "per_credits",
+                              "tuition_basis_credits": 120}
     assert fee.evidence.academic_year == "2027"
     assert fee.evidence.verification_status == "unverified"
 
@@ -37,10 +38,16 @@ def test_sources_merge_and_grant_is_recorded(tmp_path):
     crawl_once(data, {programme.SOURCE_ID: html_of(PROGRAMME), fees.SOURCE_ID: html_of(FEES),
                       grant.SOURCE_ID: html_of(GRANT)})
     (record,) = read(data, "programmes")
-    assert (record["tuition_raw"], record["tuition_basis"], record["credits"]) == (31327.2, "unknown", 180)
+    assert (record["tuition_raw"], record["tuition_basis"], record["tuition_basis_credits"], record["credits"]) == (
+        31327.2, "per_credits", 120, 180)
+    assert record["tuition_status"] == "unverified"  # basis comes from the programme page, "$" is bare
     assert "120 credits" in record["tuition_note"]
     (scholarship,) = read(data, "scholarships")
     assert scholarship["tuition_amount"] == 3000 and scholarship["stipend_amount"] is None
+    assert [(d["date"], d["intake"].split(" (")[0], d["precision"]) for d in scholarship["deadlines"]] == [
+        ("2026-11-18", "Semester 1 2027", "day"), ("2027-04-26", "Semester 2 2027", "day"),
+        ("2027-08-06", "Semester 2B 2027", "day")]
+    assert "Master of Applied Business" in scholarship["deadlines"][2]["intake"]
 
 
 def test_programme_unchanged_and_changed(tmp_path):
@@ -55,4 +62,9 @@ def test_fees_unchanged_and_changed(tmp_path):
 
 def test_grant_unchanged_and_changed(tmp_path):
     check_unchanged_and_changed(tmp_path, grant, GRANT, "$3,000", "$3,500", "tuition_amount",
+                                companions={programme: PROGRAMME})
+
+
+def test_grant_deadline_change_is_a_deadline_event(tmp_path):
+    check_unchanged_and_changed(tmp_path, grant, GRANT, "26 April 2027", "30 April 2027", "deadlines",
                                 companions={programme: PROGRAMME})

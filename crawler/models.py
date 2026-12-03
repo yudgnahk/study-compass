@@ -32,6 +32,7 @@ class TuitionBasis(StrEnum):
     per_year = "per_year"
     per_semester = "per_semester"
     per_credit = "per_credit"
+    per_credits = "per_credits"  # a fee for N credits, N in tuition_basis_credits
     unknown = "unknown"
 
 
@@ -49,6 +50,11 @@ class AwardType(StrEnum):
     stipend = "stipend"
     mixed = "mixed"
     unknown = "unknown"
+
+
+class DatePrecision(StrEnum):
+    day = "day"
+    month = "month"
 
 
 class IntakeStatus(StrEnum):
@@ -144,6 +150,18 @@ class Intake(Strict):
         return self
 
 
+class ScholarshipDeadline(Strict):
+    date: PartialDate
+    intake: str | None = Field(default=None, max_length=EXCERPT_MAX_LENGTH)
+    precision: DatePrecision
+
+    @model_validator(mode="after")
+    def _precision_matches_date(self) -> "ScholarshipDeadline":
+        if self.precision != date_precision(self.date):
+            raise ValueError("precision must match the date format")
+        return self
+
+
 class OtherFee(Strict):
     label: str = Field(min_length=1)
     amount: Amount
@@ -160,10 +178,13 @@ class Programme(Strict):
     subjects: list[str] = Field(min_length=1)
     academic_year: AcademicYear
     duration_months: int | None = Field(default=None, gt=0)
+    duration_months_min: int | None = Field(default=None, gt=0)
+    duration_months_max: int | None = Field(default=None, gt=0)
     credits: int | None = Field(default=None, gt=0)
     currency: Currency | None = None
     tuition_raw: Amount | None = None
     tuition_basis: TuitionBasis | None = None
+    tuition_basis_credits: int | None = Field(default=None, gt=0)
     tuition_academic_year: AcademicYear | None = None
     tuition_range_min: Amount | None = None
     tuition_range_max: Amount | None = None
@@ -177,7 +198,18 @@ class Programme(Strict):
     verified_at: datetime | None = None
 
     @model_validator(mode="after")
+    def _duration_is_consistent(self) -> "Programme":
+        lo, hi = self.duration_months_min, self.duration_months_max
+        if (lo is None) != (hi is None) or (lo is not None and hi is not None and lo >= hi):
+            raise ValueError("duration range needs both bounds, min < max")
+        if lo is not None and self.duration_months is not None:
+            raise ValueError("duration_months must be null when a range is stored")
+        return self
+
+    @model_validator(mode="after")
     def _tuition_is_consistent(self) -> "Programme":
+        if (self.tuition_basis == TuitionBasis.per_credits) != (self.tuition_basis_credits is not None):
+            raise ValueError("tuition_basis_credits is required for, and only for, basis per_credits")
         lo, hi = self.tuition_range_min, self.tuition_range_max
         if (lo is None) != (hi is None) or (lo is not None and hi is not None and lo > hi):
             raise ValueError("tuition range needs both bounds, min <= max")
@@ -210,7 +242,9 @@ class Scholarship(Strict):
     renewal_conditions: str | None = None
     stacking_rules: str | None = None
     stacking_allowed: bool | None = None
-    deadline: PartialDate | None = None
+    amount_is_cap: bool = False  # the stated amount is an "up to" maximum
+    amount_levels: list[DegreeLevel] | None = None  # levels the amount is documented for; null = not level-specific
+    deadlines: list[ScholarshipDeadline] = []
     source_ids: list[Id] = []
     evidence: list[FieldEvidence] = []
     verification_status: VerificationStatus = VerificationStatus.unverified
@@ -230,6 +264,7 @@ class Source(Strict):
     last_checked_at: datetime | None = None
     last_success_at: datetime | None = None
     content_hash: str | None = None
+    adapter_hash: str | None = None  # adapter fingerprint at last extraction; a change forces re-extraction
     etag: str | None = None
     last_modified: str | None = None
     status: SourceStatus = SourceStatus.pending
@@ -265,6 +300,7 @@ MODELS: dict[str, type[BaseModel]] = {
     "programme": Programme,
     "intake": Intake,
     "other_fee": OtherFee,
+    "scholarship_deadline": ScholarshipDeadline,
     "scholarship": Scholarship,
     "source": Source,
     "field_evidence": FieldEvidence,

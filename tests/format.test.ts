@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { feeYearLabel, formatRange } from "../src/lib/format";
+import { feeYearLabel, formatBasis, formatDeadline, formatDurationView, formatRange, formatTuitionAward } from "../src/lib/format";
 
 describe("feeYearLabel", () => {
   it("is null when the fee year is unknown or equals the record year", () => {
@@ -21,5 +21,35 @@ describe("formatRange", () => {
   it("shows both bounds in the native currency", () => {
     expect(formatRange(9084, 10940, "NZD")).toBe("NZD 9,084 – 10,940");
     expect(formatRange(1, 2, null)).toBe("1 – 2");
+  });
+});
+
+describe("formatDurationView", () => {
+  it("shows a range, never one bound, and keeps single values", () => {
+    expect(formatDurationView({ months: null, min: 12, max: 18 })).toBe("12–18 mo");
+    expect(formatDurationView({ months: null, min: 12, max: 24 })).toBe("1–2 yr");
+    expect(formatDurationView({ months: 18, min: null, max: null })).toBe("18 mo");
+    expect(formatDurationView({ months: null, min: null, max: null })).toBe("—");
+  });
+});
+
+describe("formatBasis", () => {
+  it("names the credit block of a per_credits fee", () => {
+    expect(formatBasis("per_credits", 120)).toBe("per 120 credits");
+    expect(formatBasis("per_year", null)).toBe("per year");
+    expect(formatBasis(null, null)).toBe("basis not stated");
+  });
+});
+
+describe("scholarship labels", () => {
+  it("keeps date precision and the intake label", () => {
+    expect(formatDeadline({ date: "2026-10-24", intake: "Semester 1 2027", precision: "day" })).toBe("24 Oct 2026 (Semester 1 2027)");
+    expect(formatDeadline({ date: "2027-04", intake: null, precision: "month" })).toBe("Apr 2027");
+  });
+  it("marks caps and levels", () => {
+    const base = { tuition_amount: 10000, currency: "NZD", amount_is_cap: true, amount_levels: ["master" as const] };
+    expect(formatTuitionAward(base)).toBe("up to NZD 10,000 (Master level)");
+    expect(formatTuitionAward({ ...base, amount_is_cap: false, amount_levels: null })).toBe("NZD 10,000");
+    expect(formatTuitionAward({ ...base, tuition_amount: null })).toBeNull();
   });
 });

@@ -39,7 +39,7 @@ The crawler respects robots.txt, rate-limits per domain, never bypasses 403/WAF/
 ### Adding a source and adapter
 
 1. Add the official page to `data/sources.json` (`id`, `url`, `kind`, `related_ids`, `status: "pending"`). Check the site's robots.txt first.
-2. Save the page as `crawler/tests/fixtures/pages/<name>.html`.
+2. Save the page as `crawler/tests/fixtures/pages/<name>.html` (for a PDF source, a short excerpt of its extracted text as `<name>.txt`; see PDF sources below).
 3. Add `crawler/adapters/<name>.py` defining `SOURCE_ID`, `EXPECTED`, `extract(page)` and `IDENTITY` (programme), `SCHOLARSHIP` (scholarship, no programme needed) or both. Copy a similar adapter (for example `nl_rug_cs.py`, or `au_sydney_rtp_international.py` for scholarships) and use the helpers in `builders.py`; every fact needs an evidence excerpt from the page. Link `eligible_programme_ids` only when the page names the programme; leave `stacking_allowed` and eligibility `null` unless the page says so.
 4. Add `crawler/tests/test_adapter_<name>.py` (parse test plus unchanged/changed test, see `harness.py`).
 5. `uv run pytest`, then `uv run python main.py --only <SOURCE_ID> --dry-run`.
@@ -47,6 +47,12 @@ The crawler respects robots.txt, rate-limits per domain, never bypasses 403/WAF/
 Adapters are picked up automatically; no registration step.
 
 **One source, many programmes** (a faculty fee table): instead of `IDENTITY`/`EXPECTED`/`extract`, export `SOURCE_ID` and `PROGRAMMES = [ProgrammeEntry(identity, expected, extract), ...]` (`facts.py`). Each `extract(page)` returns facts for its own programme (use `functools.partial(row_facts, "<row label>")`). The source is fetched and hashed once; a row that fails is reported as `rejected <programme id>` and keeps its last-known values while the other rows update, and the source is retried next run. See `crawler/tests/test_multi_programme.py`.
+
+**One source, several scholarships** (a page naming more than one award): export `SCHOLARSHIPS = [ScholarshipEntry(identity, ("scholarship",), extract), ...]` instead of `SCHOLARSHIP`; `PROGRAMMES` and `SCHOLARSHIPS` may sit in one adapter. Two sources may feed one record, but give each its own attributes: a later source overwrites a shared one.
+
+**Durations, fee bases, scholarship caps and deadlines.** `duration_fact` stores "12-18 months" as `duration_months_min/max` with `duration_months` null (never the upper bound). A fee for N credits uses `tuition_fact(..., basis="per_credits", credits=N)`; the site scales it to the programme only when programme credits are explicit, as a labelled estimate. An "up to" amount sets `amount_is_cap=True`; `amount_levels` lists the levels (`master`, `phd`) the amount is documented for. A cap with no levels, or levels without the programme's, is shown but never counted in max scholarship. Deadlines are `deadlines=[deadline_entry(date, intake_label)]`, one fact per row, ISO date at the stated precision.
+
+**PDF sources.** A source of kind `scholarship`, `tuition` or `admission` may be a PDF: fetch keeps the robots.txt check and the size cap, reads its text with the pinned pure-Python `pypdf`, and hashes the normalised text (blank lines dropped, whitespace squashed). Adapters see it as a page whose lines follow the PDF's own line breaks, so match clauses across `line..line+n`. Other kinds reject PDFs.
 
 Programme ids: `<cc>-<uni-slug>-<master|phd>-<prog-slug>-<year>`, for example `nz-auckland-master-ds-2027`.
 

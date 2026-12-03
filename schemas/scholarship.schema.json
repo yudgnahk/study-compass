@@ -12,6 +12,22 @@
       "title": "AwardType",
       "type": "string"
     },
+    "DatePrecision": {
+      "enum": [
+        "day",
+        "month"
+      ],
+      "title": "DatePrecision",
+      "type": "string"
+    },
+    "DegreeLevel": {
+      "enum": [
+        "master",
+        "phd"
+      ],
+      "title": "DegreeLevel",
+      "type": "string"
+    },
     "FieldEvidence": {
       "additionalProperties": false,
       "properties": {
@@ -63,6 +79,38 @@
       "title": "FieldEvidence",
       "type": "object"
     },
+    "ScholarshipDeadline": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$",
+          "title": "Date",
+          "type": "string"
+        },
+        "intake": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Intake"
+        },
+        "precision": {
+          "$ref": "#/$defs/DatePrecision"
+        }
+      },
+      "required": [
+        "date",
+        "precision"
+      ],
+      "title": "ScholarshipDeadline",
+      "type": "object"
+    },
     "VerificationStatus": {
       "enum": [
         "unverified",
@@ -76,6 +124,26 @@
   },
   "additionalProperties": false,
   "properties": {
+    "amount_is_cap": {
+      "default": false,
+      "title": "Amount Is Cap",
+      "type": "boolean"
+    },
+    "amount_levels": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/DegreeLevel"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Amount Levels"
+    },
     "award_period": {
       "anyOf": [
         {
@@ -118,18 +186,13 @@
       "default": null,
       "title": "Currency"
     },
-    "deadline": {
-      "anyOf": [
-        {
-          "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$",
-          "type": "string"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": null,
-      "title": "Deadline"
+    "deadlines": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ScholarshipDeadline"
+      },
+      "title": "Deadlines",
+      "type": "array"
     },
     "eligibility_text": {
       "anyOf": [

@@ -70,13 +70,14 @@ def test_auckland_record(tmp_path):
     assert (award["award_type"], award["stipend_amount"], award["currency"]) == ("mixed", 35468, "NZD")
     assert award["tuition_percent"] is None  # the page says tuition is paid, not how much
     assert award["award_period"] == "Up to 42 months of full-time study"
+    assert award["amount_is_cap"] is True  # "stipend of up to"
 
 
 def test_canterbury_record_has_no_invented_nationality(tmp_path):
     _, award = award_of(tmp_path, canterbury)
     assert (award["stipend_amount"], award["currency"], award["award_type"]) == (32650, "NZD", "mixed")
     assert award["international_eligible"] is None and award["eligible_nationalities"] is None
-    assert award["deadline"] is None
+    assert award["deadlines"] == []
 
 
 @pytest.mark.parametrize("module,old,new,field", [

@@ -42,7 +42,10 @@
         "verification_status": "unverified"
       }
     ],
-    "verified_at": "2026-12-02T00:00:00Z"
+    "verified_at": "2026-12-02T00:00:00Z",
+    "duration_months_min": null,
+    "duration_months_max": null,
+    "tuition_basis_credits": null
   },
   {
     "id": "fake-de-mockstadt-msc-ai-2027",
@@ -85,7 +88,10 @@
         "verification_status": "unverified"
       }
     ],
-    "verified_at": null
+    "verified_at": null,
+    "duration_months_min": null,
+    "duration_months_max": null,
+    "tuition_basis_credits": null
   },
   {
     "id": "fake-nl-dummyton-msc-econ-2027",
@@ -131,7 +137,10 @@
         "verification_status": "unverified"
       }
     ],
-    "verified_at": "2026-11-20T00:00:00Z"
+    "verified_at": "2026-11-20T00:00:00Z",
+    "duration_months_min": null,
+    "duration_months_max": null,
+    "tuition_basis_credits": null
   },
   {
     "id": "fake-au-samplebourne-msc-cs-2027",
@@ -174,7 +183,10 @@
         "verification_status": "unverified"
       }
     ],
-    "verified_at": null
+    "verified_at": null,
+    "duration_months_min": null,
+    "duration_months_max": null,
+    "tuition_basis_credits": null
   },
   {
     "id": "fake-nz-placeholder-phd-bio-2027",
@@ -210,7 +222,10 @@
       "src-fake-1"
     ],
     "evidence": [],
-    "verified_at": null
+    "verified_at": null,
+    "duration_months_min": null,
+    "duration_months_max": null,
+    "tuition_basis_credits": null
   },
   {
     "id": "fake-nl-stubville-msc-phys-2027",
@@ -235,7 +250,10 @@
       "src-fake-1"
     ],
     "evidence": [],
-    "verified_at": null
+    "verified_at": null,
+    "duration_months_min": null,
+    "duration_months_max": null,
+    "tuition_basis_credits": null
   },
   {
     "id": "fake-us-testfield-msc-ds-2027",
@@ -280,6 +298,9 @@
         "verification_status": "unverified"
       }
     ],
-    "verified_at": "2026-10-01T00:00:00Z"
+    "verified_at": "2026-10-01T00:00:00Z",
+    "duration_months_min": null,
+    "duration_months_max": null,
+    "tuition_basis_credits": null
   }
 ]

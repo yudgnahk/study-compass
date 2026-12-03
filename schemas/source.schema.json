@@ -25,6 +25,18 @@
   },
   "additionalProperties": false,
   "properties": {
+    "adapter_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Adapter Hash"
+    },
     "content_hash": {
       "anyOf": [
         {

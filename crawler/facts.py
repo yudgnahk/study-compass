@@ -38,8 +38,8 @@ class ScholarshipIdentity:
 class Fact:
     """One value parsed from a page. `assumed` marks a part the page does not state (never verifiable).
 
-    field is a programme field, "tuition", "tuition_range", "tuition_note", "other_fee", "intake" or
-    "scholarship" (value: a dict of Scholarship attributes whose first key names the evidence path).
+    field is a programme field, "duration_range", "tuition", "tuition_range", "tuition_note", "other_fee",
+    "intake" or "scholarship" (value: a dict of Scholarship attributes whose first key names the evidence path).
     `printed` is the amount as printed when `tuition_raw` has an included fee taken out.
     """
 
@@ -56,5 +56,14 @@ class ProgrammeEntry:
     """One programme read from a shared source; `extract(page)` returns facts for this programme only."""
 
     identity: Identity
+    expected: tuple[str, ...]
+    extract: Callable[[Any], list[Fact]]
+
+
+@dataclass(frozen=True)
+class ScholarshipEntry:
+    """One scholarship read from a shared source; `extract(page)` returns its scholarship facts only."""
+
+    identity: ScholarshipIdentity
     expected: tuple[str, ...]
     extract: Callable[[Any], list[Fact]]

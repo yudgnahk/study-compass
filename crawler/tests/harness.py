@@ -10,7 +10,7 @@ from extract import Evidenced, run_adapter
 from fetch import FetchResult, FetchStatus
 from main import run
 from models import Source
-from page import to_page
+from page import text_to_page, to_page
 
 FIXTURES = Path(__file__).parent / "fixtures" / "pages"
 DATA = Path(__file__).resolve().parents[2] / "data"
@@ -23,9 +23,15 @@ def html_of(fixture: str) -> str:
     return (FIXTURES / fixture).read_text()
 
 
+def page_of(module: ModuleType, fixture: str):
+    """A fixture as the crawler sees it: .txt is a PDF's extracted text, anything else is HTML."""
+    make = text_to_page if fixture.endswith(".txt") else to_page
+    return make(module.SOURCE_ID, REGISTRY[module.SOURCE_ID]["url"], html_of(fixture))
+
+
 def parse(module: ModuleType, fixture: str) -> dict[str, Evidenced]:
     """Evidenced facts keyed by evidence field_path."""
-    page = to_page(module.SOURCE_ID, REGISTRY[module.SOURCE_ID]["url"], html_of(fixture))
+    page = page_of(module, fixture)
     return {e.evidence.field_path: e for e in run_adapter(module, page, NOW)}
 
 
@@ -52,7 +58,12 @@ class FakeFetcher:
         out = {}
         for s in sources:
             page = self.pages[s.id]
-            out[s.id] = page if isinstance(page, FetchResult) else FetchResult(s.id, FetchStatus.ok, 200, page)
+            if isinstance(page, FetchResult):
+                out[s.id] = page
+            elif s.url.endswith(".pdf"):  # fixture text stands in for the PDF's extracted text
+                out[s.id] = FetchResult(s.id, FetchStatus.ok, 200, pdf_text=page)
+            else:
+                out[s.id] = FetchResult(s.id, FetchStatus.ok, 200, page)
         return out
 
 

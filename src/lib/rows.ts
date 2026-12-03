@@ -4,6 +4,7 @@ import type { FxSnapshot, Intake, Programme, Scholarship, VerificationStatus } f
 export interface TuitionView {
   raw: number | null;
   basis: Programme["tuition_basis"];
+  basis_credits: number | null;
   range_min: number | null;
   range_max: number | null;
   fee_year: string | null;
@@ -20,6 +21,8 @@ export interface Row {
   subjects: string[];
   academic_year: string;
   duration_months: number | null;
+  duration_months_min: number | null;
+  duration_months_max: number | null;
   tuition_status: VerificationStatus;
   tuition: TuitionView;
   intakes: Intake[];
@@ -45,10 +48,13 @@ export function buildRows(
       subjects: p.subjects,
       academic_year: p.academic_year,
       duration_months: p.duration_months,
+      duration_months_min: p.duration_months_min,
+      duration_months_max: p.duration_months_max,
       tuition_status: p.tuition_status,
       tuition: {
         raw: p.tuition_raw,
         basis: p.tuition_basis,
+        basis_credits: p.tuition_basis_credits,
         range_min: p.tuition_range_min,
         range_max: p.tuition_range_max,
         fee_year: p.tuition_academic_year,

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { applyFilters, DEFAULT_FILTERS, isFiltered, parseFilters, serializeFilters, type Filters, type SortKey } from "../lib/filters";
 import { intakeYears, nextDeadline, todayIso } from "../lib/dates";
-import { DASH, formatDuration, formatPartialDate, LEVEL_LABEL, STATUS_LABEL } from "../lib/format";
+import { DASH, formatDurationView, formatPartialDate, LEVEL_LABEL, STATUS_LABEL } from "../lib/format";
 import type { Row } from "../lib/rows";
 import { MaxCell, NetCell, RawCell } from "./FinanceCells";
 
@@ -15,6 +15,9 @@ interface Props {
 }
 
 const uniq = (xs: string[]) => [...new Set(xs)].sort();
+
+const durationOf = (r: Row): string =>
+  formatDurationView({ months: r.duration_months, min: r.duration_months_min, max: r.duration_months_max });
 
 function Select(props: { id: string; label: string; value: string; onChange: (v: string) => void; options: [string, string][]; any: string }) {
   return (
@@ -238,7 +241,7 @@ export default function Directory({ rows, fx }: Props) {
                     <td className="px-3 py-2">{r.university}</td>
                     <td className="px-3 py-2">{r.country}{r.city ? ` / ${r.city}` : ""}</td>
                     <td className="px-3 py-2"><ProgrammeLink row={r} /></td>
-                    <td className="px-3 py-2 whitespace-nowrap">{formatDuration(r.duration_months)}</td>
+                    <td className="px-3 py-2 whitespace-nowrap">{durationOf(r)}</td>
                     <td className="px-3 py-2"><RawCell row={r} /></td>
                     <td className="px-3 py-2"><MaxCell f={r.finance} /></td>
                     <td className="px-3 py-2"><NetCell f={r.finance} /></td>
@@ -264,7 +267,7 @@ export default function Directory({ rows, fx }: Props) {
                   <div><dt className="text-xs text-slate-500">Raw Tuition</dt><dd><RawCell row={r} /></dd></div>
                   <div><dt className="text-xs text-slate-500">Max Scholarship</dt><dd><MaxCell f={r.finance} /></dd></div>
                   <div><dt className="text-xs text-slate-500">Net Tuition</dt><dd><NetCell f={r.finance} /></dd></div>
-                  <div><dt className="text-xs text-slate-500">Duration</dt><dd>{formatDuration(r.duration_months)}</dd></div>
+                  <div><dt className="text-xs text-slate-500">Duration</dt><dd>{durationOf(r)}</dd></div>
                   <div><dt className="text-xs text-slate-500">Next Deadline</dt><dd><Deadline row={r} today={today} /></dd></div>
                   <div><dt className="text-xs text-slate-500">Last Verified</dt><dd><Verified row={r} /></dd></div>
                 </dl>

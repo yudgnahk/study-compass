@@ -1,0 +1,42 @@
+{
+  "$defs": {
+    "DatePrecision": {
+      "enum": [
+        "day",
+        "month"
+      ],
+      "title": "DatePrecision",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "date": {
+      "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$",
+      "title": "Date",
+      "type": "string"
+    },
+    "intake": {
+      "anyOf": [
+        {
+          "maxLength": 300,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Intake"
+    },
+    "precision": {
+      "$ref": "#/$defs/DatePrecision"
+    }
+  },
+  "required": [
+    "date",
+    "precision"
+  ],
+  "title": "ScholarshipDeadline",
+  "type": "object"
+}

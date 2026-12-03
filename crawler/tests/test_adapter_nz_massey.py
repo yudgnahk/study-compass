@@ -48,7 +48,10 @@ def test_selected_entry_programme_gets_no_standard_deadline():
 def test_programme_pages():
     for module, fixture in PROGRAMMES.items():
         facts = parse(module, fixture)
-        assert facts["credits"].fact.value == 180 and facts["duration_months"].fact.value == 18
+        assert facts["credits"].fact.value == 180
+        # "12-18 months" is a range: never stored as its upper bound
+        assert facts["duration_months"].fact.field == "duration_range"
+        assert facts["duration_months"].fact.value == {"duration_months_min": 12, "duration_months_max": 18}
     assert parse(mfin, PROGRAMMES[mfin])["name"].fact.value == "Master of Finance"
     fee = parse(mmgt, PROGRAMMES[mmgt])["other_fees.student-services-fee-on-campus-120-credits-full-time"]
     assert fee.fact.value["amount"] == 1236
@@ -72,6 +75,9 @@ def test_sources_merge_into_two_programmes(tmp_path):
     assert set(records) == {FIN, MGT}
     assert records[FIN]["tuition_range_min"] == 41040 and records[MGT]["tuition_raw"] == 61640
     assert len(records[FIN]["intakes"]) == 2 and records[MGT]["credits"] == 180
+    for pid in (FIN, MGT):
+        assert (records[pid]["duration_months"], records[pid]["duration_months_min"],
+                records[pid]["duration_months_max"]) == (None, 12, 18)
 
 
 COMPANIONS = {due: DUE, mfin: PROGRAMMES[mfin], mmgt: PROGRAMMES[mmgt]}
@@ -98,7 +104,7 @@ def test_deadline_change_is_reported_for_both_programmes(tmp_path):
 
 
 def test_programme_unchanged_and_changed(tmp_path):
-    check_unchanged_and_changed(tmp_path, mfin, PROGRAMMES[mfin], "12-18 months", "12-24 months", "duration_months")
+    check_unchanged_and_changed(tmp_path, mfin, PROGRAMMES[mfin], "12-18 months", "12-24 months", "duration_months_max")
 
 
 def test_grant_unchanged_and_changed(tmp_path):

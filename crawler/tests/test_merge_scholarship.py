@@ -45,3 +45,28 @@ def test_explicit_award_type_wins_and_no_facts_is_an_error():
     assert s.award_type == "mixed"
     with pytest.raises(ExtractionError):
         merge_scholarship(IDENTITY, None, {})
+
+
+def deadline_fact(date, intake, source="src-a"):
+    row = {"date": date, "intake": intake, "precision": "day" if len(date) == 10 else "month"}
+    ev = FieldEvidence(source_id=source, field_path=f"scholarship.deadlines.{date}", excerpt="x",
+                       retrieved_at=NOW, verification_status="verified")
+    return Evidenced(Fact("scholarship", {"deadlines": [row]}, "x"), ev)
+
+
+def test_deadline_rows_accumulate_per_source_and_a_dropped_row_loses_its_evidence():
+    first = merge_scholarship(IDENTITY, None, {"src-a": [deadline_fact("2027-04-26", "S2"),
+                                                          deadline_fact("2026-11-18", "S1")]})
+    assert [(d.date, d.intake) for d in first.deadlines] == [("2026-11-18", "S1"), ("2027-04-26", "S2")]
+    assert {e.field_path for e in first.evidence} == {"scholarship.deadlines.2026-11-18",
+                                                      "scholarship.deadlines.2027-04-26"}
+    second = merge_scholarship(IDENTITY, first, {"src-a": [deadline_fact("2027-04-30", "S2")]})
+    assert [d.date for d in second.deadlines] == ["2027-04-30"]
+    assert {e.field_path for e in second.evidence} == {"scholarship.deadlines.2027-04-30"}
+
+
+def test_other_attributes_survive_a_deadline_update():
+    base = merge_scholarship(IDENTITY, None, {"src-a": [evidenced("tuition_amount", tuition_amount=5.0,
+                                                                   currency="NZD")]})
+    out = merge_scholarship(IDENTITY, base, {"src-b": [deadline_fact("2027-04", None, "src-b")]})
+    assert out.tuition_amount == 5 and out.deadlines[0].precision == "month"

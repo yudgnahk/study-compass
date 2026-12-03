@@ -34,6 +34,8 @@ pydantic-core==2.50.5
     # via pydantic
 pygments==2.21.0
     # via pytest
+pypdf==7.2.0
+    # via study-compass-crawler
 pytest==9.2.0
     # via study-compass-crawler
 soupsieve==4.1.4

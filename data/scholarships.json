@@ -1,10 +1,12 @@
 [
   {
+    "amount_is_cap": false,
+    "amount_levels": null,
     "award_period": "Fee waiver for the standard candidature (up to 4 years for a PhD)",
     "award_type": "mixed",
     "country": "AU",
     "currency": null,
-    "deadline": null,
+    "deadlines": [],
     "eligibility_text": "Competitive rounds: domestic applicants, or international applicants who completed or are completing a relevant Australian or New Zealand qualification",
     "eligible_nationalities": null,
     "eligible_programme_ids": [],
@@ -13,7 +15,7 @@
         "academic_year": null,
         "excerpt": "At Adelaide University, international graduate researchers with any major scholarship administered by the Adelaide University Graduate Research School are entitled to a fee waiver for",
         "field_path": "scholarship.award_period",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-au-adelaide-research-scholarships",
         "verification_status": "verified"
       },
@@ -21,7 +23,7 @@
         "academic_year": null,
         "excerpt": "a stipend (living allowance) for the duration of the scholarship, a 100% tuition fee waiver for the duration of the award,",
         "field_path": "scholarship.award_type",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-au-adelaide-research-scholarships",
         "verification_status": "verified"
       },
@@ -29,7 +31,7 @@
         "academic_year": null,
         "excerpt": "eligible to apply in these competitive scholarship rounds, you must be a domestic applicant, or an international applicant who has completed (or is completing) a",
         "field_path": "scholarship.eligibility_text",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-au-adelaide-research-scholarships",
         "verification_status": "verified"
       },
@@ -37,7 +39,7 @@
         "academic_year": null,
         "excerpt": "a 100% tuition fee waiver for the duration of the award,",
         "field_path": "scholarship.tuition_percent",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-au-adelaide-research-scholarships",
         "verification_status": "verified"
       }
@@ -58,11 +60,13 @@
     "verification_status": "verified"
   },
   {
+    "amount_is_cap": false,
+    "amount_levels": null,
     "award_period": "Up to 14 research periods (tuition fee offset)",
     "award_type": "mixed",
     "country": "AU",
     "currency": "AUD",
-    "deadline": null,
+    "deadlines": [],
     "eligibility_text": null,
     "eligible_nationalities": null,
     "eligible_programme_ids": [],
@@ -71,7 +75,7 @@
         "academic_year": null,
         "excerpt": "RTP Stipend Scholarship International students",
         "field_path": "scholarship.international_eligible",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-au-sydney-rtp-international",
         "verification_status": "verified"
       },
@@ -79,7 +83,7 @@
         "academic_year": null,
         "excerpt": "$44,293 p.a. stipend (2027 rate)",
         "field_path": "scholarship.stipend_amount",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-au-sydney-rtp-international",
         "verification_status": "unverified"
       },
@@ -87,7 +91,7 @@
         "academic_year": null,
         "excerpt": "100% tuition fees for up to 14 research periods.",
         "field_path": "scholarship.tuition_percent",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-au-sydney-rtp-international",
         "verification_status": "verified"
       }
@@ -108,11 +112,13 @@
     "verification_status": "unverified"
   },
   {
+    "amount_is_cap": false,
+    "amount_levels": null,
     "award_period": "Tuition reduced to EUR 5,613.12 per year (2026-27 academic year)",
     "award_type": "unknown",
     "country": "BE",
     "currency": null,
-    "deadline": null,
+    "deadlines": [],
     "eligibility_text": "Students not professionally active who apply within two years of their initial master's degree",
     "eligible_nationalities": null,
     "eligible_programme_ids": [
@@ -123,7 +129,7 @@
         "academic_year": null,
         "excerpt": "For the 2026-2027 academic year, tuition fees will be reduced to €5,613.12 per year. The updated amount for the 2027-2028 academic year will be published",
         "field_path": "scholarship.award_period",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-be-kuleuven-mai-fee-waiver",
         "verification_status": "verified"
       },
@@ -131,7 +137,7 @@
         "academic_year": null,
         "excerpt": "fee waivers will be granted to students who have not been active professionally and who apply for the Master of Artificial Intelligence no later than",
         "field_path": "scholarship.eligibility_text",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-be-kuleuven-mai-fee-waiver",
         "verification_status": "verified"
       },
@@ -139,7 +145,7 @@
         "academic_year": null,
         "excerpt": "Eligible programme(s) Advanced Master of Artificial Intelligence",
         "field_path": "scholarship.eligible_programme_ids",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-be-kuleuven-mai-fee-waiver",
         "verification_status": "verified"
       },
@@ -147,7 +153,7 @@
         "academic_year": null,
         "excerpt": "Eligible nationalities All nationalities are eligible.",
         "field_path": "scholarship.international_eligible",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-be-kuleuven-mai-fee-waiver",
         "verification_status": "verified"
       },
@@ -155,7 +161,7 @@
         "academic_year": null,
         "excerpt": "Duration Max. one academic year",
         "field_path": "scholarship.renewal_conditions",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-be-kuleuven-mai-fee-waiver",
         "verification_status": "verified"
       }
@@ -176,11 +182,13 @@
     "verification_status": "verified"
   },
   {
+    "amount_is_cap": true,
+    "amount_levels": null,
     "award_period": "Up to 42 months of full-time study",
     "award_type": "mixed",
     "country": "NZ",
     "currency": "NZD",
-    "deadline": null,
+    "deadlines": [],
     "eligibility_text": "Any student offered a place in a doctoral programme is considered",
     "eligible_nationalities": null,
     "eligible_programme_ids": [
@@ -191,7 +199,7 @@
         "academic_year": null,
         "excerpt": "In 2026, the Scholarship provides a tax-free stipend of up to $35,468 pa, with an annual CPI adjustment to the stipend value, for up to",
         "field_path": "scholarship.award_type",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-auckland-doctoral-scholarship-intl",
         "verification_status": "verified"
       },
@@ -199,7 +207,7 @@
         "academic_year": null,
         "excerpt": "Any student who is to be offered a place in a doctoral programme will be eligible for scholarship consideration prior to receiving their offer of",
         "field_path": "scholarship.eligible_programme_ids",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-auckland-doctoral-scholarship-intl",
         "verification_status": "verified"
       },
@@ -207,7 +215,7 @@
         "academic_year": null,
         "excerpt": "Doctoral scholarships for international students",
         "field_path": "scholarship.international_eligible",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-auckland-doctoral-scholarship-intl",
         "verification_status": "verified"
       },
@@ -215,7 +223,7 @@
         "academic_year": null,
         "excerpt": "In 2026, the Scholarship provides a tax-free stipend of up to $35,468 pa, with an annual CPI adjustment to the stipend value, for up to",
         "field_path": "scholarship.stipend_amount",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-auckland-doctoral-scholarship-intl",
         "verification_status": "unverified"
       }
@@ -236,11 +244,82 @@
     "verification_status": "unverified"
   },
   {
+    "amount_is_cap": false,
+    "amount_levels": null,
+    "award_period": "1-3 years, as stated in the offer of the award",
+    "award_type": "unknown",
+    "country": "NZ",
+    "currency": null,
+    "deadlines": [],
+    "eligibility_text": "Recognised bachelor's degree from Vietnam with a GPA of 7.0/10 or above; this page says it can be held concurrently with the UC Southeast Asia High Achievers Scholarship",
+    "eligible_nationalities": null,
+    "eligible_programme_ids": [],
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "7.3 The scholarship is tenable for 1- 3 years, as outlined in the offer of the award.",
+        "field_path": "scholarship.award_period",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-business-deans-award-regs",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Students with a recognised bachelor's degree from Vietnam and achieved a GPA of 7.0/10 or above are eligible for the UC Dean's Award (valued NZ$8,000).",
+        "field_path": "scholarship.eligibility_text",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-business-from-vietnam",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "2.1 Recipients must be full-fee paying international students1.",
+        "field_path": "scholarship.international_eligible",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-business-deans-award-regs",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "7.5 The award may be withdrawn, and any paid funds may be recovered if, during tenure, the recipient does not:",
+        "field_path": "scholarship.renewal_conditions",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-business-deans-award-regs",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Award, Southeast Asia Award, Fast Track Award and Partnership Award are not co- tenable with each other, other UC tuition fee awards or scholarships, and",
+        "field_path": "scholarship.stacking_rules",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-business-deans-award-regs",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "nz-canterbury-business-deans-award",
+    "international_eligible": true,
+    "name": "UC Dean's Award",
+    "renewal_conditions": "May be withdrawn and funds recovered if the enrolment, satisfactory academic engagement and progress, or University rules are not kept",
+    "source_ids": [
+      "src-nz-canterbury-business-deans-award-regs",
+      "src-nz-canterbury-business-from-vietnam"
+    ],
+    "stacking_allowed": null,
+    "stacking_rules": "Not co-tenable with other UC tuition fee awards or scholarships, or full external tuition fee scholarships or government sponsorship, unless the selection committee specifies otherwise",
+    "stipend_amount": null,
+    "tuition_amount": null,
+    "tuition_percent": null,
+    "university": "University of Canterbury",
+    "verification_status": "verified"
+  },
+  {
+    "amount_is_cap": false,
+    "amount_levels": null,
     "award_period": "Per 120 points, tuition for thesis-only enrolment up to 360 points",
     "award_type": "mixed",
     "country": "NZ",
     "currency": "NZD",
-    "deadline": null,
+    "deadlines": [],
     "eligibility_text": "Research doctoral degree in any discipline at UC",
     "eligible_nationalities": null,
     "eligible_programme_ids": [
@@ -251,7 +330,7 @@
         "academic_year": null,
         "excerpt": "Financial assistance to a value of $32,650 per 120 points + tuition fees for thesis-only enrolment for up to a total of 360 points.",
         "field_path": "scholarship.award_type",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-canterbury-doctoral-scholarships",
         "verification_status": "verified"
       },
@@ -259,7 +338,7 @@
         "academic_year": null,
         "excerpt": "To support students for study towards a research doctoral degree in any discipline at UC.",
         "field_path": "scholarship.eligible_programme_ids",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-canterbury-doctoral-scholarships",
         "verification_status": "verified"
       },
@@ -267,7 +346,7 @@
         "academic_year": null,
         "excerpt": "Financial assistance to a value of $32,650 per 120 points + tuition fees for thesis-only enrolment for up to a total of 360 points.",
         "field_path": "scholarship.stipend_amount",
-        "retrieved_at": "2026-12-03T11:16:07Z",
+        "retrieved_at": "2026-12-03T12:16:01Z",
         "source_id": "src-nz-canterbury-doctoral-scholarships",
         "verification_status": "unverified"
       }
@@ -285,6 +364,382 @@
     "tuition_amount": null,
     "tuition_percent": null,
     "university": "University of Canterbury",
+    "verification_status": "unverified"
+  },
+  {
+    "amount_is_cap": false,
+    "amount_levels": [
+      "master"
+    ],
+    "award_period": "One year (first year of full-time study)",
+    "award_type": "tuition_fixed",
+    "country": "NZ",
+    "currency": "NZD",
+    "deadlines": [
+      {
+        "date": "2026-10-24",
+        "intake": "Semester 1 2027",
+        "precision": "day"
+      },
+      {
+        "date": "2027-04-30",
+        "intake": "Semester 2 2027",
+        "precision": "day"
+      }
+    ],
+    "eligibility_text": "New full-fee paying international students; not previous UC students, including bachelor's graduates applying for a master's programme",
+    "eligible_nationalities": [
+      "ID",
+      "KH",
+      "MM",
+      "MY",
+      "PH",
+      "SG",
+      "TH",
+      "VN"
+    ],
+    "eligible_programme_ids": [],
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "7.3 The scholarship is tenable for one year.",
+        "field_path": "scholarship.award_period",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-sea-high-achievers-regs",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "made online at the Scholarships website2 by 11:59 pm (NZT) on 24 October 2026 for Semester 1 2027 and 30 April 2027 for Semester 2",
+        "field_path": "scholarship.deadlines.2026-10-24",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-sea-high-achievers-regs",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "online at the Scholarships website2 by 11:59 pm (NZT) on 24 October 2026 for Semester 1 2027 and 30 April 2027 for Semester 2 2027.",
+        "field_path": "scholarship.deadlines.2027-04-30",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-sea-high-achievers-regs",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "2.4 Applicants cannot be previous University of Canterbury students. This includes those who are applying for a higher level programme (e.g. bachelor’s degree graduate applying",
+        "field_path": "scholarship.eligibility_text",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-sea-high-achievers-regs",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "2.2 Applicants must be citizens of Cambodia, Indonesia, Malaysia, Myanmar, Philippines, Singapore, Thailand or Vietnam.",
+        "field_path": "scholarship.eligible_nationalities",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-sea-high-achievers-regs",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "2.1 Applicants must be new full-fee paying international students intending to enrol in either an undergraduate or a postgraduate1 programme at the University.",
+        "field_path": "scholarship.international_eligible",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-sea-high-achievers-regs",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "7.9 The scholarship may be withdrawn, and any paid funds may be recovered if, during tenure, the recipient does not:",
+        "field_path": "scholarship.renewal_conditions",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-sea-high-achievers-regs",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "7.7 This scholarship cannot be held concurrently with the UC International First Year Scholarship. 7.8 This scholarship cannot be held by students whose studies are",
+        "field_path": "scholarship.stacking_rules",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-sea-high-achievers-regs",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "above are eligible for the UC Dean's Award (valued NZ$8,000). It can be held concurrently with the UC Southeast Asia High Achievers Scholarship (valued NZ$20,000).",
+        "field_path": "scholarship.tuition_amount",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-business-from-vietnam",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "6.1 The scholarship provides tuition fee assistance at a value of $15,000 for undergraduate programmes and $20,000 for postgraduate programmes.",
+        "field_path": "scholarship.tuition_amount",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-canterbury-sea-high-achievers-regs",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-canterbury-sea-high-achievers",
+    "international_eligible": true,
+    "name": "UC Southeast Asia High Achievers Scholarship",
+    "renewal_conditions": "May be withdrawn and funds recovered if the enrolment, satisfactory academic engagement or University rules are not kept",
+    "source_ids": [
+      "src-nz-canterbury-business-from-vietnam",
+      "src-nz-canterbury-sea-high-achievers-regs"
+    ],
+    "stacking_allowed": null,
+    "stacking_rules": "Cannot be held concurrently with the UC International First Year Scholarship, or by students fully sponsored by a home government or the New Zealand Government",
+    "stipend_amount": null,
+    "tuition_amount": 20000,
+    "tuition_percent": null,
+    "university": "University of Canterbury",
+    "verification_status": "unverified"
+  },
+  {
+    "amount_is_cap": false,
+    "amount_levels": null,
+    "award_period": "One year duration",
+    "award_type": "tuition_fixed",
+    "country": "NZ",
+    "currency": "NZD",
+    "deadlines": [],
+    "eligibility_text": "We're looking for international students from any region who are intending to study full time with Massey University in 2027.",
+    "eligible_nationalities": null,
+    "eligible_programme_ids": [],
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "We're looking for international students from any region who are intending to study full time with Massey University in 2027.",
+        "field_path": "scholarship.international_eligible",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-massey-pg-intl-study-grants",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "NZ$10,000 towards tuition fees",
+        "field_path": "scholarship.tuition_amount",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-massey-pg-intl-study-grants",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "nz-massey-pg-international-study-grant",
+    "international_eligible": true,
+    "name": "Postgraduate International Study Grant",
+    "renewal_conditions": null,
+    "source_ids": [
+      "src-nz-massey-pg-intl-study-grants"
+    ],
+    "stacking_allowed": null,
+    "stacking_rules": null,
+    "stipend_amount": null,
+    "tuition_amount": 10000,
+    "tuition_percent": null,
+    "university": "Massey University",
+    "verification_status": "verified"
+  },
+  {
+    "amount_is_cap": false,
+    "amount_levels": null,
+    "award_period": "Applied to fees paid for the first year of study (first 120 credits)",
+    "award_type": "tuition_fixed",
+    "country": "NZ",
+    "currency": "NZD",
+    "deadlines": [
+      {
+        "date": "2026-11-18",
+        "intake": "Semester 1 2027 (all eligible programmes)",
+        "precision": "day"
+      },
+      {
+        "date": "2027-04-26",
+        "intake": "Semester 2 2027 (all eligible programmes)",
+        "precision": "day"
+      },
+      {
+        "date": "2027-08-06",
+        "intake": "Semester 2B 2027 (Master of Applied Business and New Zealand Certificate in English)",
+        "precision": "day"
+      }
+    ],
+    "eligibility_text": "New international learners starting full-time study in 2027",
+    "eligible_nationalities": null,
+    "eligible_programme_ids": [
+      "nz-unitec-master-applied-business-2027"
+    ],
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "For multi-year programmes commenced in 2027, the grant is only applied to the fees paid for the first year of study for the first 120",
+        "field_path": "scholarship.award_period",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-unitec-international-study-grant",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Semester 1 2027 (all eligible programmes): Wednesday, 18 November 2026",
+        "field_path": "scholarship.deadlines.2026-11-18",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-unitec-international-study-grant",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Semester 2 2027 (all eligible programmes): Monday, 26 April 2027",
+        "field_path": "scholarship.deadlines.2027-04-26",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-unitec-international-study-grant",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Semester 2B 2027 (Master of Applied Business and New Zealand Certificate in English): Friday, 6 August 2027",
+        "field_path": "scholarship.deadlines.2027-08-06",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-unitec-international-study-grant",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "1. Be an ākonga nō tāwāhi (being defined as an ‘international student’ by section 10(1) of the Education and Training Act 2020);",
+        "field_path": "scholarship.international_eligible",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-unitec-international-study-grant",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "1. They are recipients of another grant, scholarship, award, or other concessions from Unitec or external bodies;",
+        "field_path": "scholarship.stacking_allowed",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-unitec-international-study-grant",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Applied Business $3,000",
+        "field_path": "scholarship.tuition_amount",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-unitec-international-study-grant",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-unitec-international-study-grant",
+    "international_eligible": true,
+    "name": "Unitec International Study Grant",
+    "renewal_conditions": null,
+    "source_ids": [
+      "src-nz-unitec-international-study-grant"
+    ],
+    "stacking_allowed": false,
+    "stacking_rules": "Not eligible if the learner receives another grant, scholarship, award or concession from Unitec or external bodies",
+    "stipend_amount": null,
+    "tuition_amount": 3000,
+    "tuition_percent": null,
+    "university": "Unitec",
+    "verification_status": "unverified"
+  },
+  {
+    "amount_is_cap": true,
+    "amount_levels": [
+      "master"
+    ],
+    "award_period": "12 months",
+    "award_type": "tuition_fixed",
+    "country": "NZ",
+    "currency": "NZD",
+    "deadlines": [],
+    "eligibility_text": "Page headline for all study levels: Up to NZD$15,000 towards tuition fees; study levels: Undergraduate, Postgraduate (Taught), Postgraduate (Research)",
+    "eligible_nationalities": [
+      "BN",
+      "ID",
+      "KH",
+      "LA",
+      "MM",
+      "MY",
+      "PH",
+      "SG",
+      "TH",
+      "TL",
+      "VN"
+    ],
+    "eligible_programme_ids": [],
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "2.9. The scholarship tenure is 12 months.",
+        "field_path": "scholarship.award_period",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-vcies-sea-regulations",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Up to NZD$15,000 towards tuition fees Study level(s) Undergraduate, Postgraduate (Taught), Postgraduate (Research)",
+        "field_path": "scholarship.eligibility_text",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-vcies-sea-scholarship",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Burma, Cambodia, Indonesia, Laos, Malaysia, Myanmar, Philippines, Singapore, Thailand, Timor Leste, or Vietnam. If not a member of these countries, applicant’s should apply under the",
+        "field_path": "scholarship.eligible_nationalities",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-vcies-sea-regulations",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "1.1.2. be applying to enrol full-time in an undergraduate or postgraduate programme1, as a new international student to the University of Waikato.",
+        "field_path": "scholarship.international_eligible",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-vcies-sea-regulations",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "1.4. On-going eligibility is conditional on the recipient: 1.4.1. Enrolling within 12 months of the start date indicated in the Offer of Place used to",
+        "field_path": "scholarship.renewal_conditions",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-vcies-sea-regulations",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "5.1. The scholarship may not be held in conjunction with any of the following: 5.1.1. any other University of Waikato funded tuition fees scholarship, award,",
+        "field_path": "scholarship.stacking_allowed",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-vcies-sea-regulations",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "$15,000, and those studying postgraduate courses may receive up to $10,000.",
+        "field_path": "scholarship.tuition_amount",
+        "retrieved_at": "2026-12-03T12:16:01Z",
+        "source_id": "src-nz-waikato-vcies-sea-regulations",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-waikato-vcies-sea",
+    "international_eligible": true,
+    "name": "Vice-Chancellor's International Excellence Scholarship for South-East Asia",
+    "renewal_conditions": "Ongoing eligibility: enrol within 12 months of the offer start date, study full-time (at least 120 points) in the qualification applied for, and stay a fee-paying international student in New Zealand",
+    "source_ids": [
+      "src-nz-waikato-vcies-sea-regulations",
+      "src-nz-waikato-vcies-sea-scholarship"
+    ],
+    "stacking_allowed": false,
+    "stacking_rules": "Not to be held with any other University of Waikato funded tuition fee award, or an Education New Zealand or Manaaki scholarship",
+    "stipend_amount": null,
+    "tuition_amount": 10000,
+    "tuition_percent": null,
+    "university": "University of Waikato",
     "verification_status": "unverified"
   }
 ]
