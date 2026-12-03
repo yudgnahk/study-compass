@@ -113,6 +113,90 @@
   },
   {
     "amount_is_cap": false,
+    "amount_levels": [
+      "master"
+    ],
+    "award_period": "Per academic year, for a maximum of two academic years",
+    "award_type": "tuition_fixed",
+    "country": "BE",
+    "currency": "EUR",
+    "deadlines": [
+      {
+        "date": "2027-01-15",
+        "intake": null,
+        "precision": "day"
+      }
+    ],
+    "eligibility_text": "Previous degree obtained at a higher education institution outside Flanders",
+    "eligible_nationalities": null,
+    "eligible_programme_ids": [],
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Application deadline 15 January 2027, 23.59 CET",
+        "field_path": "scholarship.deadlines.2027-01-15",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-be-kuleuven-inspiring-outstanding-2027-28",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Previous degrees must have been obtained at a higher education institution outside Flanders. International students who have completed a credit mobility programme at a Flemish",
+        "field_path": "scholarship.eligibility_text",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-be-kuleuven-inspiring-outstanding-2027-28",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "All nationalities are eligible.",
+        "field_path": "scholarship.international_eligible",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-be-kuleuven-inspiring-outstanding-2027-28",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "The duration of the scholarship is one academic year for a 60 ECTS master's programme and two academic years for a 120 ECTS master's programme.",
+        "field_path": "scholarship.renewal_conditions",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-be-kuleuven-inspiring-outstanding-2027-28",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Students are not allowed to combine the KU Leuven Inspiring the Outstanding Scholarship with another full scholarship offered by KU Leuven, the Belgian national or",
+        "field_path": "scholarship.stacking_rules",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-be-kuleuven-inspiring-outstanding-2027-28",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Incoming students will receive a scholarship of € 13,200 per academic year",
+        "field_path": "scholarship.tuition_amount",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-be-kuleuven-inspiring-outstanding-2027-28",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "be-kuleuven-inspiring-outstanding-scholarship",
+    "international_eligible": true,
+    "name": "The Inspiring the Outstanding Scholarship",
+    "renewal_conditions": "One academic year for a 60 ECTS master's programme, two for 120 ECTS",
+    "source_ids": [
+      "src-be-kuleuven-inspiring-outstanding-2027-28"
+    ],
+    "stacking_allowed": null,
+    "stacking_rules": "Cannot be combined with another full scholarship from KU Leuven, the Belgian national or regional governments or the European Commission",
+    "stipend_amount": null,
+    "tuition_amount": 13200,
+    "tuition_percent": null,
+    "university": "KU Leuven",
+    "verification_status": "verified"
+  },
+  {
+    "amount_is_cap": false,
     "amount_levels": null,
     "award_period": "Tuition reduced to EUR 5,613.12 per year (2026-27 academic year)",
     "award_type": "unknown",
@@ -179,6 +263,725 @@
     "tuition_amount": null,
     "tuition_percent": null,
     "university": "KU Leuven",
+    "verification_status": "verified"
+  },
+  {
+    "amount_is_cap": false,
+    "amount_levels": null,
+    "award_period": "Reduced fee of EUR 4,300 instead of the standard EUR 7,800 for a full-time Master's programme of 60 ECTS credits",
+    "award_type": "unknown",
+    "country": "BE",
+    "currency": null,
+    "deadlines": [],
+    "eligibility_text": "Outstanding non-EEA students academically approved by their faculty for a Master's programme",
+    "eligible_nationalities": null,
+    "eligible_programme_ids": [],
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "standard tuition fee of 7800 euro, selected non-EEA students pay a reduced fee of 4300 euro for a full-time Master's programme of 60 ECTS credits",
+        "field_path": "scholarship.award_period",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-be-uantwerp-high-potential-incentives",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": ". This incentive is awarded to outstanding non-EEA students who have been academically approved by their faculty for admission to a Master’s programme at the",
+        "field_path": "scholarship.international_eligible",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-be-uantwerp-high-potential-incentives",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "be-uantwerp-high-potential-incentive",
+    "international_eligible": true,
+    "name": "High Potential Incentive",
+    "renewal_conditions": null,
+    "source_ids": [
+      "src-be-uantwerp-high-potential-incentives"
+    ],
+    "stacking_allowed": null,
+    "stacking_rules": null,
+    "stipend_amount": null,
+    "tuition_amount": null,
+    "tuition_percent": null,
+    "university": "University of Antwerp",
+    "verification_status": "verified"
+  },
+  {
+    "amount_is_cap": false,
+    "amount_levels": [
+      "master"
+    ],
+    "award_period": "One-time grant; non-EEA students also pay only the EEA tuition rate (EUR 1,181.40 for 60 credits in 2026-27) for the duration of studies",
+    "award_type": "stipend",
+    "country": "BE",
+    "currency": "EUR",
+    "deadlines": [
+      {
+        "date": "2027-02-01",
+        "intake": null,
+        "precision": "day"
+      }
+    ],
+    "eligibility_text": "All nationalities except Russian citizens; previous degree from a higher education institution outside Flanders",
+    "eligible_nationalities": null,
+    "eligible_programme_ids": [
+      "be-uantwerp-master-ds-ai-2027"
+    ],
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Application deadline: 1 February 2027",
+        "field_path": "scholarship.deadlines.2027-02-01",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-be-uantwerp-master-mind",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Computer Science ( Computer Networks , Data Science and Artificial Intelligence , and Software Engineering )",
+        "field_path": "scholarship.eligible_programme_ids",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-be-uantwerp-master-mind",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "All nationalities can apply, except for Russian citizens (see reasons here ). The previous degree should have been obtained from a higher education institution outside",
+        "field_path": "scholarship.international_eligible",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-be-uantwerp-master-mind",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Students cannot combine this scholarship with another scholarship provided by the Flemish Government or an Erasmus Mundus scholarship.",
+        "field_path": "scholarship.stacking_rules",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-be-uantwerp-master-mind",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "The scholarship includes a one-time grant amount of €5375 and for non-EEA students, the standard tuition fee amount for the duration of the studies (€1181.4",
+        "field_path": "scholarship.stipend_amount",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-be-uantwerp-master-mind",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "be-uantwerp-master-mind",
+    "international_eligible": true,
+    "name": "Master Mind Scholarship (University of Antwerp)",
+    "renewal_conditions": null,
+    "source_ids": [
+      "src-be-uantwerp-master-mind"
+    ],
+    "stacking_allowed": null,
+    "stacking_rules": "Cannot be combined with another Flemish Government scholarship or an Erasmus Mundus scholarship",
+    "stipend_amount": 5375,
+    "tuition_amount": null,
+    "tuition_percent": null,
+    "university": "University of Antwerp",
+    "verification_status": "verified"
+  },
+  {
+    "amount_is_cap": false,
+    "amount_levels": null,
+    "award_period": "Full UCLouvain tuition fee for the duration of the Master's programme (two years)",
+    "award_type": "tuition_waiver",
+    "country": "BE",
+    "currency": null,
+    "deadlines": [],
+    "eligibility_text": "International applicants admitted to a Master's programme at the Ecole polytechnique de Louvain (EPL), including Engineering, Computer Science and Data Science",
+    "eligible_nationalities": null,
+    "eligible_programme_ids": [],
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "The EPL Excellence Scholarships cover the full UCLouvain tuition fee for the duration of the Master’s programme (two years), provided that the student’s academic performance",
+        "field_path": "scholarship.award_type",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-be-uclouvain-epl-excellence-scholarships",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master’s degree at the Université catholique de Louvain (UCLouvain). The scholarships are open to international applicants admitted to a Master’s programme at the École polytechnique",
+        "field_path": "scholarship.international_eligible",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-be-uclouvain-epl-excellence-scholarships",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "years), provided that the student’s academic performance during the first Master year is satisfactory (i.e. all courses are credited, with a minimum GPA of 13/20).",
+        "field_path": "scholarship.renewal_conditions",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-be-uclouvain-epl-excellence-scholarships",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "be-uclouvain-epl-excellence-scholarship",
+    "international_eligible": true,
+    "name": "EPL Excellence Scholarships",
+    "renewal_conditions": "Satisfactory first-year results: all courses credited, minimum GPA of 13/20",
+    "source_ids": [
+      "src-be-uclouvain-epl-excellence-scholarships"
+    ],
+    "stacking_allowed": null,
+    "stacking_rules": null,
+    "stipend_amount": null,
+    "tuition_amount": null,
+    "tuition_percent": null,
+    "university": "UCLouvain",
+    "verification_status": "verified"
+  },
+  {
+    "amount_is_cap": false,
+    "amount_levels": null,
+    "award_period": "EUR 300 per month, split between a private sponsor and the government; normal length two semesters",
+    "award_type": "stipend",
+    "country": "DE",
+    "currency": "EUR",
+    "deadlines": [],
+    "eligibility_text": "Students enrolled at TU Darmstadt within the regular study timeframe, in bachelor and master programmes from the first semester",
+    "eligible_nationalities": null,
+    "eligible_programme_ids": [],
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "The sum of the scholarship is 300 Euro per month, which is split between a private sponsor and the government.",
+        "field_path": "scholarship.award_period",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-de-tuda-deutschlandstipendium-faq",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "All students who are currently enrolled at the TU Darmstadt and are still within the regular study timeframe (the prescribed amount of semesters for your",
+        "field_path": "scholarship.eligibility_text",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-de-tuda-deutschlandstipendium-faq",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Can international students also apply? Yes, international students are also eligible to receive the Deutschlandstipendium. In this case, the applicant have to submit a translation",
+        "field_path": "scholarship.international_eligible",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-de-tuda-deutschlandstipendium-faq",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "length is two semesters. Recipients may apply each year for a scholarship extension, in which case the student’s performance will again be monitored. A student",
+        "field_path": "scholarship.renewal_conditions",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-de-tuda-deutschlandstipendium-faq",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "and abilities-based financial aid from any national or international institutions are not eligible for the Deutschlandstipendium. This does not apply if the sum of the",
+        "field_path": "scholarship.stacking_rules",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-de-tuda-deutschlandstipendium-faq",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "The sum of the scholarship is 300 Euro per month, which is split between a private sponsor and the government.",
+        "field_path": "scholarship.stipend_amount",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-de-tuda-deutschlandstipendium-faq",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "de-tuda-deutschlandstipendium",
+    "international_eligible": true,
+    "name": "Deutschlandstipendium",
+    "renewal_conditions": "Renewable each year on monitored performance, until the end of the regular study timeframe",
+    "source_ids": [
+      "src-de-tuda-deutschlandstipendium-faq"
+    ],
+    "stacking_allowed": null,
+    "stacking_rules": "Not combinable with other achievement and abilities-based aid (a small-amount exception applies)",
+    "stipend_amount": 300,
+    "tuition_amount": null,
+    "tuition_percent": null,
+    "university": "Technical University of Darmstadt",
+    "verification_status": "verified"
+  },
+  {
+    "amount_is_cap": false,
+    "amount_levels": null,
+    "award_period": null,
+    "award_type": "unknown",
+    "country": "IE",
+    "currency": null,
+    "deadlines": [],
+    "eligibility_text": "High-calibre international students studying at NFQ level 9 or 10 (master's, postgraduate diploma or PhD) in Ireland",
+    "eligible_nationalities": null,
+    "eligible_programme_ids": [],
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "high-calibre international students who wish to study at National Framework of Qualifications (NFQ) levels 9 or 10 (master’s, postgraduate diploma or PhD) in Ireland. The",
+        "field_path": "scholarship.eligibility_text",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-ie-hea-goi-ies",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "The Government of Ireland International Education Scholarship (GOI-IES) programme supports high-calibre international students who wish to study at National Framework of Qualifications (NFQ) levels 9",
+        "field_path": "scholarship.international_eligible",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-ie-hea-goi-ies",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "ie-goi-ies",
+    "international_eligible": true,
+    "name": "Government of Ireland International Education Scholarship",
+    "renewal_conditions": null,
+    "source_ids": [
+      "src-ie-hea-goi-ies"
+    ],
+    "stacking_allowed": null,
+    "stacking_rules": null,
+    "stipend_amount": null,
+    "tuition_amount": null,
+    "tuition_percent": null,
+    "university": "Higher Education Authority",
+    "verification_status": "verified"
+  },
+  {
+    "amount_is_cap": true,
+    "amount_levels": null,
+    "award_period": "Monetary grant for the standard ISEE band (100%) and fuori sede status",
+    "award_type": "stipend",
+    "country": "IT",
+    "currency": "EUR",
+    "deadlines": [
+      {
+        "date": "2026-12-10",
+        "intake": "ISEEUP signature",
+        "precision": "day"
+      },
+      {
+        "date": "2027-02-10",
+        "intake": "Residence permit upload",
+        "precision": "day"
+      }
+    ],
+    "eligibility_text": "Means-tested: the ISEEUP replaces the ISEE when the student's household lives or has income outside Italy",
+    "eligible_nationalities": null,
+    "eligible_programme_ids": [],
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "entro il termine perentorio del 10 dicembre 2026",
+        "field_path": "scholarship.deadlines.2026-12-10",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-it-lazio-disco-international-faq",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Se hai già un permesso valido: Devi caricarlo entro il 10 febbraio 2027 per la borsa di studio , ed entro il",
+        "field_path": "scholarship.deadlines.2027-02-10",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-it-lazio-disco-international-faq",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "è l’Indicatore della Situazione Economica Equivalente Parificato. Sostituisce l’ISEE per il diritto allo studio se il tuo nucelo familiare risiede o ha redditi in un",
+        "field_path": "scholarship.eligibility_text",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-it-lazio-disco-international-faq",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Se sei un cittadino extra-UE, devi caricare i documenti nella sezione “Profilo” della tua Area Riservata:",
+        "field_path": "scholarship.international_eligible",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-it-lazio-disco-international-faq",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "della borsa di studio monetaria. Ad esempio, per la fascia ISEE standard (100%): Lo studente fuori sede ha diritto a una borsa di € 6.571,11",
+        "field_path": "scholarship.stipend_amount",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-it-lazio-disco-borsa-fuori-sede",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "it-lazio-disco-borsa-di-studio",
+    "international_eligible": true,
+    "name": "Lazio DiSCo Regional Scholarship (Borsa di studio)",
+    "renewal_conditions": null,
+    "source_ids": [
+      "src-it-lazio-disco-borsa-fuori-sede",
+      "src-it-lazio-disco-international-faq"
+    ],
+    "stacking_allowed": null,
+    "stacking_rules": null,
+    "stipend_amount": 6571.11,
+    "tuition_amount": null,
+    "tuition_percent": null,
+    "university": "Lazio DiSCo",
+    "verification_status": "unverified"
+  },
+  {
+    "amount_is_cap": true,
+    "amount_levels": [
+      "master"
+    ],
+    "award_period": "Full tuition-fee waiver for all awards; some add a gross allowance of up to EUR 10,000 a year; students pay an administrative fee of about EUR 170",
+    "award_type": "mixed",
+    "country": "IT",
+    "currency": "EUR",
+    "deadlines": [
+      {
+        "date": "2027-03-04",
+        "intake": "English certificate",
+        "precision": "day"
+      }
+    ],
+    "eligibility_text": "International students who applied to the first year of an English-taught Master of Science programme during the early bird period, paying the application fee between 1 October and 1 December 2026",
+    "eligible_nationalities": null,
+    "eligible_programme_ids": [],
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "administrative fee of about €170. All scholarships include a full tuition-fee waiver, some of them will provide also an additional gross allowance up to 10,000€/year.",
+        "field_path": "scholarship.award_type",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-it-polimi-merit-scholarships",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "A valid certificate of English language proficiency must be submitted within March 4th, 2027 to be considered for a scholarship.",
+        "field_path": "scholarship.deadlines.2027-03-04",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-it-polimi-merit-scholarships",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Only international students who have submitted their admission application to the first year of a Master of Science program taught in English during the Early",
+        "field_path": "scholarship.international_eligible",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-it-polimi-merit-scholarships",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "it-polimi-merit-scholarship",
+    "international_eligible": true,
+    "name": "PoliMi Merit-based International Scholarships",
+    "renewal_conditions": null,
+    "source_ids": [
+      "src-it-polimi-merit-scholarships"
+    ],
+    "stacking_allowed": null,
+    "stacking_rules": null,
+    "stipend_amount": 10000,
+    "tuition_amount": null,
+    "tuition_percent": null,
+    "university": "Politecnico di Milano",
+    "verification_status": "verified"
+  },
+  {
+    "amount_is_cap": false,
+    "amount_levels": null,
+    "award_period": "First year of studies",
+    "award_type": "stipend",
+    "country": "NL",
+    "currency": "EUR",
+    "deadlines": [
+      {
+        "date": "2027-02-01",
+        "intake": "University of Groningen, 2027-2028",
+        "precision": "day"
+      }
+    ],
+    "eligibility_text": "Full-time bachelor's or master's programme at a participating Dutch higher education institution",
+    "eligible_nationalities": null,
+    "eligible_programme_ids": [],
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "The scholarship amounts to € 5,000. You will receive this in the first year of your studies. Please note that this is not a full-tuition",
+        "field_path": "scholarship.award_period",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-studyinnl-nl-scholarship",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "The deadline for the 2027–2028 academic year is 1 February 2027 (23:59 CET). You can find the application form below.",
+        "field_path": "scholarship.deadlines.2027-02-01",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-rug-nl-scholarship",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "You are applying for a full-time bachelor’s or master’s programme at one of the participating Dutch higher education institutions.",
+        "field_path": "scholarship.eligibility_text",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-studyinnl-nl-scholarship",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Your nationality is non-EEA.",
+        "field_path": "scholarship.international_eligible",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-studyinnl-nl-scholarship",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "one academic year only. It can be received only once in a lifetime and is granted during the first year of your studies. Please note",
+        "field_path": "scholarship.renewal_conditions",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-rug-nl-scholarship",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "A scholarship of €5,000 to contribute to your living costs in The Netherlands. You will receive this in the first year of your studies.",
+        "field_path": "scholarship.stipend_amount",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-rug-nl-scholarship",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "nl-nl-scholarship",
+    "international_eligible": true,
+    "name": "NL Scholarship",
+    "renewal_conditions": "Awarded for one academic year only; can be received once in a lifetime",
+    "source_ids": [
+      "src-nl-rug-nl-scholarship",
+      "src-nl-studyinnl-nl-scholarship"
+    ],
+    "stacking_allowed": null,
+    "stacking_rules": null,
+    "stipend_amount": 5000,
+    "tuition_amount": null,
+    "tuition_percent": null,
+    "university": null,
+    "verification_status": "verified"
+  },
+  {
+    "amount_is_cap": false,
+    "amount_levels": null,
+    "award_period": null,
+    "award_type": "unknown",
+    "country": "NL",
+    "currency": null,
+    "deadlines": [],
+    "eligibility_text": "Talented, highly motivated, non-EU/EEA students with outstanding study results",
+    "eligible_nationalities": null,
+    "eligible_programme_ids": [],
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "The Radboud Scholarship Programme offers talented, highly motivated, non-EU/EEA students with outstanding study results the opportunity to be awarded a partial scholarship for an English-taught",
+        "field_path": "scholarship.eligibility_text",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-radboud-scholarships",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "The Radboud Scholarship Programme offers talented, highly motivated, non-EU/EEA students with outstanding study results the opportunity to be awarded a partial scholarship for an English-taught",
+        "field_path": "scholarship.international_eligible",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-radboud-scholarships",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "nl-radboud-scholarship-programme",
+    "international_eligible": true,
+    "name": "Radboud Scholarship Programme",
+    "renewal_conditions": null,
+    "source_ids": [
+      "src-nl-radboud-scholarships"
+    ],
+    "stacking_allowed": null,
+    "stacking_rules": null,
+    "stipend_amount": null,
+    "tuition_amount": null,
+    "tuition_percent": null,
+    "university": "Radboud University",
+    "verification_status": "verified"
+  },
+  {
+    "amount_is_cap": false,
+    "amount_levels": null,
+    "award_period": null,
+    "award_type": "stipend",
+    "country": "NL",
+    "currency": "EUR",
+    "deadlines": [],
+    "eligibility_text": "Previous academic programme completed no longer than 3 years ago",
+    "eligible_nationalities": null,
+    "eligible_programme_ids": [],
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "The scholarship cannot be used as a (partial) tuition fee waiver; the AMS recipient must still pay the full amount of tuition fee (with the",
+        "field_path": "scholarship.award_type",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-uva-amsterdam-merit-scholarship",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "have completed their previous academic programme no longer than 3 years ago",
+        "field_path": "scholarship.eligibility_text",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-uva-amsterdam-merit-scholarship",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "not have an EU/EEA or Suisse nationality",
+        "field_path": "scholarship.international_eligible",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-uva-amsterdam-merit-scholarship",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "to complete their first year of study with good results (at least 40 ECTS) in order to receive the scholarship for the second year as",
+        "field_path": "scholarship.renewal_conditions",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-uva-amsterdam-merit-scholarship",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "not receive a full coverage scholarship for the same period of study as the AMS",
+        "field_path": "scholarship.stacking_rules",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-uva-amsterdam-merit-scholarship",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "For the September 2027 start only one Amsterdam Merit Scholarship (AMS) of € 26,125 will be awarded.",
+        "field_path": "scholarship.stipend_amount",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-uva-amsterdam-merit-scholarship",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "nl-uva-amsterdam-merit-scholarship",
+    "international_eligible": true,
+    "name": "Amsterdam Merit Scholarship (AMS)",
+    "renewal_conditions": "At least 40 ECTS in the first year to receive the scholarship for the second year",
+    "source_ids": [
+      "src-nl-uva-amsterdam-merit-scholarship"
+    ],
+    "stacking_allowed": null,
+    "stacking_rules": "Not available with a full coverage scholarship for the same period of study",
+    "stipend_amount": 26125,
+    "tuition_amount": null,
+    "tuition_percent": null,
+    "university": "University of Amsterdam",
+    "verification_status": "verified"
+  },
+  {
+    "amount_is_cap": false,
+    "amount_levels": null,
+    "award_period": null,
+    "award_type": "tuition_waiver",
+    "country": "NL",
+    "currency": null,
+    "deadlines": [
+      {
+        "date": "2027-02-01",
+        "intake": "VUFP application, Master's starting September 2027",
+        "precision": "day"
+      }
+    ],
+    "eligibility_text": "GPA equivalent to a Dutch 8",
+    "eligible_nationalities": null,
+    "eligible_programme_ids": [],
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "VU Fellowship Programme (VUFP) is a merit-based tuition fee waiver. It can be combined with the",
+        "field_path": "scholarship.award_type",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-vu-incoming-master-scholarships",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Deadline VUFP application: 1 February 2027 (23:59 CET)",
+        "field_path": "scholarship.deadlines.2027-02-01",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-vu-incoming-master-scholarships",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "You can prove your academic excellence (GPA equivalent to a Dutch 8).",
+        "field_path": "scholarship.eligibility_text",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-vu-incoming-master-scholarships",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "You hold a non- EU/ EEA passport and you are not eligible for the lower tuition fee.",
+        "field_path": "scholarship.international_eligible",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-vu-incoming-master-scholarships",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "will only be extended for the second year of a two-year Master’s programme if 100% of the ECTS during the first year have been achieved.",
+        "field_path": "scholarship.renewal_conditions",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-vu-incoming-master-scholarships",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "VU Fellowship Programme (VUFP) is a merit-based tuition fee waiver. It can be combined with the NL Scholarship",
+        "field_path": "scholarship.stacking_rules",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-vu-incoming-master-scholarships",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "nl-vu-fellowship-programme",
+    "international_eligible": true,
+    "name": "VU Fellowship Programme (VUFP)",
+    "renewal_conditions": "Extended for the second year of a two-year Master's programme only if 100% of the first-year ECTS are achieved",
+    "source_ids": [
+      "src-nl-vu-incoming-master-scholarships"
+    ],
+    "stacking_allowed": null,
+    "stacking_rules": "Can be combined with the NL Scholarship",
+    "stipend_amount": null,
+    "tuition_amount": null,
+    "tuition_percent": null,
+    "university": "Vrije Universiteit Amsterdam",
     "verification_status": "verified"
   },
   {
@@ -474,6 +1277,14 @@
       },
       {
         "academic_year": null,
+        "excerpt": "Postgraduate: A contribution to tuition fees of $20,000 paid in the first year of study.",
+        "field_path": "scholarship.tuition_amount",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nz-canterbury-intl-equity-scholarships",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
         "excerpt": "6.1 The scholarship provides tuition fee assistance at a value of $15,000 for undergraduate programmes and $20,000 for postgraduate programmes.",
         "field_path": "scholarship.tuition_amount",
         "retrieved_at": "2026-12-03T12:16:01Z",
@@ -487,6 +1298,7 @@
     "renewal_conditions": "May be withdrawn and funds recovered if the enrolment, satisfactory academic engagement or University rules are not kept",
     "source_ids": [
       "src-nz-canterbury-business-from-vietnam",
+      "src-nz-canterbury-intl-equity-scholarships",
       "src-nz-canterbury-sea-high-achievers-regs"
     ],
     "stacking_allowed": null,

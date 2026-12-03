@@ -279,6 +279,176 @@
   {
     "academic_year": "2027",
     "city": null,
+    "country": "BE",
+    "credits": null,
+    "currency": "EUR",
+    "degree_level": "master",
+    "duration_months": null,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": "2027",
+        "excerpt": "Data Science and Artificial Intelligence",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-be-uantwerp-master-mind",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Academic year 2027-2028 (under reservation of approval by the Board)",
+        "field_path": "tuition_note",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-be-uantwerp-tuition-2027-28",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "increased rate for students with other nationalities: 1500 euro + 105 euro/credit (7800 euro for 60 credits)",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-be-uantwerp-tuition-2027-28",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "be-uantwerp-master-ds-ai-2027",
+    "intakes": [],
+    "name": "Data Science and Artificial Intelligence",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-be-uantwerp-master-mind",
+      "src-be-uantwerp-tuition-2027-28"
+    ],
+    "subjects": [
+      "Computer Science",
+      "Data Science",
+      "AI"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "per_credits",
+    "tuition_basis_credits": 60,
+    "tuition_note": "Under reservation of Board approval. Non-EEA rate: EUR 1,500 + EUR 105 per credit (EUR 7,800 for 60 credits)",
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 7800,
+    "tuition_status": "verified",
+    "university": "University of Antwerp",
+    "verified_at": "2026-12-03T12:31:47Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "BE",
+    "credits": null,
+    "currency": "EUR",
+    "degree_level": "master",
+    "duration_months": null,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": "2027",
+        "excerpt": "Msc in Applied Sciences and Engineering: Computer Science EN € 1500 € 80 € 6300",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-be-vub-tuition-non-eer-2027-28",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "• Master Mind scholarships. • ICP scholarships (Ethiopia, Tanzania, Vietnam, Indonesia, and South Africa).",
+        "field_path": "tuition_note",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-be-vub-tuition-non-eer-2027-28",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Msc in Applied Sciences and Engineering: Computer Science EN € 1500 € 80 € 6300",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-be-vub-tuition-non-eer-2027-28",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "be-vub-master-cs-2027",
+    "intakes": [],
+    "name": "MSc in Applied Sciences and Engineering: Computer Science",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-be-vub-tuition-non-eer-2027-28"
+    ],
+    "subjects": [
+      "Computer Science"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "per_credits",
+    "tuition_basis_credits": 60,
+    "tuition_note": "Non-EEA rate: EUR 1,500 fixed + EUR 80 per ECTS (EUR 6,300 for 60 ECTS). The EEA rate applies to Master Mind, VLIR-UOS, BTC and ICP scholarship holders (ICP lists Vietnam)",
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 6300,
+    "tuition_status": "verified",
+    "university": "Vrije Universiteit Brussel",
+    "verified_at": "2026-12-03T12:31:47Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "DE",
+    "credits": null,
+    "currency": "EUR",
+    "degree_level": "master",
+    "duration_months": null,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Computer Science M.Sc. (INT)",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-de-kit-informatics-int-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "as well as free movers will have to pay tuition fees in the amount of EUR 1,500 per semester as from the 2017/2018 winter semester.",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-de-kit-tuition-international",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "de-kit-master-informatics-int-2027",
+    "intakes": [],
+    "name": "Computer Science M.Sc. (INT)",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-de-kit-informatics-int-programme",
+      "src-de-kit-tuition-international"
+    ],
+    "subjects": [
+      "Computer Science"
+    ],
+    "tuition_academic_year": null,
+    "tuition_basis": "per_semester",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 1500,
+    "tuition_status": "unverified",
+    "university": "Karlsruhe Institute of Technology",
+    "verified_at": null
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
     "country": "DE",
     "credits": 120,
     "currency": "EUR",
@@ -389,6 +559,175 @@
     "academic_year": "2027",
     "city": null,
     "country": "DE",
+    "credits": null,
+    "currency": null,
+    "degree_level": "master",
+    "duration_months": 24,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Semesters 4",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-de-tuda-aiml-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Artificial Intelligence and Machine Learning (in English) M.Sc. 01.12.26 – 15.01.27*",
+        "field_path": "intakes.de-tuda-master-aiml-2027-spring.application_deadline",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-de-tuda-master-deadlines",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Artificial Intelligence and Machine Learning Master of Science; language: English",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-de-tuda-aiml-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Studying at TU Darmstadt comes with a major advantage: most programmes are tuition-free, thanks to Germany’s state-funded higher education system. But while you won’t pay",
+        "field_path": "tuition_note",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-de-tuda-student-costs",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "de-tuda-master-aiml-2027",
+    "intakes": [
+      {
+        "application_deadline": "2027-01-15",
+        "deadline_timezone": null,
+        "id": "de-tuda-master-aiml-2027-spring",
+        "source_id": "src-de-tuda-master-deadlines",
+        "start_date": null,
+        "status": "unknown"
+      }
+    ],
+    "name": "Artificial Intelligence and Machine Learning",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-de-tuda-aiml-programme",
+      "src-de-tuda-master-deadlines",
+      "src-de-tuda-student-costs"
+    ],
+    "subjects": [
+      "AI",
+      "Computer Science"
+    ],
+    "tuition_academic_year": null,
+    "tuition_basis": null,
+    "tuition_basis_credits": null,
+    "tuition_note": "The university states most programmes are tuition-free; the page does not name this programme.",
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": null,
+    "tuition_status": "unverified",
+    "university": "Technical University of Darmstadt",
+    "verified_at": "2026-12-03T12:31:47Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "DE",
+    "credits": null,
+    "currency": "EUR",
+    "degree_level": "master",
+    "duration_months": 24,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Length of Course 4 semesters",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-de-tuebingen-ml-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "can be sent starting February 2027. The deadline for applications for the Machine Learning Master program is April 30th, 2027. There are no application fees.",
+        "field_path": "intakes.de-tuebingen-master-ml-2027-winter.application_deadline",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-de-tuebingen-ml-admission",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Study Subject Machine Learning",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-de-tuebingen-ml-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "in addition to the regular semester fees of about 200 Euros. A list of exceptions to these tutition fees can be found",
+        "field_path": "other_fees.semester-fee-about",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-de-tuebingen-ml-admission",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Note that non-EU citizens have to pay 1500 Euros per semester in addition to the regular semester fees of about 200 Euros. A list of",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-de-tuebingen-ml-admission",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "de-tuebingen-master-ml-2027",
+    "intakes": [
+      {
+        "application_deadline": "2027-04-30",
+        "deadline_timezone": null,
+        "id": "de-tuebingen-master-ml-2027-winter",
+        "source_id": "src-de-tuebingen-ml-admission",
+        "start_date": null,
+        "status": "unknown"
+      }
+    ],
+    "name": "Machine Learning",
+    "other_fees": [
+      {
+        "amount": 200,
+        "currency": "EUR",
+        "label": "Semester fee (about)"
+      }
+    ],
+    "scholarship_ids": [],
+    "sources": [
+      "src-de-tuebingen-ml-admission",
+      "src-de-tuebingen-ml-programme"
+    ],
+    "subjects": [
+      "AI",
+      "Computer Science"
+    ],
+    "tuition_academic_year": null,
+    "tuition_basis": "per_semester",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 1500,
+    "tuition_status": "unverified",
+    "university": "University of Tuebingen",
+    "verified_at": "2026-12-03T12:31:47Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "DE",
     "credits": 120,
     "currency": null,
     "degree_level": "master",
@@ -431,6 +770,65 @@
     ],
     "subjects": [
       "Computer Science"
+    ],
+    "tuition_academic_year": null,
+    "tuition_basis": null,
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": null,
+    "tuition_status": "unverified",
+    "university": "Technical University of Munich",
+    "verified_at": null
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "DE",
+    "credits": 120,
+    "currency": null,
+    "degree_level": "master",
+    "duration_months": 24,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Credits: 120 ECTS",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-de-tum-rci-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Regelstudienzeit : 4 Semester",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-de-tum-rci-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Robotics, Cognition, Intelligence Master of Science (M.Sc.)",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-de-tum-rci-programme",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "de-tum-master-rci-2027",
+    "intakes": [],
+    "name": "Robotics, Cognition, Intelligence",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-de-tum-rci-programme"
+    ],
+    "subjects": [
+      "AI",
+      "Robotics"
     ],
     "tuition_academic_year": null,
     "tuition_basis": null,
@@ -509,6 +907,175 @@
     "tuition_status": "verified",
     "university": "Aalto University",
     "verified_at": "2026-12-03T12:16:01Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "IE",
+    "credits": null,
+    "currency": "EUR",
+    "degree_level": "master",
+    "duration_months": 12,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Duration FT-1 Year, PT-2 Years",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-ie-dcu-msc-computing-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Closing date for NON EU applicants is 01st July 2027",
+        "field_path": "intakes.ie-dcu-master-computing-ai-2027-sep.application_deadline",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-ie-dcu-msc-computing-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "MSc in Computing",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-ie-dcu-msc-computing-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Non-EU Tuition fee. All programme fees are per annum and subject to an annual increase. Full time EU Status Fee €8,100 Non EU Fee. €25,000",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-ie-dcu-msc-computing-programme",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "ie-dcu-master-computing-ai-2027",
+    "intakes": [
+      {
+        "application_deadline": "2027-07-01",
+        "deadline_timezone": null,
+        "id": "ie-dcu-master-computing-ai-2027-sep",
+        "source_id": "src-ie-dcu-msc-computing-programme",
+        "start_date": null,
+        "status": "unknown"
+      }
+    ],
+    "name": "MSc in Computing",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-ie-dcu-msc-computing-programme"
+    ],
+    "subjects": [
+      "AI",
+      "Computer Science"
+    ],
+    "tuition_academic_year": null,
+    "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 25000,
+    "tuition_status": "unverified",
+    "university": "Dublin City University",
+    "verified_at": null
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "IE",
+    "credits": 90,
+    "currency": "EUR",
+    "degree_level": "master",
+    "duration_months": 12,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "ECTS Weighting 90",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-ie-galway-cs-ai-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "1 year, full-time",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-ie-galway-cs-ai-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Next Intake September 2027",
+        "field_path": "intakes.ie-galway-master-cs-ai-2027-sep.start_date",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-ie-galway-cs-ai-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "MSc (Computer Science-Artificial Intelligence)",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-ie-galway-cs-ai-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "International (non-EU) Fee (Total incl levies)",
+        "field_path": "tuition_note",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-ie-galway-pg-fees-2027-28",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "1MAI1 Computer Science-Artificial Intelligence (MSc) €9,300 p.a. 2027/28 €29,450 p.a. 2027/28",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-ie-galway-pg-fees-2027-28",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "ie-galway-master-cs-ai-2027",
+    "intakes": [
+      {
+        "application_deadline": null,
+        "deadline_timezone": null,
+        "id": "ie-galway-master-cs-ai-2027-sep",
+        "source_id": "src-ie-galway-cs-ai-programme",
+        "start_date": "2027-09",
+        "status": "unknown"
+      }
+    ],
+    "name": "Computer Science-Artificial Intelligence",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-ie-galway-cs-ai-programme",
+      "src-ie-galway-pg-fees-2027-28"
+    ],
+    "subjects": [
+      "AI",
+      "Computer Science"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
+    "tuition_note": "Non-EU total fee including levies, as printed in the College of Science and Engineering table.",
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 29450,
+    "tuition_status": "verified",
+    "university": "University of Galway",
+    "verified_at": "2026-12-03T12:31:47Z"
   },
   {
     "academic_year": "2027",
@@ -705,6 +1272,164 @@
     "evidence": [
       {
         "academic_year": null,
+        "excerpt": "Students must attain 90 credits through a combination of core modules (30 credits), elective modules (30 credits) and a dissertation (30 credits).",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-ie-ucc-ds-ai-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "1 Year Full-time",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-ie-ucc-ds-ai-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Non-EU Closing Date February 8, 2027",
+        "field_path": "intakes.ie-ucc-master-ds-ai-2027-sep.application_deadline",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-ie-ucc-ds-ai-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Start Date 6 September 2027",
+        "field_path": "intakes.ie-ucc-master-ds-ai-2027-sep.start_date",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-ie-ucc-ds-ai-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Data Science and Artificial Intelligence MSc | University College Cork | UCC | Ireland | Postgraduate Degree | Courses",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-ie-ucc-ds-ai-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Non-EU Fees €29,614",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-ie-ucc-ds-ai-programme",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "ie-ucc-master-ds-ai-2027",
+    "intakes": [
+      {
+        "application_deadline": "2027-02-08",
+        "deadline_timezone": null,
+        "id": "ie-ucc-master-ds-ai-2027-sep",
+        "source_id": "src-ie-ucc-ds-ai-programme",
+        "start_date": "2027-09-06",
+        "status": "unknown"
+      }
+    ],
+    "name": "Data Science and Artificial Intelligence MSc",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-ie-ucc-ds-ai-programme"
+    ],
+    "subjects": [
+      "Data Science",
+      "AI"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "full_programme",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 29614,
+    "tuition_status": "unverified",
+    "university": "University College Cork",
+    "verified_at": "2026-12-03T12:31:47Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "IE",
+    "credits": 90,
+    "currency": "EUR",
+    "degree_level": "master",
+    "duration_months": 12,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "(90 credits)",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-ie-ucd-advanced-ai-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "1 Year",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-ie-ucd-advanced-ai-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Advanced Artificial Intelligence",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-ie-ucd-advanced-ai-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Advanced Artificial Intelligence (T413) Full Time nonEU fee per year - € 33055",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-ie-ucd-advanced-ai-programme",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "ie-ucd-master-adv-ai-2027",
+    "intakes": [],
+    "name": "Advanced Artificial Intelligence",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-ie-ucd-advanced-ai-programme"
+    ],
+    "subjects": [
+      "AI"
+    ],
+    "tuition_academic_year": null,
+    "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 33055,
+    "tuition_status": "unverified",
+    "university": "University College Dublin",
+    "verified_at": null
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "IE",
+    "credits": 90,
+    "currency": "EUR",
+    "degree_level": "master",
+    "duration_months": 12,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
         "excerpt": "(90 credits)",
         "field_path": "credits",
         "retrieved_at": "2026-12-03T12:16:01Z",
@@ -830,6 +1555,119 @@
     "credits": null,
     "currency": "EUR",
     "degree_level": "master",
+    "duration_months": 24,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Duration: 2 years",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-it-pisa-aide-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Application deadline 1 February 2027, 23:59 GMT (strict)",
+        "field_path": "intakes.it-pisa-master-aide-2027-main.application_deadline",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-it-pisa-aide-call-international",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Artificial intelligence and data engineering ~ UNIPI",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-it-pisa-aide-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "€ 140 regional tax",
+        "field_path": "other_fees.regional-tax",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-it-pisa-tuition-fees",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "€ 16 stamp duty",
+        "field_path": "other_fees.stamp-duty-first-enrolment-only",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-it-pisa-tuition-fees",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "€ 2,900 is multiplied by a fixed coefficient based on the student’s country of origin",
+        "field_path": "tuition_note",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-it-pisa-tuition-fees",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2026",
+        "excerpt": "in June for the following academic year. For 2026/27, fees ranged from €290 to €2,900 per year depending on the student’s country of origin, plus",
+        "field_path": "tuition_range_min",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-it-pisa-aide-call-international",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "it-pisa-master-aide-2027",
+    "intakes": [
+      {
+        "application_deadline": "2027-02-01",
+        "deadline_timezone": null,
+        "id": "it-pisa-master-aide-2027-main",
+        "source_id": "src-it-pisa-aide-call-international",
+        "start_date": null,
+        "status": "unknown"
+      }
+    ],
+    "name": "Artificial intelligence and data engineering",
+    "other_fees": [
+      {
+        "amount": 140,
+        "currency": "EUR",
+        "label": "Regional tax"
+      },
+      {
+        "amount": 16,
+        "currency": "EUR",
+        "label": "Stamp duty, first enrolment only"
+      }
+    ],
+    "scholarship_ids": [],
+    "sources": [
+      "src-it-pisa-aide-call-international",
+      "src-it-pisa-aide-programme",
+      "src-it-pisa-tuition-fees"
+    ],
+    "subjects": [
+      "AI",
+      "Data Science"
+    ],
+    "tuition_academic_year": "2026",
+    "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
+    "tuition_note": "Students with income and assets abroad pay the annual fee of EUR 2,900 multiplied by a fixed coefficient for their country of origin; the country table is linked from the page, not extracted",
+    "tuition_range_max": 2900,
+    "tuition_range_min": 290,
+    "tuition_raw": null,
+    "tuition_status": "verified",
+    "university": "University of Pisa",
+    "verified_at": "2026-12-03T12:31:47Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "IT",
+    "credits": null,
+    "currency": "EUR",
+    "degree_level": "master",
     "duration_months": null,
     "duration_months_max": null,
     "duration_months_min": null,
@@ -906,6 +1744,238 @@
     "tuition_status": "verified",
     "university": "Politecnico di Milano",
     "verified_at": "2026-12-03T12:16:01Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "IT",
+    "credits": null,
+    "currency": null,
+    "degree_level": "master",
+    "duration_months": null,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Second Cycle Degree/Two Year Master in Artificial intelligence",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-it-unibo-ai-how-to-enrol",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "a fixed instalment of €157.04",
+        "field_path": "other_fees.fixed-instalment-always-due",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-it-unibo-tuition-fees",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "programme you want to enrol on) for an amount equal to the maximum all-inclusive contribution set for the programme you are enrolling on, plus the",
+        "field_path": "tuition_note",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-it-unibo-tuition-fees",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "it-unibo-master-ai-2027",
+    "intakes": [],
+    "name": "Artificial intelligence",
+    "other_fees": [
+      {
+        "amount": 157.04,
+        "currency": "EUR",
+        "label": "Fixed instalment, always due"
+      }
+    ],
+    "scholarship_ids": [],
+    "sources": [
+      "src-it-unibo-ai-how-to-enrol",
+      "src-it-unibo-tuition-fees"
+    ],
+    "subjects": [
+      "AI"
+    ],
+    "tuition_academic_year": null,
+    "tuition_basis": null,
+    "tuition_basis_credits": null,
+    "tuition_note": "Without ISEE or foreign-income documents the programme's maximum all-inclusive contribution plus the fixed instalment is due; the per-programme maximum is in an Italian PDF, not extracted",
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": null,
+    "tuition_status": "unverified",
+    "university": "University of Bologna",
+    "verified_at": "2026-12-03T12:31:47Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NL",
+    "credits": null,
+    "currency": "EUR",
+    "degree_level": "master",
+    "duration_months": null,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Please select your previous education to view the application periods. Application period September intake Applications open from 01 October 2026 Application deadline 01 April 2027",
+        "field_path": "intakes.nl-radboud-master-ai-hcis-2027-sep.application_deadline",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-radboud-hcis-admission",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Human Centered Intelligent Systems",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-radboud-hcis-admission",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "€19,555.00* * The institutional tuition fees are still subject to change.",
+        "field_path": "tuition_note",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-radboud-hcis-tuition",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Academic year 2027 - 2028 Statutory tuition fee €2,771.00 Institutional tuition fee EEA €14,399.00* Institutional tuition fee non-EEA €19,555.00*",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-radboud-hcis-tuition",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nl-radboud-master-ai-hcis-2027",
+    "intakes": [
+      {
+        "application_deadline": "2027-04-01",
+        "deadline_timezone": null,
+        "id": "nl-radboud-master-ai-hcis-2027-sep",
+        "source_id": "src-nl-radboud-hcis-admission",
+        "start_date": null,
+        "status": "unknown"
+      }
+    ],
+    "name": "Human Centered Intelligent Systems",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nl-radboud-hcis-admission",
+      "src-nl-radboud-hcis-tuition"
+    ],
+    "subjects": [
+      "Artificial Intelligence"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
+    "tuition_note": "Institutional fees are still subject to change",
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 19555,
+    "tuition_status": "unverified",
+    "university": "Radboud University",
+    "verified_at": "2026-12-03T12:31:47Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NL",
+    "credits": 120,
+    "currency": "EUR",
+    "degree_level": "master",
+    "duration_months": 24,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "24 months (120 EC)",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-rug-ai-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "24 months (120 EC)",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-rug-ai-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "non-EU/EEA students 01 May 2027 01 September 2027",
+        "field_path": "intakes.nl-rug-master-ai-2027-sep.application_deadline",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-rug-ai-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "non-EU/EEA students 01 May 2027 01 September 2027",
+        "field_path": "intakes.nl-rug-master-ai-2027-sep.start_date",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-rug-ai-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "MSc in Artificial Intelligence",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-rug-ai-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "non-EU/EEA 2027-2028 € 24900 full-time",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-rug-ai-programme",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nl-rug-master-ai-2027",
+    "intakes": [
+      {
+        "application_deadline": "2027-05-01",
+        "deadline_timezone": null,
+        "id": "nl-rug-master-ai-2027-sep",
+        "source_id": "src-nl-rug-ai-programme",
+        "start_date": "2027-09-01",
+        "status": "unknown"
+      }
+    ],
+    "name": "MSc in Artificial Intelligence",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nl-rug-ai-programme"
+    ],
+    "subjects": [
+      "Artificial Intelligence"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 24900,
+    "tuition_status": "unverified",
+    "university": "University of Groningen",
+    "verified_at": "2026-12-03T12:31:47Z"
   },
   {
     "academic_year": "2027",
@@ -1002,6 +2072,73 @@
     "academic_year": "2027",
     "city": null,
     "country": "NL",
+    "credits": 120,
+    "currency": "EUR",
+    "degree_level": "master",
+    "duration_months": 24,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "120 EC, 24 Months",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-tudelft-cs-msc-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "120 EC, 24 Months",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-tudelft-cs-msc-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Computer Science",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-tudelft-cs-msc-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Institutional rate 2026/2027 2027/2028 Institutional rate BSc € 19.906 MSc € 25.633 BSc € 20.563 MSc € 26.479",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-tudelft-msc-tuition-fees",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nl-tudelft-master-cs-2027",
+    "intakes": [],
+    "name": "Master of Computer Science",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nl-tudelft-cs-msc-programme",
+      "src-nl-tudelft-msc-tuition-fees"
+    ],
+    "subjects": [
+      "Computer Science"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 26479,
+    "tuition_status": "unverified",
+    "university": "Delft University of Technology",
+    "verified_at": null
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NL",
     "credits": null,
     "currency": "EUR",
     "degree_level": "phd",
@@ -1047,6 +2184,162 @@
     "tuition_status": "unverified",
     "university": "Delft University of Technology",
     "verified_at": null
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NL",
+    "credits": null,
+    "currency": "EUR",
+    "degree_level": "master",
+    "duration_months": 24,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "2 years",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-uu-ai-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Artificial Intelligence (MSc)",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-uu-ai-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Non-EU/EEA students (institutional fee) 2027-2028: €22,000",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nl-uu-ai-programme",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nl-uu-master-ai-2027",
+    "intakes": [],
+    "name": "Artificial Intelligence (MSc)",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nl-uu-ai-programme"
+    ],
+    "subjects": [
+      "Artificial Intelligence"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 22000,
+    "tuition_status": "unverified",
+    "university": "Utrecht University",
+    "verified_at": null
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": null,
+    "currency": "NZD",
+    "degree_level": "master",
+    "duration_months": null,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": "2027",
+        "excerpt": "Semester One 2027 8 December 2026",
+        "field_path": "intakes.nz-auckland-master-ai-2027-sem1.application_deadline",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nz-auckland-mai-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "2027 Semester One – 1 March",
+        "field_path": "intakes.nz-auckland-master-ai-2027-sem1.start_date",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nz-auckland-mai-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Artificial Intelligence (MAI) – University of Auckland",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nz-auckland-mai-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "2027 in addition to the tuition fees, there is a Student Services Fee of $9.65 per point, estimated at $1,158.00 for full-time study (120 points).",
+        "field_path": "other_fees.student-services-fee-120-points-full-time",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nz-auckland-pg-international-fees",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "programmes : Postgraduate Certificate in Artificial Intelligence, Postgraduate Diploma in Artificial Intelligence, Master of Artificial Intelligence, Master of Bioscience Enterprise, Postgraduate Diploma in Bioscience Enterprise,",
+        "field_path": "tuition_note",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nz-auckland-pg-international-fees",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "NZ$57,292 – $57,293",
+        "field_path": "tuition_range_min",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nz-auckland-mai-programme",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "nz-auckland-master-ai-2027",
+    "intakes": [
+      {
+        "application_deadline": "2026-12-08",
+        "deadline_timezone": null,
+        "id": "nz-auckland-master-ai-2027-sem1",
+        "source_id": "src-nz-auckland-mai-programme",
+        "start_date": "2027-03-01",
+        "status": "unknown"
+      }
+    ],
+    "name": "Master of Artificial Intelligence (MAI)",
+    "other_fees": [
+      {
+        "amount": 1158,
+        "currency": "NZD",
+        "label": "Student Services Fee, 120 points full-time"
+      }
+    ],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-auckland-mai-programme",
+      "src-nz-auckland-pg-international-fees"
+    ],
+    "subjects": [
+      "AI"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
+    "tuition_note": "Listed under interfaculty programmes: the page gives no annual fee estimate for them",
+    "tuition_range_max": 57293,
+    "tuition_range_min": 57292,
+    "tuition_raw": null,
+    "tuition_status": "verified",
+    "university": "University of Auckland",
+    "verified_at": "2026-12-03T12:31:47Z"
   },
   {
     "academic_year": "2027",
@@ -1898,6 +3191,86 @@
     "tuition_status": "unverified",
     "university": "Massey University",
     "verified_at": "2026-12-03T12:16:01Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "NZ",
+    "credits": 180,
+    "currency": "NZD",
+    "degree_level": "master",
+    "duration_months": 18,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "180 credits",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nz-massey-minfsc-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "If you study full-time you can complete the Master of Information Sciences in 3 semesters (1.5 years). This is a taught qualification, and includes an",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nz-massey-minfsc-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master of Information Sciences – MInfSc - Massey University",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nz-massey-minfsc-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "The estimates do not include the Student Services Fee. This fee is $1,236 for on-campus students and $984 for distance students for full-time study (120",
+        "field_path": "other_fees.student-services-fee-on-campus-120-credits-full-time",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nz-massey-minfsc-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "2027 tuition fees Domestic students: $12,312 International students: $47,490",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:31:47Z",
+        "source_id": "src-nz-massey-minfsc-programme",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-massey-master-infsc-2027",
+    "intakes": [],
+    "name": "Master of Information Sciences",
+    "other_fees": [
+      {
+        "amount": 1236,
+        "currency": "NZD",
+        "label": "Student Services Fee, on-campus, 120 credits full-time"
+      }
+    ],
+    "scholarship_ids": [],
+    "sources": [
+      "src-nz-massey-minfsc-programme"
+    ],
+    "subjects": [
+      "Information Technology"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "per_credits",
+    "tuition_basis_credits": 120,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 47490,
+    "tuition_status": "unverified",
+    "university": "Massey University",
+    "verified_at": "2026-12-03T12:31:47Z"
   },
   {
     "academic_year": "2027",
