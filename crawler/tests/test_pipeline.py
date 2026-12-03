@@ -6,7 +6,7 @@ import pytest
 
 from adapters import nz_auckland_phd as m
 from fetch import FetchResult, FetchStatus
-from harness import NOW, crawl_once, failed, html_of, make_data_dir, read
+from harness import NOW, FakeFetcher, crawl_once, failed, html_of, make_data_dir, read
 from main import STALE_AFTER_DAYS, run
 from models import ChangeEvent, change_event_id
 
@@ -143,3 +143,27 @@ def test_changes_feed_is_bounded_and_ids_are_deterministic(seeded):
                        ChangeEventType.tuition_changed, NOW + timedelta(days=9))
     assert again.id == change_event_id("p", "tuition_raw", 1, 2, "src-x")
     assert merge_events(feed, [feed[0]]) == feed
+
+
+def test_scholarship_naming_a_missing_programme_is_rejected_and_data_kept(tmp_path):
+    from adapters import nz_canterbury_doctoral_scholarships as award
+
+    sid = award.SOURCE_ID
+    data = make_data_dir(tmp_path, [sid])
+    pages = {sid: html_of("nz_canterbury_doctoral_scholarships.html")}
+    code, report = run(data, fetcher=FakeFetcher(pages), now=NOW)
+    assert code == 0 and any(line.startswith("rejected") for line in report)
+    assert read(data, "scholarships") == [] and read(data, "sources")[0]["status"] == "failed"
+
+
+def test_scholarship_failure_preserves_record_and_goes_stale(tmp_path):
+    from adapters import au_sydney_rtp_international as award
+
+    sid = award.SOURCE_ID
+    data = make_data_dir(tmp_path, [sid])
+    crawl_once(data, {sid: html_of("au_sydney_rtp_international.html")})
+    before = read(data, "scholarships")
+    crawl_once(data, {sid: failed(sid)}, now=NOW + timedelta(days=STALE_AFTER_DAYS + 1))
+    (after,) = read(data, "scholarships")
+    assert {**after, "verification_status": before[0]["verification_status"]} == before[0]
+    assert after["verification_status"] == "stale"

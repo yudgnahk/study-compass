@@ -1,15 +1,15 @@
 """Runs an adapter on a page and turns its facts into evidence-backed values (SPEC §5, §8)."""
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from types import ModuleType
 
 from pydantic import ValidationError
 
-from builders import CREDITS_RE
-from facts import EXCERPT_MAX_WORDS, ExtractionError, Fact
-from models import CURRENCIES, FieldEvidence, VerificationStatus
+from builders import CREDITS_RE, ZERO_TUITION_RE
+from facts import EXCERPT_MAX_WORDS, SCHOLARSHIP_FIELD, ExtractionError, Fact
+from models import CURRENCIES, PERCENT_MAX, FieldEvidence, VerificationStatus
 from page import Page, squash
 from parsing import MONTHS, parse_duration_months
 
@@ -26,13 +26,40 @@ class Evidenced:
     evidence: FieldEvidence
 
 
+def slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
 def evidence_path(fact: Fact) -> str:
     if fact.field == "tuition":
         return "tuition_raw"
+    if fact.field == "tuition_range":
+        return "tuition_range_min"
+    if fact.field == "other_fee":
+        return f"other_fees.{slug(fact.value['label'])}"
+    if fact.field == SCHOLARSHIP_FIELD:
+        return f"scholarship.{next(iter(fact.value))}"
     if fact.field == "intake":
         key = next(k for k in fact.value if k != "id")
         return f"intakes.{fact.value['id']}.{key}"
     return fact.field
+
+
+def _shows(amount: float, text: str) -> bool:
+    """The amount is printed in `text`, in either US or European number format."""
+    wanted = f"{amount:.10g}"
+    return wanted in text.replace(",", "") or wanted in text.replace(".", "").replace(",", ".")
+
+
+def _supports_scholarship(value: dict, text: str) -> bool:
+    for key, item in value.items():
+        if key in ("tuition_amount", "stipend_amount") and not _shows(item, text):
+            return False
+        if key == "tuition_percent" and f"{item:.10g}" not in text:
+            return False
+        if key == "deadline" and not (item[:4] in text and MONTHS[int(item[5:7]) - 1] in text.lower()):
+            return False
+    return True
 
 
 def _supports(fact: Fact) -> bool:
@@ -41,7 +68,17 @@ def _supports(fact: Fact) -> bool:
     if fact.field == "name":
         return str(value).lower() in text.lower()
     if fact.field == "tuition":
-        return f"{value['tuition_raw']:.10g}" in text.replace(",", "")
+        if value["tuition_raw"] == 0:
+            return bool(ZERO_TUITION_RE.search(text))
+        return _shows(fact.printed or value["tuition_raw"], text)
+    if fact.field == "tuition_range":
+        return _shows(value["tuition_range_min"], text) and _shows(value["tuition_range_max"], text)
+    if fact.field == "other_fee":
+        return _shows(value["amount"], text)
+    if fact.field == "tuition_note":
+        return True
+    if fact.field == SCHOLARSHIP_FIELD:
+        return _supports_scholarship(value, text)
     if fact.field == "duration_months":
         return parse_duration_months(text) == value
     if fact.field == "credits":
@@ -54,10 +91,31 @@ def _supports(fact: Fact) -> bool:
     return value[key][:4] in text and month in text.lower()
 
 
+def _sane_amount(amount: float, currency: str | None) -> bool:
+    return 0 < amount <= MAX_TUITION and currency in CURRENCIES
+
+
+def _sane_scholarship(value: dict) -> bool:
+    for key in ("tuition_amount", "stipend_amount"):
+        if key in value and not _sane_amount(value[key], value.get("currency")):
+            return False
+    percent = value.get("tuition_percent")
+    return bool(value) and (percent is None or 0 < percent <= PERCENT_MAX)
+
+
 def _sane(fact: Fact) -> bool:
     value = fact.value
     if fact.field == "tuition":
-        return 0 < value["tuition_raw"] <= MAX_TUITION and value["currency"] in CURRENCIES
+        if value["tuition_raw"] == 0:
+            return bool(ZERO_TUITION_RE.search(fact.excerpt))
+        return _sane_amount(value["tuition_raw"], value["currency"])
+    if fact.field == "tuition_range":
+        lo, hi = value["tuition_range_min"], value["tuition_range_max"]
+        return _sane_amount(lo, value["currency"]) and _sane_amount(hi, value["currency"]) and lo <= hi
+    if fact.field == "other_fee":
+        return _sane_amount(value["amount"], value["currency"])
+    if fact.field == SCHOLARSHIP_FIELD:
+        return _sane_scholarship(value)
     if fact.field == "duration_months":
         return 0 < value <= 120
     if fact.field == "credits":
@@ -75,6 +133,23 @@ def _check(fact: Fact, page: Page) -> None:
         raise ExtractionError(f"{fact.field}: implausible value")
 
 
+TUITION_FIELDS = ("tuition", "tuition_range")
+UNDATED_OK = ("tuition_note", "other_fee", SCHOLARSHIP_FIELD)
+
+
+def _verified(fact: Fact, identity) -> bool:
+    """Supported, nothing assumed; a fee needs a stated year and basis (confirmed zero needs neither)."""
+    if fact.assumed or not _supports(fact):
+        return False
+    if fact.field in TUITION_FIELDS:
+        if fact.value.get("tuition_raw") == 0:
+            return True
+        return fact.value["tuition_basis"] != "unknown" and fact.academic_year is not None
+    if fact.field in UNDATED_OK:
+        return True
+    return identity is not None and fact.academic_year == identity.academic_year
+
+
 def run_adapter(adapter: ModuleType, page: Page, retrieved_at: datetime) -> list[Evidenced]:
     """Raises ExtractionError when expected fields are missing or any fact fails its checks."""
     try:
@@ -88,10 +163,9 @@ def run_adapter(adapter: ModuleType, page: Page, retrieved_at: datetime) -> list
         raise ExtractionError(f"expected fields missing: {', '.join(missing)}")
     out = []
     for fact in facts:
-        cleaned = Fact(fact.field, fact.value, CONTROL_CHARS.sub("", fact.excerpt), fact.academic_year, fact.assumed)
+        cleaned = replace(fact, excerpt=CONTROL_CHARS.sub("", fact.excerpt))
         _check(cleaned, page)
-        verified = (not cleaned.assumed and cleaned.academic_year == adapter.IDENTITY.academic_year
-                    and _supports(cleaned))
+        verified = _verified(cleaned, getattr(adapter, "IDENTITY", None))
         status = VerificationStatus.verified if verified else VerificationStatus.unverified
         try:
             evidence = FieldEvidence(source_id=page.source_id, field_path=evidence_path(cleaned),

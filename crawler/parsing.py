@@ -63,3 +63,19 @@ def academic_year_of(label: str | None) -> str | None:
     """Start year of a label such as '2027', '2027-2028' or '2027 fees'; None when absent."""
     m = YEAR_RE.search(label or "")
     return m.group(1) if m else None
+
+
+EU_AMOUNT_RE = re.compile(r"(?<![\d,.])\d{1,3}(?:\.\d{3})*,\d{2}(?!\d)")
+US_DATE_RE = re.compile(r"(?P<m>[A-Za-z]+)\s+(?P<d>\d{1,2}),\s*(?P<y>\d{4})")
+
+
+def parse_eu_amount(text: str) -> float | None:
+    """First Belgian/European-format amount: '9.493,92' -> 9493.92."""
+    m = EU_AMOUNT_RE.search(text)
+    return float(m.group(0).replace(".", "").replace(",", ".")) if m else None
+
+
+def parse_us_date(text: str) -> str | None:
+    """First 'March 1, 2027' as YYYY-MM-DD; None when absent or not a real date."""
+    m = US_DATE_RE.search(text)
+    return parse_date(f"{m['d']} {m['m']} {m['y']}") if m else None

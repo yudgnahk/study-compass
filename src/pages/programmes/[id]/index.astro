@@ -2,7 +2,7 @@
 import Layout from "../../../layouts/Layout.astro";
 import { loadFx, loadProgrammes, loadScholarships, loadSources } from "../../../lib/data";
 import { computeFinance, DEFAULT_AUDIENCE, isStackable } from "../../../lib/finance";
-import { DASH, LEVEL_LABEL, STATUS_LABEL, formatDuration, formatMoney, formatPartialDate, formatVnd } from "../../../lib/format";
+import { DASH, LEVEL_LABEL, STATUS_LABEL, feeYearLabel, formatDuration, formatMoney, formatPartialDate, formatRange, formatVnd } from "../../../lib/format";
 import type { Programme } from "../../../lib/types";
 
 export function getStaticPaths() {
@@ -18,9 +18,15 @@ const sources = new Map(loadSources().map((s) => [s.id, s]));
 const linked = allSch.filter((s) => p.scholarship_ids.includes(s.id) || s.eligible_programme_ids.includes(p.id));
 const used = new Set(f.max.awardIds);
 const rate = p.currency ? fx.rates[p.currency] : undefined;
-const BASIS: Record<string, string> = { full_programme: "full programme", per_year: "per year", per_semester: "per semester", per_credit: "per credit" };
-const nat = (s: (typeof linked)[number]) =>
-  s.eligible_nationalities === null ? "Nationality eligibility unknown" : s.eligible_nationalities.join(", ");
+const BASIS: Record<string, string> = { full_programme: "full programme", per_year: "per year", per_semester: "per semester", per_credit: "per credit", unknown: "basis not stated" };
+const feeYear = feeYearLabel(p.tuition_academic_year, p.academic_year);
+const hasRange = p.tuition_range_min !== null && p.tuition_range_max !== null;
+const nat = (s: (typeof linked)[number]) => {
+  if (s.eligible_nationalities !== null) return s.eligible_nationalities.join(", ");
+  if (s.international_eligible === true) return "Open to international students";
+  if (s.international_eligible === false) return "Not open to international students";
+  return "International eligibility unknown";
+};
 ---
 
 <Layout title={`${p.name}, ${p.university}`}>
@@ -46,6 +52,11 @@ const nat = (s: (typeof linked)[number]) =>
         <dt class="text-slate-500">Duration</dt><dd>{formatDuration(p.duration_months)}{p.duration_months !== null && ` (${p.duration_months} months)`}</dd>
         <dt class="text-slate-500">Credits</dt><dd>{p.credits ?? DASH}</dd>
         <dt class="text-slate-500">Tuition status</dt><dd>{STATUS_LABEL[p.tuition_status]}</dd>
+        <dt class="text-slate-500">Fee year</dt>
+        <dd>
+          {p.tuition_academic_year ? `${p.tuition_academic_year}/${String((Number(p.tuition_academic_year) + 1) % 100).padStart(2, "0")}` : DASH}
+          {feeYear?.previous && <span class="ml-1 text-xs text-amber-700">previous-year fee</span>}
+        </dd>
         <dt class="text-slate-500">Last verified</dt><dd>{p.verified_at ? formatPartialDate(p.verified_at.slice(0, 10)) : "Never"}</dd>
       </dl>
     </div>
@@ -74,12 +85,23 @@ const nat = (s: (typeof linked)[number]) =>
       <li>
         <p class="font-medium">1. Raw tuition: {formatMoney(f.raw.native, f.raw.currency)} <span class="font-normal text-slate-500">{f.raw.vnd !== null && formatVnd(f.raw.vnd)}</span></p>
         <p class="text-slate-600">
-          Listed as {p.tuition_raw === null ? "unknown" : `${formatMoney(p.tuition_raw, p.currency)} (${p.tuition_basis ? BASIS[p.tuition_basis] : "basis not stated"})`}.
+          Listed as {hasRange ? `a range of ${formatRange(p.tuition_range_min!, p.tuition_range_max!, p.currency)} (${p.tuition_basis ? BASIS[p.tuition_basis] : "basis not stated"}), not used in calculations` : p.tuition_raw === null ? "unknown" : p.tuition_raw === 0 ? "confirmed zero tuition" : `${formatMoney(p.tuition_raw, p.currency)} (${p.tuition_basis ? BASIS[p.tuition_basis] : "basis not stated"})`}.
+          {feeYear && ` This is the ${feeYear.label}${feeYear.previous ? " (previous-year fee)" : ""}.`}
+          {p.tuition_note && ` ${p.tuition_note}.`}
+          {p.tuition_basis === "unknown" && " The basis is not stated, so it is not annualised or converted."}
           {f.raw.assumption && ` Estimate: ${f.raw.assumption}.`}
           {f.raw.native === null && " The total cannot be computed, so it stays unknown rather than zero."}
           {" "}Excludes living costs and administrative fees.
         </p>
       </li>
+      {p.other_fees.length > 0 && (
+        <li>
+          <p class="font-medium">Other fees (shown separately, not in calculations)</p>
+          <ul class="text-slate-600">
+            {p.other_fees.map((fee) => <li>{fee.label}: {formatMoney(fee.amount, fee.currency)}</li>)}
+          </ul>
+        </li>
+      )}
       <li>
         <p class="font-medium">
           2. Max scholarship:

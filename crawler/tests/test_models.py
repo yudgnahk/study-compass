@@ -93,3 +93,24 @@ def test_fx_snapshot_rejects_nonpositive_and_bad_currency():
         FxSnapshot.model_validate({**ok, "rates": {"EUR": 0}})
     with pytest.raises(ValidationError):
         FxSnapshot.model_validate({**ok, "rates": {"ZZZ": 1}})
+
+
+def test_confirmed_zero_needs_no_currency_or_basis():
+    assert prog(tuition_raw=0, tuition_status="verified").tuition_raw == 0
+
+
+def test_range_needs_both_bounds_ordered_and_no_tuition_raw():
+    ok = prog(currency="NZD", tuition_basis="per_year", tuition_range_min=9084, tuition_range_max=10940)
+    assert ok.tuition_raw is None
+    for extra in ({"tuition_range_min": 1}, {"tuition_range_min": 5, "tuition_range_max": 2},
+                  {"tuition_range_min": 1, "tuition_range_max": 2, "tuition_raw": 1}):
+        with pytest.raises(ValidationError):
+            prog(currency="NZD", tuition_basis="per_year", **extra)
+
+
+def test_other_fees_are_validated_and_unknown_basis_is_allowed():
+    p = prog(currency="EUR", tuition_raw=100, tuition_basis="unknown",
+             other_fees=[{"label": "Student levy", "amount": 104, "currency": "EUR"}])
+    assert p.other_fees[0].amount == 104
+    with pytest.raises(ValidationError):
+        prog(other_fees=[{"label": "x", "amount": -1, "currency": "EUR"}])

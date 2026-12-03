@@ -239,7 +239,7 @@ export default function Directory({ rows, fx }: Props) {
                     <td className="px-3 py-2">{r.country}{r.city ? ` / ${r.city}` : ""}</td>
                     <td className="px-3 py-2"><ProgrammeLink row={r} /></td>
                     <td className="px-3 py-2 whitespace-nowrap">{formatDuration(r.duration_months)}</td>
-                    <td className="px-3 py-2"><RawCell f={r.finance} /></td>
+                    <td className="px-3 py-2"><RawCell row={r} /></td>
                     <td className="px-3 py-2"><MaxCell f={r.finance} /></td>
                     <td className="px-3 py-2"><NetCell f={r.finance} /></td>
                     <td className="px-3 py-2 whitespace-nowrap"><Deadline row={r} today={today} /></td>
@@ -261,7 +261,7 @@ export default function Directory({ rows, fx }: Props) {
                   <Star row={r} on={shortlist.has(r.id)} toggle={toggle} />
                 </div>
                 <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
-                  <div><dt className="text-xs text-slate-500">Raw Tuition</dt><dd><RawCell f={r.finance} /></dd></div>
+                  <div><dt className="text-xs text-slate-500">Raw Tuition</dt><dd><RawCell row={r} /></dd></div>
                   <div><dt className="text-xs text-slate-500">Max Scholarship</dt><dd><MaxCell f={r.finance} /></dd></div>
                   <div><dt className="text-xs text-slate-500">Net Tuition</dt><dd><NetCell f={r.finance} /></dd></div>
                   <div><dt className="text-xs text-slate-500">Duration</dt><dd>{formatDuration(r.duration_months)}</dd></div>

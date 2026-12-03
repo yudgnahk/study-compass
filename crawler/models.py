@@ -32,6 +32,7 @@ class TuitionBasis(StrEnum):
     per_year = "per_year"
     per_semester = "per_semester"
     per_credit = "per_credit"
+    unknown = "unknown"
 
 
 class VerificationStatus(StrEnum):
@@ -143,6 +144,12 @@ class Intake(Strict):
         return self
 
 
+class OtherFee(Strict):
+    label: str = Field(min_length=1)
+    amount: Amount
+    currency: Currency
+
+
 class Programme(Strict):
     id: Id
     university: str = Field(min_length=1)
@@ -157,6 +164,11 @@ class Programme(Strict):
     currency: Currency | None = None
     tuition_raw: Amount | None = None
     tuition_basis: TuitionBasis | None = None
+    tuition_academic_year: AcademicYear | None = None
+    tuition_range_min: Amount | None = None
+    tuition_range_max: Amount | None = None
+    tuition_note: str | None = Field(default=None, max_length=EXCERPT_MAX_LENGTH)
+    other_fees: list[OtherFee] = []
     tuition_status: VerificationStatus = VerificationStatus.unverified
     scholarship_ids: list[Id] = []
     intakes: list[Intake] = []
@@ -166,12 +178,17 @@ class Programme(Strict):
 
     @model_validator(mode="after")
     def _tuition_is_consistent(self) -> "Programme":
-        if self.tuition_raw is None:
+        lo, hi = self.tuition_range_min, self.tuition_range_max
+        if (lo is None) != (hi is None) or (lo is not None and hi is not None and lo > hi):
+            raise ValueError("tuition range needs both bounds, min <= max")
+        if lo is not None and self.tuition_raw is not None:
+            raise ValueError("tuition_raw must be null when a range is stored")
+        if self.tuition_raw == 0:
+            if self.tuition_status != VerificationStatus.verified:
+                raise ValueError("zero tuition must be confirmed (tuition_status=verified); unknown is null")
             return self
-        if self.currency is None or self.tuition_basis is None:
-            raise ValueError("tuition_raw requires currency and tuition_basis")
-        if self.tuition_raw == 0 and self.tuition_status != VerificationStatus.verified:
-            raise ValueError("zero tuition must be confirmed (tuition_status=verified); unknown is null")
+        if (self.tuition_raw is not None or lo is not None) and (self.currency is None or self.tuition_basis is None):
+            raise ValueError("tuition_raw or a range requires currency and tuition_basis")
         return self
 
 
@@ -182,6 +199,7 @@ class Scholarship(Strict):
     country: Country | None = None
     eligible_programme_ids: list[Id] = []
     eligible_nationalities: list[Country] | None = None
+    international_eligible: bool | None = None
     eligibility_text: str | None = None
     currency: Currency | None = None
     award_type: AwardType = AwardType.unknown
@@ -246,6 +264,7 @@ class FxSnapshot(Strict):
 MODELS: dict[str, type[BaseModel]] = {
     "programme": Programme,
     "intake": Intake,
+    "other_fee": OtherFee,
     "scholarship": Scholarship,
     "source": Source,
     "field_evidence": FieldEvidence,

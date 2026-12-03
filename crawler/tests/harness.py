@@ -16,6 +16,7 @@ FIXTURES = Path(__file__).parent / "fixtures" / "pages"
 DATA = Path(__file__).resolve().parents[2] / "data"
 REGISTRY = {s["id"]: s for s in json.loads((DATA / "sources.json").read_text())}
 NOW = datetime(2026, 12, 3, tzinfo=UTC)
+NEW_EVENTS = {"new_programme", "new_scholarship"}
 
 
 def html_of(fixture: str) -> str:
@@ -77,7 +78,7 @@ def check_unchanged_and_changed(tmp_path: Path, module: ModuleType, fixture: str
     pages = {m.SOURCE_ID: html_of(f) for m, f in mods.items()}
     crawl_once(data, pages)
     first = read(data, "changes")
-    assert [e["event_type"] for e in first] == ["new_programme"]
+    assert {e["event_type"] for e in first} <= NEW_EVENTS
 
     report = crawl_once(data, pages)
     assert read(data, "changes") == first
@@ -87,5 +88,5 @@ def check_unchanged_and_changed(tmp_path: Path, module: ModuleType, fixture: str
     pages[module.SOURCE_ID] = pages[module.SOURCE_ID].replace(old, new)
     report = crawl_once(data, pages, now=datetime(2026, 12, 4, tzinfo=UTC))
     assert f"extracted  {module.SOURCE_ID}" in "\n".join(report)
-    events = [e for e in read(data, "changes") if e["event_type"] != "new_programme"]
+    events = [e for e in read(data, "changes") if e["event_type"] not in NEW_EVENTS]
     assert [e["field"] for e in events] == [field]

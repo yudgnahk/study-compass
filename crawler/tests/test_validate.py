@@ -95,7 +95,20 @@ def test_scholarship_references(data):
 def test_verified_tuition_needs_evidence(data):
     edit(data, "programmes", lambda r: [{**r[0], "evidence": []}] + r[1:])
     out = errors_of(data)
-    assert "no verified tuition_raw evidence" in out and "verified_at set without" in out
+    assert "no verified tuition evidence" in out and "verified_at set without" in out
+
+
+def test_tuition_evidence_year_must_match_tuition_academic_year(data):
+    edit(data, "programmes", lambda r: [{**r[0], "tuition_academic_year": "2026"}] + r[1:])
+    assert "tuition evidence academic_year 2027 != tuition_academic_year 2026" in errors_of(data)
+
+
+def test_record_year_may_differ_from_tuition_year(data):
+    def shift(rows):
+        evidence = [{**e, "academic_year": "2026"} for e in rows[0]["evidence"]]
+        return [{**rows[0], "tuition_academic_year": "2026", "evidence": evidence}] + rows[1:]
+    edit(data, "programmes", shift)
+    assert errors_of(data) == ""
 
 
 def test_verified_scholarship_needs_evidence(data):

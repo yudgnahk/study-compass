@@ -3,11 +3,11 @@ description: Node (from .nvmrc), uv with Python 3.12, and locked dependencies fo
 runs:
   using: composite
   steps:
-    - uses: actions/setup-node@v4
+    - uses: actions/setup-node@v7
       with:
         node-version-file: .nvmrc
         cache: npm
-    - uses: astral-sh/setup-uv@v6
+    - uses: astral-sh/setup-uv@v10.4.2
       with:
         enable-cache: true
         cache-dependency-glob: crawler/uv.lock

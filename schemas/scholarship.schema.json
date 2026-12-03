@@ -181,6 +181,18 @@
       "title": "Id",
       "type": "string"
     },
+    "international_eligible": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "International Eligible"
+    },
     "name": {
       "minLength": 1,
       "title": "Name",

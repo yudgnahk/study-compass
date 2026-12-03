@@ -45,19 +45,27 @@ Goal: ship SPEC.md MVP. This file is the single checklist; agents update only th
 
 ## Phase 4 — CI/CD + alerts (code only, per D5)
 - [x] monitor.yml / discover.yml / deploy.yml / ci.yml, shared concurrency, least privilege (YAML parsed only; first real run pending)
-- [x] `CLOUDFLARE_ACCOUNT_ID` secret set; `CLOUDFLARE_API_TOKEN` pending (Kelvin, dashboard)
+- [x] `CLOUDFLARE_ACCOUNT_ID` secret set; `CLOUDFLARE_API_TOKEN` set; CI deploy verified (run 47093389264)
 - [x] First manual deploy live at https://study.codience.tech (2026-12-03, 6 programmes)
-- [ ] CI deploy with CLOUDFLARE_API_TOKEN/ACCOUNT_ID secrets
+- [x] CI deploy with CLOUDFLARE_API_TOKEN/ACCOUNT_ID secrets
 - [ ] (deferred) notify.py Telegram with dry-run, dedupe, delivery state, reminders, digest
 
 ## Wave in progress
 - Adapters AU/NZ (9 sources), adapters Europe (13 sources), Phase 4 workflows + discovery + `stacking_allowed` + README
 
-## Follow-ups (next wave)
-- [ ] Scholarship pipeline: Scholarship fact type + merge/diff/write + adapter contract without programme identity; then adapters src-au-adelaide-research-scholarships, src-au-sydney-rtp-international, src-nz-auckland-doctoral-scholarship-intl, src-nz-canterbury-doctoral-scholarships
-- [ ] UNSW MIT: fee page is 2026 → record id should carry 2026, not 2027
-- [ ] Unchanged successful fetches don't commit last_success_at → 'last verified' can look older than reality; consider a weekly sources.json refresh commit
-- [ ] Canterbury PhD fee is a range (9,084–10,940): do not store the lower bound as tuition_raw; keep null (or explicit range) with evidence
+## Follow-ups (consolidation wave)
+- [x] Scholarship pipeline: `scholarship` facts, `merge_scholarship.py`, `diff_scholarship`, `scholarships.json` write path; adapters need `SCHOLARSHIP` (or `IDENTITY`, or both). Adapters: Adelaide, Sydney RTP, Auckland doctoral, Canterbury doctoral, KU Leuven fee waiver
+- [x] UNSW MIT: record id/academic_year now 2026 (registry related_ids updated)
+- [x] Unchanged fetches age `last_success_at`: monitor.yml also commits sources.json when any last_success_at moved >= 7 days
+- [x] Canterbury PhD range stored as `tuition_range_min/max`, `tuition_raw` null
+- [x] Confirmed zero tuition (Aalto), `tuition_academic_year`, `other_fees` (UL levy), `tuition_note` (PoliMi max band), unknown fee basis (KU Leuven), shared Belgian-number/US-date parsers
+- [x] Workflow actions bumped (checkout v7, setup-node v7, setup-uv v10.4.2; setup-uv has no floating major tag)
+- [ ] TUM tuition stays unimplemented: the fee page gives only "usually 4,000 or 6,000 euros" for all master's programmes, no Informatics figure
+- [ ] UQ MDS still blocked by its WAF (robots.txt 403)
+- [ ] Other adapters with `assumed_basis` (UCC, RuG, UL) still need the basis from the page or "unknown"
+
+## Known assumptions (accepted, labelled unverified)
+- UCC/RuG/UL fee basis inferred (12-month programme / single academic-year row / 1-year MSc); stored unverified via `assumed_basis`.
 
 ## Phase 5 — Expansion
 - [x] discover.py weekly → data/review_queue.json (3 index pages, 7 candidates queued)
@@ -65,6 +73,5 @@ Goal: ship SPEC.md MVP. This file is the single checklist; agents update only th
 - [x] README (setup, add source, tests, crawler, deploy, secrets, troubleshooting)
 
 ## Blockers (need Kelvin)
-- CLOUDFLARE_API_TOKEN for GitHub Actions (Workers Scripts:Edit + zone Workers Routes:Edit) — Kelvin creates
 - Telegram bot token + channel ID (deferred)
 - AUD→VND reference rate (and SEK/DKK/NOK/CHF etc. if those countries are added)

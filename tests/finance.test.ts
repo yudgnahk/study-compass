@@ -29,6 +29,11 @@ const prog = (o: Partial<Programme> = {}): Programme => ({
   currency: "NZD",
   tuition_raw: 40000,
   tuition_basis: "full_programme",
+  tuition_academic_year: null,
+  tuition_range_min: null,
+  tuition_range_max: null,
+  tuition_note: null,
+  other_fees: [],
   tuition_status: "unverified",
   scholarship_ids: [],
   intakes: [],
@@ -45,6 +50,7 @@ const sch = (o: Partial<Scholarship> = {}): Scholarship => ({
   country: null,
   eligible_programme_ids: [],
   eligible_nationalities: null,
+  international_eligible: null,
   eligibility_text: null,
   currency: "NZD",
   award_type: "tuition_fixed",
@@ -340,5 +346,29 @@ describe("compareNullLast", () => {
   });
   it("sorts descending with nulls last", () => {
     expect(sort(input, "desc")).toEqual([5, 3, 1, 0, null, null]);
+  });
+});
+
+describe("confirmed zero, unknown basis and unknown eligibility", () => {
+  it("treats confirmed zero tuition without currency as 0, net 0", () => {
+    const f = computeFinance(prog({ tuition_raw: 0, currency: null, tuition_basis: null, tuition_status: "verified" }), [], fx);
+    expect([f.raw.native, f.raw.vnd, f.net.native]).toEqual([0, 0, 0]);
+  });
+
+  it("never annualises or converts an unknown basis", () => {
+    const p = prog({ tuition_raw: 9493.92, currency: "EUR", tuition_basis: "unknown", duration_months: 12 });
+    const f = computeFinance(p, [], fx);
+    expect([f.raw.native, f.raw.vnd, f.net.native]).toEqual([null, null, null]);
+  });
+
+  it("keeps a stored range out of raw tuition", () => {
+    const p = prog({ tuition_raw: null, tuition_range_min: 9084, tuition_range_max: 10940, tuition_basis: "per_year" });
+    expect(computeFinance(p, [], fx).raw.native).toBeNull();
+  });
+
+  it("skips a scholarship explicitly closed to international students, keeps unknown ones", () => {
+    const linked = { eligible_programme_ids: ["p1"], award_type: "tuition_fixed" as const, tuition_amount: 1000, currency: "NZD" };
+    expect(computeFinance(prog(), [sch({ ...linked, international_eligible: false })], fx).max.kind).toBe("none");
+    expect(computeFinance(prog(), [sch({ ...linked, international_eligible: null })], fx).max.kind).toBe("amount");
   });
 });

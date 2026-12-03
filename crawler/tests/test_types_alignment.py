@@ -7,7 +7,7 @@ from schema_export import SCHEMAS_DIR, render
 
 TYPES = (Path(__file__).resolve().parents[2] / "src" / "lib" / "types.ts").read_text()
 INTERFACES = {
-    "Programme": models.Programme, "Intake": models.Intake, "Scholarship": models.Scholarship,
+    "Programme": models.Programme, "OtherFee": models.OtherFee, "Intake": models.Intake, "Scholarship": models.Scholarship,
     "Source": models.Source, "FieldEvidence": models.FieldEvidence, "ChangeEvent": models.ChangeEvent,
     "FxSnapshot": models.FxSnapshot,
 }

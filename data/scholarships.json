@@ -1,1 +1,290 @@
-[]
+[
+  {
+    "award_period": "Fee waiver for the standard candidature (up to 4 years for a PhD)",
+    "award_type": "mixed",
+    "country": "AU",
+    "currency": null,
+    "deadline": null,
+    "eligibility_text": "Competitive rounds: domestic applicants, or international applicants who completed or are completing a relevant Australian or New Zealand qualification",
+    "eligible_nationalities": null,
+    "eligible_programme_ids": [],
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "At Adelaide University, international graduate researchers with any major scholarship administered by the Adelaide University Graduate Research School are entitled to a fee waiver for",
+        "field_path": "scholarship.award_period",
+        "retrieved_at": "2026-12-03T11:16:07Z",
+        "source_id": "src-au-adelaide-research-scholarships",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "a stipend (living allowance) for the duration of the scholarship, a 100% tuition fee waiver for the duration of the award,",
+        "field_path": "scholarship.award_type",
+        "retrieved_at": "2026-12-03T11:16:07Z",
+        "source_id": "src-au-adelaide-research-scholarships",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "eligible to apply in these competitive scholarship rounds, you must be a domestic applicant, or an international applicant who has completed (or is completing) a",
+        "field_path": "scholarship.eligibility_text",
+        "retrieved_at": "2026-12-03T11:16:07Z",
+        "source_id": "src-au-adelaide-research-scholarships",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "a 100% tuition fee waiver for the duration of the award,",
+        "field_path": "scholarship.tuition_percent",
+        "retrieved_at": "2026-12-03T11:16:07Z",
+        "source_id": "src-au-adelaide-research-scholarships",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "au-adelaide-aurs-rtps",
+    "international_eligible": null,
+    "name": "Adelaide University Research Scholarships (AURS and RTPS)",
+    "renewal_conditions": null,
+    "source_ids": [
+      "src-au-adelaide-research-scholarships"
+    ],
+    "stacking_allowed": null,
+    "stacking_rules": null,
+    "stipend_amount": null,
+    "tuition_amount": null,
+    "tuition_percent": 100,
+    "university": "Adelaide University",
+    "verification_status": "verified"
+  },
+  {
+    "award_period": "Up to 14 research periods (tuition fee offset)",
+    "award_type": "mixed",
+    "country": "AU",
+    "currency": "AUD",
+    "deadline": null,
+    "eligibility_text": null,
+    "eligible_nationalities": null,
+    "eligible_programme_ids": [],
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "RTP Stipend Scholarship International students",
+        "field_path": "scholarship.international_eligible",
+        "retrieved_at": "2026-12-03T11:16:07Z",
+        "source_id": "src-au-sydney-rtp-international",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "$44,293 p.a. stipend (2027 rate)",
+        "field_path": "scholarship.stipend_amount",
+        "retrieved_at": "2026-12-03T11:16:07Z",
+        "source_id": "src-au-sydney-rtp-international",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "100% tuition fees for up to 14 research periods.",
+        "field_path": "scholarship.tuition_percent",
+        "retrieved_at": "2026-12-03T11:16:07Z",
+        "source_id": "src-au-sydney-rtp-international",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "au-sydney-rtp-international",
+    "international_eligible": true,
+    "name": "RTP Stipend Scholarship and Fee Offset (international)",
+    "renewal_conditions": null,
+    "source_ids": [
+      "src-au-sydney-rtp-international"
+    ],
+    "stacking_allowed": null,
+    "stacking_rules": null,
+    "stipend_amount": 44293,
+    "tuition_amount": null,
+    "tuition_percent": 100,
+    "university": "University of Sydney",
+    "verification_status": "unverified"
+  },
+  {
+    "award_period": "Tuition reduced to EUR 5,613.12 per year (2026-27 academic year)",
+    "award_type": "unknown",
+    "country": "BE",
+    "currency": null,
+    "deadline": null,
+    "eligibility_text": "Students not professionally active who apply within two years of their initial master's degree",
+    "eligible_nationalities": null,
+    "eligible_programme_ids": [
+      "be-kuleuven-master-ai-2027"
+    ],
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "For the 2026-2027 academic year, tuition fees will be reduced to €5,613.12 per year. The updated amount for the 2027-2028 academic year will be published",
+        "field_path": "scholarship.award_period",
+        "retrieved_at": "2026-12-03T11:16:07Z",
+        "source_id": "src-be-kuleuven-mai-fee-waiver",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "fee waivers will be granted to students who have not been active professionally and who apply for the Master of Artificial Intelligence no later than",
+        "field_path": "scholarship.eligibility_text",
+        "retrieved_at": "2026-12-03T11:16:07Z",
+        "source_id": "src-be-kuleuven-mai-fee-waiver",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Eligible programme(s) Advanced Master of Artificial Intelligence",
+        "field_path": "scholarship.eligible_programme_ids",
+        "retrieved_at": "2026-12-03T11:16:07Z",
+        "source_id": "src-be-kuleuven-mai-fee-waiver",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Eligible nationalities All nationalities are eligible.",
+        "field_path": "scholarship.international_eligible",
+        "retrieved_at": "2026-12-03T11:16:07Z",
+        "source_id": "src-be-kuleuven-mai-fee-waiver",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Duration Max. one academic year",
+        "field_path": "scholarship.renewal_conditions",
+        "retrieved_at": "2026-12-03T11:16:07Z",
+        "source_id": "src-be-kuleuven-mai-fee-waiver",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "be-kuleuven-mai-fee-waiver",
+    "international_eligible": true,
+    "name": "Master of Artificial Intelligence Fee Waiver",
+    "renewal_conditions": "Maximum one academic year",
+    "source_ids": [
+      "src-be-kuleuven-mai-fee-waiver"
+    ],
+    "stacking_allowed": null,
+    "stacking_rules": null,
+    "stipend_amount": null,
+    "tuition_amount": null,
+    "tuition_percent": null,
+    "university": "KU Leuven",
+    "verification_status": "verified"
+  },
+  {
+    "award_period": "Up to 42 months of full-time study",
+    "award_type": "mixed",
+    "country": "NZ",
+    "currency": "NZD",
+    "deadline": null,
+    "eligibility_text": "Any student offered a place in a doctoral programme is considered",
+    "eligible_nationalities": null,
+    "eligible_programme_ids": [
+      "nz-auckland-phd-general-2027"
+    ],
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "In 2026, the Scholarship provides a tax-free stipend of up to $35,468 pa, with an annual CPI adjustment to the stipend value, for up to",
+        "field_path": "scholarship.award_type",
+        "retrieved_at": "2026-12-03T11:16:07Z",
+        "source_id": "src-nz-auckland-doctoral-scholarship-intl",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Any student who is to be offered a place in a doctoral programme will be eligible for scholarship consideration prior to receiving their offer of",
+        "field_path": "scholarship.eligible_programme_ids",
+        "retrieved_at": "2026-12-03T11:16:07Z",
+        "source_id": "src-nz-auckland-doctoral-scholarship-intl",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Doctoral scholarships for international students",
+        "field_path": "scholarship.international_eligible",
+        "retrieved_at": "2026-12-03T11:16:07Z",
+        "source_id": "src-nz-auckland-doctoral-scholarship-intl",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "In 2026, the Scholarship provides a tax-free stipend of up to $35,468 pa, with an annual CPI adjustment to the stipend value, for up to",
+        "field_path": "scholarship.stipend_amount",
+        "retrieved_at": "2026-12-03T11:16:07Z",
+        "source_id": "src-nz-auckland-doctoral-scholarship-intl",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-auckland-doctoral-scholarship",
+    "international_eligible": true,
+    "name": "University of Auckland Doctoral Scholarship",
+    "renewal_conditions": null,
+    "source_ids": [
+      "src-nz-auckland-doctoral-scholarship-intl"
+    ],
+    "stacking_allowed": null,
+    "stacking_rules": null,
+    "stipend_amount": 35468,
+    "tuition_amount": null,
+    "tuition_percent": null,
+    "university": "University of Auckland",
+    "verification_status": "unverified"
+  },
+  {
+    "award_period": "Per 120 points, tuition for thesis-only enrolment up to 360 points",
+    "award_type": "mixed",
+    "country": "NZ",
+    "currency": "NZD",
+    "deadline": null,
+    "eligibility_text": "Research doctoral degree in any discipline at UC",
+    "eligible_nationalities": null,
+    "eligible_programme_ids": [
+      "nz-canterbury-phd-general-2027"
+    ],
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Financial assistance to a value of $32,650 per 120 points + tuition fees for thesis-only enrolment for up to a total of 360 points.",
+        "field_path": "scholarship.award_type",
+        "retrieved_at": "2026-12-03T11:16:07Z",
+        "source_id": "src-nz-canterbury-doctoral-scholarships",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "To support students for study towards a research doctoral degree in any discipline at UC.",
+        "field_path": "scholarship.eligible_programme_ids",
+        "retrieved_at": "2026-12-03T11:16:07Z",
+        "source_id": "src-nz-canterbury-doctoral-scholarships",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Financial assistance to a value of $32,650 per 120 points + tuition fees for thesis-only enrolment for up to a total of 360 points.",
+        "field_path": "scholarship.stipend_amount",
+        "retrieved_at": "2026-12-03T11:16:07Z",
+        "source_id": "src-nz-canterbury-doctoral-scholarships",
+        "verification_status": "unverified"
+      }
+    ],
+    "id": "nz-canterbury-doctoral-scholarship",
+    "international_eligible": null,
+    "name": "UC Doctoral Scholarship",
+    "renewal_conditions": null,
+    "source_ids": [
+      "src-nz-canterbury-doctoral-scholarships"
+    ],
+    "stacking_allowed": null,
+    "stacking_rules": null,
+    "stipend_amount": 32650,
+    "tuition_amount": null,
+    "tuition_percent": null,
+    "university": "University of Canterbury",
+    "verification_status": "unverified"
+  }
+]

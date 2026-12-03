@@ -1,6 +1,14 @@
 import { computeFinance, type Finance } from "./finance";
 import type { FxSnapshot, Intake, Programme, Scholarship, VerificationStatus } from "./types";
 
+export interface TuitionView {
+  raw: number | null;
+  basis: Programme["tuition_basis"];
+  range_min: number | null;
+  range_max: number | null;
+  fee_year: string | null;
+}
+
 /** Slim, serialisable programme row shipped to the directory island. */
 export interface Row {
   id: string;
@@ -13,6 +21,7 @@ export interface Row {
   academic_year: string;
   duration_months: number | null;
   tuition_status: VerificationStatus;
+  tuition: TuitionView;
   intakes: Intake[];
   verified_at: string | null;
   hasScholarship: boolean;
@@ -37,6 +46,13 @@ export function buildRows(
       academic_year: p.academic_year,
       duration_months: p.duration_months,
       tuition_status: p.tuition_status,
+      tuition: {
+        raw: p.tuition_raw,
+        basis: p.tuition_basis,
+        range_min: p.tuition_range_min,
+        range_max: p.tuition_range_max,
+        fee_year: p.tuition_academic_year,
+      },
       intakes: p.intakes,
       verified_at: p.verified_at,
       hasScholarship: finance.max.kind !== "none" || p.scholarship_ids.length > 0,

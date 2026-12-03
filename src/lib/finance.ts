@@ -97,6 +97,7 @@ function scaled(t: number, months: number | null, per: number, lead: string, uni
 function appliesTo(s: Scholarship, p: Programme, audience: Audience): boolean {
   const linked = p.scholarship_ids.includes(s.id) || s.eligible_programme_ids.includes(p.id);
   if (!linked) return false;
+  if (s.international_eligible === false) return false;
   if (s.eligible_nationalities === null) return true;
   const wanted = [audience.code, audience.name].map((x) => x.toLowerCase());
   return s.eligible_nationalities.some((n) => wanted.includes(n.toLowerCase()));

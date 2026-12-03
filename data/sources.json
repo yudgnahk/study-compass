@@ -5,9 +5,9 @@
     "etag": null,
     "id": "src-au-adelaide-maiml-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-03T10:49:44Z",
+    "last_checked_at": "2026-12-03T11:16:07Z",
     "last_modified": null,
-    "last_success_at": "2026-12-03T10:49:44Z",
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "au-adelaide-master-aiml-2027"
     ],
@@ -15,65 +15,65 @@
     "url": "https://adelaide.edu.au/study/degrees/2027/master-of-artificial-intelligence-and-machine-learning/int/"
   },
   {
-    "content_hash": null,
+    "content_hash": "5d3d1a735029e3ef545093bb214897e511c4106d33d0e2371097d94ca1bcaac2",
     "error": null,
     "etag": null,
     "id": "src-au-adelaide-research-scholarships",
     "kind": "scholarship",
-    "last_checked_at": null,
+    "last_checked_at": "2026-12-03T11:16:07Z",
     "last_modified": null,
-    "last_success_at": null,
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "au-adelaide-aurs-rtps",
       "au-adelaide-phd-general-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://adelaide.edu.au/research/research-degrees/research-scholarships/"
   },
   {
-    "content_hash": null,
-    "error": "redirect loop",
+    "content_hash": "9872b9b3b3ad2b4bf5f23fd954bf4eedce53bd3be35414df3991e108c6a3083b",
+    "error": null,
     "etag": null,
     "id": "src-au-anu-mmlcv-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-03T10:51:02Z",
+    "last_checked_at": "2026-12-03T11:16:07Z",
     "last_modified": null,
-    "last_success_at": null,
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "au-anu-master-mlcv-2027"
     ],
-    "status": "failed",
+    "status": "ok",
     "url": "https://programsandcourses.anu.edu.au/program/mmlcv"
   },
   {
-    "content_hash": null,
+    "content_hash": "7178a20d7a00e7be96a0d60a04061d75f73d35bf71b694281b9cc12b92d87bf2",
     "error": null,
     "etag": null,
     "id": "src-au-sydney-rtp-international",
     "kind": "scholarship",
-    "last_checked_at": null,
+    "last_checked_at": "2026-12-03T11:16:07Z",
     "last_modified": null,
-    "last_success_at": null,
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "au-sydney-phd-general-2027",
       "au-sydney-rtp-international"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.sydney.edu.au/scholarships/australian-government-research-training-program/rtp-international.html"
   },
   {
-    "content_hash": null,
+    "content_hash": "83df4d22e98452ca63654fe98777c0e65c174675baf9dfd08970003e72cf1724",
     "error": null,
     "etag": null,
     "id": "src-au-unsw-mit-programme",
     "kind": "programme",
-    "last_checked_at": null,
+    "last_checked_at": "2026-12-03T11:16:07Z",
     "last_modified": null,
-    "last_success_at": null,
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
-      "au-unsw-master-it-2027"
+      "au-unsw-master-it-2026"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.unsw.edu.au/study/postgraduate/master-of-information-technology"
   },
   {
@@ -82,7 +82,7 @@
     "etag": null,
     "id": "src-au-uq-mds-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-03T10:51:02Z",
+    "last_checked_at": "2026-12-03T11:16:07Z",
     "last_modified": null,
     "last_success_at": null,
     "related_ids": [
@@ -92,49 +92,49 @@
     "url": "https://study.uq.edu.au/study-options/programs/master-data-science-5660"
   },
   {
-    "content_hash": null,
+    "content_hash": "ea80fcb038fcb88dcc13b774a80c717b3e3029b451bcbf17fc50bdfdb786b254",
     "error": null,
     "etag": null,
     "id": "src-be-kuleuven-mai-application",
     "kind": "admission",
-    "last_checked_at": null,
-    "last_modified": null,
-    "last_success_at": null,
+    "last_checked_at": "2026-12-03T11:16:07Z",
+    "last_modified": "Wed, 04 Nov 2026 14:02:58 GMT",
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "be-kuleuven-master-ai-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://wms.cs.kuleuven.be/cs/studeren/master-artificial-intelligence/application"
   },
   {
-    "content_hash": null,
+    "content_hash": "8b3d4d9a417bbd1ac42dfad5b2ca1d6735f1eae68e959f843210fd074c302b70",
     "error": null,
     "etag": null,
     "id": "src-be-kuleuven-mai-fee-waiver",
     "kind": "scholarship",
-    "last_checked_at": null,
-    "last_modified": null,
-    "last_success_at": null,
+    "last_checked_at": "2026-12-03T11:16:07Z",
+    "last_modified": "Thu, 26 Nov 2026 11:02:45 GMT",
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "be-kuleuven-mai-fee-waiver",
       "be-kuleuven-master-ai-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.kuleuven.be/scholarships/year/2027-2028/master-of-artificial-intelligence-fee-waiver"
   },
   {
-    "content_hash": null,
+    "content_hash": "50340003f8efcc9e8ef7957ec6db4be5ca51cd3196cf3db056c4d01334f136ad",
     "error": null,
     "etag": null,
     "id": "src-de-mannheim-application-deadlines",
     "kind": "admission",
-    "last_checked_at": null,
+    "last_checked_at": "2026-12-03T11:16:07Z",
     "last_modified": null,
-    "last_success_at": null,
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "de-mannheim-master-ds-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.uni-mannheim.de/en/academics/dates/application-deadlines"
   },
   {
@@ -143,9 +143,9 @@
     "etag": null,
     "id": "src-de-mannheim-mmds-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-03T10:49:44Z",
+    "last_checked_at": "2026-12-03T11:16:07Z",
     "last_modified": null,
-    "last_success_at": "2026-12-03T10:49:44Z",
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "de-mannheim-master-ds-2027"
     ],
@@ -158,9 +158,9 @@
     "etag": null,
     "id": "src-de-mannheim-tuition-international",
     "kind": "tuition",
-    "last_checked_at": "2026-12-03T10:49:44Z",
+    "last_checked_at": "2026-12-03T11:16:07Z",
     "last_modified": null,
-    "last_success_at": "2026-12-03T10:49:44Z",
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "de-mannheim-master-ds-2027"
     ],
@@ -168,18 +168,18 @@
     "url": "https://www.uni-mannheim.de/en/academics/during-your-studies/organizing-your-studies/fees/tuition-fees-for-international-students/"
   },
   {
-    "content_hash": null,
+    "content_hash": "4259abded62ac2c98f269c0a561a6f91ff492909e11b12d9d72dc62878f10419",
     "error": null,
     "etag": null,
     "id": "src-de-tum-informatics-programme",
     "kind": "programme",
-    "last_checked_at": null,
+    "last_checked_at": "2026-12-03T11:16:07Z",
     "last_modified": null,
-    "last_success_at": null,
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "de-tum-master-informatics-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.cit.tum.de/en/cit/studies/degree-programs/master-informatics/"
   },
   {
@@ -198,18 +198,18 @@
     "url": "https://www.tum.de/en/studies/fees/tuition"
   },
   {
-    "content_hash": null,
+    "content_hash": "05e7ff8d629053f4ac6b09f19394b6190c93c99f93314459874120a80d43d341",
     "error": null,
-    "etag": null,
+    "etag": "W/\"1796281386\"",
     "id": "src-fi-aalto-doctoral-how-to-apply",
     "kind": "admission",
-    "last_checked_at": null,
-    "last_modified": null,
-    "last_success_at": null,
+    "last_checked_at": "2026-12-03T11:16:07Z",
+    "last_modified": "Thu, 03 Dec 2026 07:03:06 GMT",
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "fi-aalto-phd-general-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.aalto.fi/en/doctoral-education/how-to-apply-for-doctoral-studies"
   },
   {
@@ -218,9 +218,9 @@
     "etag": "\"fbd5-66145eb71c028-gzip\"",
     "id": "src-ie-ucc-business-analytics-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-03T10:49:44Z",
+    "last_checked_at": "2026-12-03T11:16:07Z",
     "last_modified": "Fri, 27 Nov 2026 18:06:31 GMT",
-    "last_success_at": "2026-12-03T10:49:44Z",
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "ie-ucc-master-business-analytics-2027"
     ],
@@ -228,78 +228,78 @@
     "url": "https://www.ucc.ie/en/ckl51/"
   },
   {
-    "content_hash": null,
+    "content_hash": "889a8b06f8b58c4d1451811c301f4835663f9bfa077a6a93b69de2441d5bd667",
     "error": null,
-    "etag": null,
+    "etag": "\"fa5f-66145eb672550-gzip\"",
     "id": "src-ie-ucc-computing-science-programme",
     "kind": "programme",
-    "last_checked_at": null,
-    "last_modified": null,
-    "last_success_at": null,
+    "last_checked_at": "2026-12-03T11:16:07Z",
+    "last_modified": "Fri, 27 Nov 2026 18:06:30 GMT",
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "ie-ucc-master-cs-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.ucc.ie/en/ckr40/"
   },
   {
-    "content_hash": null,
+    "content_hash": "512255c62e3d89a8460623155552a8cfcef9e759a68231abb60964676232af58",
     "error": null,
     "etag": null,
     "id": "src-ie-ucd-business-analytics-ai-programme",
     "kind": "programme",
-    "last_checked_at": null,
+    "last_checked_at": "2026-12-03T11:16:07Z",
     "last_modified": null,
-    "last_success_at": null,
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "ie-ucd-master-ba-ai-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://hub.ucd.ie/usis/!W_HU_MENU.P_PUBLISH?MAJR=B857&p_tag=COURSE"
   },
   {
-    "content_hash": null,
+    "content_hash": "b11b6d8c1bd7251b791d6e009fba12ce5034cfda7e262835f6e82c81a6e7c512",
     "error": null,
-    "etag": null,
+    "etag": "\"1796296112\"",
     "id": "src-ie-ul-pg-taught-fees-2026-27",
     "kind": "tuition",
-    "last_checked_at": null,
-    "last_modified": null,
-    "last_success_at": null,
+    "last_checked_at": "2026-12-03T11:16:07Z",
+    "last_modified": "Thu, 03 Dec 2026 11:08:32 GMT",
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "ie-ul-master-finance-2026"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.ul.ie/fees/course-fees/postgraduate-fees/postgraduate-taught-fees-2026-2027"
   },
   {
-    "content_hash": null,
+    "content_hash": "2b347ebc8d1ba9520d85a5c2eb0da4c9fe6c7363b2bdf8a14d9c7432eb867ad3",
     "error": null,
     "etag": null,
     "id": "src-it-polimi-lm-deadlines",
     "kind": "admission",
-    "last_checked_at": null,
+    "last_checked_at": "2026-12-03T11:16:07Z",
     "last_modified": null,
-    "last_success_at": null,
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "it-polimi-master-general-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-magistrale/foreign-qualification/deadlines"
   },
   {
-    "content_hash": null,
+    "content_hash": "9ff00670081a48260c511efb355c3d0064d5e03d68de20c728cee05d48f83b36",
     "error": null,
     "etag": null,
     "id": "src-it-polimi-lm-fees",
     "kind": "tuition",
-    "last_checked_at": null,
+    "last_checked_at": "2026-12-03T11:17:24Z",
     "last_modified": null,
-    "last_success_at": null,
+    "last_success_at": "2026-12-03T11:17:24Z",
     "related_ids": [
       "it-polimi-master-general-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.polimi.it/en/prospective-students/how-much-does-it-cost/laurea-laurea-magistrale-and-single-cycle-programmes"
   },
   {
@@ -308,9 +308,9 @@
     "etag": "W/\"2370|5215|5218|14409977|22594474|22594475|22594478|23085758|23567669|25912052|25912053|25941756@guest\"",
     "id": "src-nl-rug-cs-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-03T10:49:44Z",
+    "last_checked_at": "2026-12-03T11:16:07Z",
     "last_modified": "Thu, 03 Dec 2026 10:49:50 GMT",
-    "last_success_at": "2026-12-03T10:49:44Z",
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "nl-rug-master-cs-2027"
     ],
@@ -318,29 +318,29 @@
     "url": "https://www.rug.nl/masters/computing-science/"
   },
   {
-    "content_hash": null,
+    "content_hash": "a96c51effa50dea9a9fcfce23c59a62a7c4aab1069470274c4b28c7fa7d5619e",
     "error": null,
     "etag": null,
     "id": "src-nl-tudelft-phd-fees-funding",
     "kind": "tuition",
-    "last_checked_at": null,
+    "last_checked_at": "2026-12-03T11:16:07Z",
     "last_modified": null,
-    "last_success_at": null,
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "nl-tudelft-phd-general-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.tudelft.nl/en/education/programmes/phd/phd-admission/fees-and-funding"
   },
   {
     "content_hash": "2207deb83a61a43f822002b5323a0fd13125356701b28e408d5f786a0f6166f3",
     "error": null,
-    "etag": "W/\"31bce-661b8780d455d-gzip\"",
+    "etag": "W/\"31bce-661b8e3f246cb-gzip\"",
     "id": "src-nz-auckland-doctoral-fees",
     "kind": "tuition",
-    "last_checked_at": "2026-12-03T10:49:44Z",
-    "last_modified": "Thu, 03 Dec 2026 10:46:16 GMT",
-    "last_success_at": "2026-12-03T10:49:44Z",
+    "last_checked_at": "2026-12-03T11:16:07Z",
+    "last_modified": "Thu, 03 Dec 2026 11:16:26 GMT",
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "nz-auckland-phd-general-2027"
     ],
@@ -348,45 +348,45 @@
     "url": "https://www.auckland.ac.nz/en/study/fees-and-money-matters/tuition-fees/doctoral-fees.html"
   },
   {
-    "content_hash": null,
+    "content_hash": "141dfba777862eea9cc8ee16693223c29f3a5d19f57e4fa4176c7dac118e3067",
     "error": null,
-    "etag": null,
+    "etag": "W/\"32e82-661b8e4194f08-gzip\"",
     "id": "src-nz-auckland-doctoral-scholarship-intl",
     "kind": "scholarship",
-    "last_checked_at": null,
-    "last_modified": null,
-    "last_success_at": null,
+    "last_checked_at": "2026-12-03T11:16:07Z",
+    "last_modified": "Thu, 03 Dec 2026 11:16:29 GMT",
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "nz-auckland-doctoral-scholarship",
       "nz-auckland-phd-general-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.auckland.ac.nz/en/study/scholarships-and-awards/scholarship-types/scholarships-for-international-students/doctoral-scholarships-for-international-students.html"
   },
   {
-    "content_hash": null,
+    "content_hash": "75833e73b9b4c940a57bef9c8417ff01c860cb1c9911701ace59cd117e64e0e3",
     "error": null,
-    "etag": null,
+    "etag": "W/\"42274-661b8e44204f7-gzip\"",
     "id": "src-nz-auckland-mbusan-programme",
     "kind": "programme",
-    "last_checked_at": null,
-    "last_modified": null,
-    "last_success_at": null,
+    "last_checked_at": "2026-12-03T11:16:07Z",
+    "last_modified": "Thu, 03 Dec 2026 11:16:31 GMT",
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "nz-auckland-master-ba-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-business-analytics.html"
   },
   {
     "content_hash": "88e704ad2bdeef245e7fe2a1d0a14a41066f8926e1e35628b62091041ab2c9b7",
     "error": null,
-    "etag": "\"3a931-661b7d7f1c13c-gzip\"",
+    "etag": "\"3a931-661b8b140d277-gzip\"",
     "id": "src-nz-auckland-mds-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-03T10:49:44Z",
-    "last_modified": "Thu, 03 Dec 2026 10:01:30 GMT",
-    "last_success_at": "2026-12-03T10:49:44Z",
+    "last_checked_at": "2026-12-03T11:16:07Z",
+    "last_modified": "Thu, 03 Dec 2026 11:02:15 GMT",
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "nz-auckland-master-ds-2027"
     ],
@@ -394,79 +394,79 @@
     "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-data-science-mdats.html"
   },
   {
-    "content_hash": null,
+    "content_hash": "c5ca3a310d9efa91a4bef45754b91e497c51afe88c2ab034b48d9401d89ef987",
     "error": null,
-    "etag": null,
+    "etag": "W/\"41f9e-661b65a348845-gzip\"",
     "id": "src-nz-canterbury-doctoral-scholarships",
     "kind": "scholarship",
-    "last_checked_at": null,
-    "last_modified": null,
-    "last_success_at": null,
+    "last_checked_at": "2026-12-03T11:16:07Z",
+    "last_modified": "Thu, 03 Dec 2026 08:14:45 GMT",
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "nz-canterbury-doctoral-scholarship",
       "nz-canterbury-phd-general-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.canterbury.ac.nz/study/getting-started/scholarships/doctoral-scholarships/uc-doctoral-scholarships"
   },
   {
-    "content_hash": null,
+    "content_hash": "f44de96274e1c0a7679e6c984567cb5a4831fa1e83cfa5aa56c8338392b1002b",
     "error": null,
-    "etag": null,
+    "etag": "W/\"3cc81-661b899146e89-gzip\"",
     "id": "src-nz-canterbury-mai-programme",
     "kind": "programme",
-    "last_checked_at": null,
-    "last_modified": null,
-    "last_success_at": null,
+    "last_checked_at": "2026-12-03T11:16:07Z",
+    "last_modified": "Thu, 03 Dec 2026 10:55:30 GMT",
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "nz-canterbury-master-ai-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.canterbury.ac.nz/study/academic-study/qualifications/master-of-artificial-intelligence"
   },
   {
-    "content_hash": null,
+    "content_hash": "140931c5588412ee49ce33bf62b5ebccd318934dc8c18291fbe058d9734bc923",
     "error": null,
-    "etag": null,
+    "etag": "W/\"6c66e-661b8996ed4d8-gzip\"",
     "id": "src-nz-canterbury-pg-intl-fee-estimates",
     "kind": "tuition",
-    "last_checked_at": null,
-    "last_modified": null,
-    "last_success_at": null,
+    "last_checked_at": "2026-12-03T11:16:07Z",
+    "last_modified": "Thu, 03 Dec 2026 10:55:36 GMT",
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "nz-canterbury-master-ai-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.canterbury.ac.nz/study/getting-started/study-and-living-costs/study-costs/international-tuition-fees/international-tuition-fee-estimates-by-qualification-pg"
   },
   {
-    "content_hash": null,
+    "content_hash": "f68f4d9bfcd95d952633ccc5371c5dd6ff8371afd49c1cde580b51b273548f4c",
     "error": null,
-    "etag": null,
+    "etag": "\"3c89f-661b85514e365-gzip\"",
     "id": "src-nz-canterbury-phd-intl-fees",
     "kind": "tuition",
-    "last_checked_at": null,
-    "last_modified": null,
-    "last_success_at": null,
+    "last_checked_at": "2026-12-03T11:16:07Z",
+    "last_modified": "Thu, 03 Dec 2026 10:36:29 GMT",
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "nz-canterbury-phd-general-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.canterbury.ac.nz/study/getting-started/study-and-living-costs/study-costs/international-tuition-fees/doctoral"
   },
   {
-    "content_hash": null,
+    "content_hash": "658740a3fae25cf19e4c017adad2bb873091eca7ca396ee7502486da49f281b2",
     "error": null,
-    "etag": null,
+    "etag": "\"001d826e834d28ba7807e80888d9e5fc\"",
     "id": "src-se-kth-phd-introduction",
     "kind": "programme",
-    "last_checked_at": null,
+    "last_checked_at": "2026-12-03T11:16:07Z",
     "last_modified": null,
-    "last_success_at": null,
+    "last_success_at": "2026-12-03T11:16:07Z",
     "related_ids": [
       "se-kth-phd-general-2027"
     ],
-    "status": "pending",
+    "status": "ok",
     "url": "https://www.kth.se/en/studies/phd/become-a-phd-student/introduction-to-doctoral-studies-at-kth-1.527044"
   }
 ]

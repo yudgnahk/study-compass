@@ -38,6 +38,7 @@
     "subjects": [
       "AI"
     ],
+    "tuition_academic_year": "2027",
     "tuition_basis": "full_programme",
     "tuition_raw": 59400,
     "tuition_status": "verified",
@@ -74,6 +75,7 @@
     "subjects": [
       "Computer Science"
     ],
+    "tuition_academic_year": "2027",
     "tuition_basis": "full_programme",
     "tuition_raw": 0,
     "tuition_status": "verified",

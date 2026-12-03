@@ -140,12 +140,40 @@
       "title": "IntakeStatus",
       "type": "string"
     },
+    "OtherFee": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "minimum": 0,
+          "title": "Amount",
+          "type": "number"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "amount",
+        "currency"
+      ],
+      "title": "OtherFee",
+      "type": "object"
+    },
     "TuitionBasis": {
       "enum": [
         "full_programme",
         "per_year",
         "per_semester",
-        "per_credit"
+        "per_credit",
+        "unknown"
       ],
       "title": "TuitionBasis",
       "type": "string"
@@ -253,6 +281,14 @@
       "title": "Name",
       "type": "string"
     },
+    "other_fees": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/OtherFee"
+      },
+      "title": "Other Fees",
+      "type": "array"
+    },
     "scholarship_ids": {
       "default": [],
       "items": {
@@ -279,6 +315,19 @@
       "title": "Subjects",
       "type": "array"
     },
+    "tuition_academic_year": {
+      "anyOf": [
+        {
+          "pattern": "^\\d{4}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tuition Academic Year"
+    },
     "tuition_basis": {
       "anyOf": [
         {
@@ -289,6 +338,45 @@
         }
       ],
       "default": null
+    },
+    "tuition_note": {
+      "anyOf": [
+        {
+          "maxLength": 300,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tuition Note"
+    },
+    "tuition_range_max": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tuition Range Max"
+    },
+    "tuition_range_min": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tuition Range Min"
     },
     "tuition_raw": {
       "anyOf": [

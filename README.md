@@ -40,7 +40,7 @@ The crawler respects robots.txt, rate-limits per domain, never bypasses 403/WAF/
 
 1. Add the official page to `data/sources.json` (`id`, `url`, `kind`, `related_ids`, `status: "pending"`). Check the site's robots.txt first.
 2. Save the page as `crawler/tests/fixtures/pages/<name>.html`.
-3. Add `crawler/adapters/<name>.py` defining `SOURCE_ID`, `IDENTITY`, `EXPECTED` and `extract(page)`. Copy a similar adapter (for example `nl_rug_cs.py`) and use the helpers in `builders.py`; every fact needs an evidence excerpt from the page.
+3. Add `crawler/adapters/<name>.py` defining `SOURCE_ID`, `EXPECTED`, `extract(page)` and `IDENTITY` (programme), `SCHOLARSHIP` (scholarship, no programme needed) or both. Copy a similar adapter (for example `nl_rug_cs.py`, or `au_sydney_rtp_international.py` for scholarships) and use the helpers in `builders.py`; every fact needs an evidence excerpt from the page. Link `eligible_programme_ids` only when the page names the programme; leave `stacking_allowed` and eligibility `null` unless the page says so.
 4. Add `crawler/tests/test_adapter_<name>.py` (parse test plus unchanged/changed test, see `harness.py`).
 5. `uv run pytest`, then `uv run python main.py --only <SOURCE_ID> --dry-run`.
 
@@ -73,7 +73,7 @@ CI (`.github/workflows/`):
 | `monitor.yml` | daily 00:17 UTC, manual (`dry_run` input) | crawler tests, crawl, validate, site tests, build, commit meaningful data changes as `github-actions[bot]`, deploy |
 | `discover.yml` | weekly, manual | update `data/review_queue.json` |
 
-`monitor.yml` and `discover.yml` share the `data-writer` concurrency group so they never commit at the same time. Pushes made with `GITHUB_TOKEN` do not trigger other workflows, which is why `monitor.yml` deploys itself right after its commit. A failed crawl or build stops the job before any commit or deploy. Timestamp-only changes to `sources.json` are not committed.
+`monitor.yml` and `discover.yml` share the `data-writer` concurrency group so they never commit at the same time. Pushes made with `GITHUB_TOKEN` do not trigger other workflows, which is why `monitor.yml` deploys itself right after its commit. A failed crawl or build stops the job before any commit or deploy. Timestamp-only changes to `sources.json` are not committed, unless a source's `last_success_at` moved by 7 days or more.
 
 ## Secrets
 

@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
       - name: Crawler tests
         working-directory: crawler
@@ -51,6 +51,13 @@ jobs:
           # sources.json changes on every run (timestamps); only other fields count.
           strip='map(del(.last_checked_at, .last_success_at))'
           if [ "$(git show HEAD:data/sources.json | jq -S "$strip")" != "$(jq -S "$strip" data/sources.json)" ]; then
+            meaningful=true
+          fi
+          # Also commit when any last_success_at moved >= 7 days, so "last verified" does not silently age.
+          if jq -e --slurpfile old <(git show HEAD:data/sources.json) '
+            ($old[0] | map({(.id): .last_success_at}) | add // {}) as $o
+            | any(.[]; .last_success_at != null and $o[.id] != null
+                  and (.last_success_at | fromdate) - ($o[.id] | fromdate) >= 604800)' data/sources.json > /dev/null; then
             meaningful=true
           fi
           echo "meaningful=$meaningful" >> "$GITHUB_OUTPUT"

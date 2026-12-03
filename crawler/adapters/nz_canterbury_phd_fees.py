@@ -1,12 +1,13 @@
-"""University of Canterbury PhD: international fee estimate (a subject-dependent range; only the lower bound is stored)."""
+"""University of Canterbury PhD: international fee estimate (a subject-dependent range, stored as a range and never as tuition_raw)."""
 
-from builders import credits_fact, name_fact, tuition_fact
+from builders import credits_fact, name_fact, range_fact
 from facts import Identity
+from parsing import academic_year_of
 
 SOURCE_ID = "src-nz-canterbury-phd-intl-fees"
 IDENTITY = Identity("nz-canterbury-phd-general-2027", "University of Canterbury", "NZ", "phd",
                     ("General",), "2027")
-EXPECTED = ("name", "tuition")
+EXPECTED = ("name", "tuition_range")
 
 
 def extract(page):
@@ -15,7 +16,7 @@ def extract(page):
     return [
         name_fact(page, phd, "Doctor of Philosophy (PhD)", None),
         credits_fact(page, phd + 2, None),
-        # Range "$9,084 - $10,940" and bare "$": lower bound, NZD assumed, so never verified.
-        tuition_fact(page, fee, basis="per_year", year="2027", assumed_currency="NZD", assumed_basis=True,
-                     after="annual fee estimate:"),
+        # A bare "$" means NZD is assumed, so the range stays unverified.
+        range_fact(page, fee, basis="per_year", year=academic_year_of(page.lines[fee]), assumed_currency="NZD",
+                   after="annual fee estimate:"),
     ]

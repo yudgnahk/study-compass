@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from typing import Any
 
 EXCERPT_MAX_WORDS = 25
-FACT_FIELDS = ("name", "city", "duration_months", "credits", "tuition", "intakes")
+SCHOLARSHIP_FIELD = "scholarship"
 
 
 class ExtractionError(Exception):
@@ -24,11 +24,27 @@ class Identity:
 
 
 @dataclass(frozen=True)
+class ScholarshipIdentity:
+    """Scholarship fields that are not crawled; the award itself must come from the page."""
+
+    id: str
+    name: str
+    university: str
+    country: str
+
+
+@dataclass(frozen=True)
 class Fact:
-    """One value parsed from a page. `assumed` marks a part the page does not state (never verifiable)."""
+    """One value parsed from a page. `assumed` marks a part the page does not state (never verifiable).
+
+    field is a programme field, "tuition", "tuition_range", "tuition_note", "other_fee", "intake" or
+    "scholarship" (value: a dict of Scholarship attributes whose first key names the evidence path).
+    `printed` is the amount as printed when `tuition_raw` has an included fee taken out.
+    """
 
     field: str
     value: Any
     excerpt: str
     academic_year: str | None = None
     assumed: bool = False
+    printed: float | None = None

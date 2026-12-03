@@ -4,10 +4,15 @@ from datetime import datetime
 from typing import Any
 
 from jsonio import canon
-from models import ChangeEvent, ChangeEventType, Programme, VerificationStatus, change_event_id
+from models import ChangeEvent, ChangeEventType, Programme, Scholarship, VerificationStatus, change_event_id
 
-TRACKED = ("name", "city", "duration_months", "credits", "currency", "tuition_raw", "tuition_basis")
-TUITION_FIELDS = frozenset({"currency", "tuition_raw", "tuition_basis"})
+TRACKED = ("name", "city", "duration_months", "credits", "currency", "tuition_raw", "tuition_basis",
+           "tuition_academic_year", "tuition_range_min", "tuition_range_max", "other_fees")
+TUITION_FIELDS = frozenset(TRACKED[4:])
+RANGE_FIELDS = frozenset({"tuition_range_min", "tuition_range_max"})
+SCHOLARSHIP_TRACKED = ("name", "currency", "award_type", "tuition_amount", "tuition_percent", "stipend_amount",
+                       "award_period", "deadline", "eligible_nationalities", "international_eligible",
+                       "eligible_programme_ids", "stacking_allowed")
 INTAKE_FIELDS = ("start_date", "application_deadline", "status")
 MAX_EVENTS = 200
 
@@ -52,6 +57,26 @@ def _intake_events(old: Programme | None, new: Programme, now: datetime) -> list
     return events
 
 
+def _value(programme: Programme, field: str) -> Any:
+    value = getattr(programme, field)
+    return [fee.model_dump() for fee in value] if field == "other_fees" else value
+
+
+def diff_scholarship(old: Scholarship | None, new: Scholarship, now: datetime) -> list[ChangeEvent]:
+    source = (new.source_ids or [None])[0]
+    status = new.verification_status
+    if old is None:
+        return [make_event(new.id, "scholarship", None, new.name, source, status,
+                           ChangeEventType.new_scholarship, now)]
+    events = []
+    for field in SCHOLARSHIP_TRACKED:
+        was, now_value = getattr(old, field), getattr(new, field)
+        if canon(was) != canon(now_value):
+            kind = ChangeEventType.deadline_changed if field == "deadline" else ChangeEventType.award_changed
+            events.append(make_event(new.id, field, was, now_value, source, status, kind, now))
+    return events
+
+
 def diff_programme(old: Programme | None, new: Programme, now: datetime) -> list[ChangeEvent]:
     if old is None:
         status = VerificationStatus.verified if new.tuition_status == VerificationStatus.verified else VerificationStatus.unverified
@@ -59,10 +84,10 @@ def diff_programme(old: Programme | None, new: Programme, now: datetime) -> list
                            ChangeEventType.new_programme, now)]
     events = []
     for field in TRACKED:
-        was, now_value = getattr(old, field), getattr(new, field)
+        was, now_value = _value(old, field), _value(new, field)
         if canon(was) == canon(now_value):
             continue
-        path = "tuition_raw" if field in TUITION_FIELDS else field
+        path = "tuition_range_min" if field in RANGE_FIELDS else "tuition_raw" if field in TUITION_FIELDS else field
         kind = ChangeEventType.tuition_changed if field in TUITION_FIELDS else ChangeEventType.field_changed
         events.append(make_event(new.id, field, was, now_value, _source(new, path), _status(new, path), kind, now))
     return events + _intake_events(old, new, now)

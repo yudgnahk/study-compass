@@ -1,0 +1,47 @@
+from datetime import UTC, datetime
+
+import pytest
+
+from extract import Evidenced
+from facts import ExtractionError, Fact, ScholarshipIdentity
+from merge_scholarship import award_type, merge_scholarship
+from models import FieldEvidence
+
+IDENTITY = ScholarshipIdentity("u-award", "Award", "U", "NZ")
+NOW = datetime(2026, 12, 3, tzinfo=UTC)
+
+
+def evidenced(path, status="verified", **value):
+    ev = FieldEvidence(source_id="src-a", field_path=f"scholarship.{path}", excerpt="x", retrieved_at=NOW,
+                       verification_status=status)
+    return Evidenced(Fact("scholarship", value, "x"), ev)
+
+
+@pytest.mark.parametrize("data,expected", [
+    ({"stipend_amount": 1}, "stipend"),
+    ({"tuition_percent": 100}, "tuition_waiver"),
+    ({"tuition_percent": 40}, "tuition_percent"),
+    ({"tuition_amount": 5}, "tuition_fixed"),
+    ({"tuition_percent": 100, "stipend_amount": 1}, "mixed"),
+    ({}, "unknown"),
+])
+def test_award_type_keeps_tuition_and_stipend_apart(data, expected):
+    assert award_type(data, explicit=False) == expected
+
+
+def test_merge_keeps_known_values_and_derives_status():
+    first = merge_scholarship(IDENTITY, None, {"src-a": [evidenced("stipend_amount", stipend_amount=10.0,
+                                                                    currency="NZD")]})
+    assert (first.award_type, first.verification_status) == ("stipend", "verified")
+    second = merge_scholarship(IDENTITY, first, {"src-a": [evidenced("tuition_percent", status="unverified",
+                                                                      tuition_percent=100.0)]})
+    assert (second.stipend_amount, second.tuition_percent, second.award_type) == (10, 100, "mixed")
+    assert second.verification_status == "unverified"
+    assert second.stacking_allowed is None and second.international_eligible is None
+
+
+def test_explicit_award_type_wins_and_no_facts_is_an_error():
+    s = merge_scholarship(IDENTITY, None, {"src-a": [evidenced("award_type", award_type="mixed")]})
+    assert s.award_type == "mixed"
+    with pytest.raises(ExtractionError):
+        merge_scholarship(IDENTITY, None, {})

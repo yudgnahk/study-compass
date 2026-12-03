@@ -7,7 +7,8 @@ import pytest
 from extract import run_adapter
 from facts import ExtractionError, Fact, Identity
 from page import to_page
-from parsing import academic_year_of, parse_date, parse_duration_months, parse_money
+from parsing import (academic_year_of, parse_date, parse_duration_months, parse_eu_amount, parse_money,
+                     parse_us_date)
 
 NOW = datetime(2026, 12, 3, tzinfo=UTC)
 
@@ -43,6 +44,22 @@ def test_parse_duration(text, months):
     assert parse_duration_months(text) == months
 
 
+@pytest.mark.parametrize("text,amount", [
+    ("9.493,92", 9493.92), ("5.613,12 euro", 5613.12), ("1.234.567,89", 1234567.89), ("12,50", 12.5),
+    ("9,493.92", None), ("no amount", None),
+])
+def test_parse_eu_amount(text, amount):
+    assert parse_eu_amount(text) == amount
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("March 1, 2027", "2027-03-01"), ("for non-EEA-citizens: before March 1, 2027", "2027-03-01"),
+    ("June 31, 2027", None), ("1 March 2027", None),
+])
+def test_parse_us_date(text, expected):
+    assert parse_us_date(text) == expected
+
+
 def test_academic_year_of():
     assert academic_year_of("2027-2028") == "2027" and academic_year_of("fees 2027") == "2027"
     assert academic_year_of("no year") is None and academic_year_of(None) is None
@@ -60,8 +77,8 @@ class FakeAdapter:
         return self.facts
 
 
-def fee(excerpt="Fee NZ$100", year="2027", assumed=False, amount=100.0):
-    value = {"tuition_raw": amount, "currency": "NZD", "tuition_basis": "per_year"}
+def fee(excerpt="Fee NZ$100", year="2027", assumed=False, amount=100.0, basis="per_year"):
+    value = {"tuition_raw": amount, "currency": "NZD", "tuition_basis": basis}
     return Fact("tuition", value, excerpt, year, assumed)
 
 
@@ -72,11 +89,40 @@ def status_of(adapter):
     return run_adapter(adapter, PAGE, NOW)[0].evidence.verification_status
 
 
-def test_verified_only_with_matching_year_support_and_stated_parts():
+def test_verified_needs_stated_year_support_and_stated_parts():
     assert status_of(FakeAdapter([fee()])) == "verified"
-    assert status_of(FakeAdapter([fee(year="2026")])) == "unverified"
+    assert status_of(FakeAdapter([fee(year="2026")])) == "verified"  # a previous-year fee keeps its own year
     assert status_of(FakeAdapter([fee(year=None)])) == "unverified"
     assert status_of(FakeAdapter([fee(assumed=True)])) == "unverified"
+    assert status_of(FakeAdapter([fee(basis="unknown")])) == "unverified"
+
+
+def test_zero_tuition_needs_an_explicit_free_statement():
+    free = to_page("src-x", "https://x.example/", "<title>T</title><p>Doctoral studies are free of tuition fees.</p>")
+    zero = Fact("tuition", {"tuition_raw": 0, "currency": None, "tuition_basis": None},
+                "Doctoral studies are free of tuition fees.", None)
+    assert run_adapter(FakeAdapter([zero]), free, NOW)[0].evidence.verification_status == "verified"
+    with pytest.raises(ExtractionError, match="implausible"):
+        run_adapter(FakeAdapter([Fact("tuition", zero.value, "Fee NZ$100", None)]), PAGE, NOW)
+
+
+def test_amount_taken_out_must_still_show_the_printed_total():
+    value = {"tuition_raw": 96.0, "currency": "NZD", "tuition_basis": "per_year"}
+    assert status_of(FakeAdapter([Fact("tuition", value, "Fee NZ$100", "2027", printed=100.0)])) == "verified"
+    assert status_of(FakeAdapter([Fact("tuition", value, "Fee NZ$100", "2027", printed=90.0)])) == "unverified"
+
+
+def test_range_must_be_ordered_and_shown():
+    page = to_page("src-x", "https://x.example/", "<title>T</title><p>Fee $9,000 - $10,000</p>")
+    good = {"tuition_range_min": 9000.0, "tuition_range_max": 10000.0, "currency": "NZD", "tuition_basis": "per_year"}
+    ranged = FakeAdapter([Fact("tuition_range", good, "Fee $9,000 - $10,000", "2027")])
+    ranged.EXPECTED = ("tuition_range",)
+    assert run_adapter(ranged, page, NOW)
+    swapped = FakeAdapter([Fact("tuition_range", {**good, "tuition_range_min": 10000.0, "tuition_range_max": 9000.0},
+                                "Fee $9,000 - $10,000", "2027")])
+    swapped.EXPECTED = ("tuition_range",)
+    with pytest.raises(ExtractionError):
+        run_adapter(swapped, page, NOW)
 
 
 @pytest.mark.parametrize("bad", [

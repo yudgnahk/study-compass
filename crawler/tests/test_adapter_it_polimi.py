@@ -9,8 +9,14 @@ def test_parse_fees_is_a_maximum_band():
     fee = parse(fees, FEES)["tuition_raw"]
     assert fee.fact.value == {"tuition_raw": 3943.04, "currency": "EUR", "tuition_basis": "per_year"}
     assert "maximum of" in fee.evidence.excerpt
-    assert fee.evidence.academic_year is None  # 2026/27 band is never labelled 2027
-    assert fee.evidence.verification_status == "unverified"
+    assert fee.evidence.academic_year == "2026"  # the 2026/27 band keeps its own year
+    assert fee.evidence.verification_status == "verified"  # EUR and "one academic year" are printed
+
+
+def test_note_says_who_pays_the_maximum():
+    note = parse(fees, FEES)["tuition_note"]
+    assert note.fact.value.startswith("Maximum band")
+    assert "not been awarded a scholarship" in note.evidence.excerpt
 
 
 def test_parse_deadlines_records_start_but_no_deadline():
@@ -26,7 +32,9 @@ def test_two_sources_merge_into_one_programme(tmp_path):
     crawl_once(data, {fees.SOURCE_ID: html_of(FEES), deadlines.SOURCE_ID: html_of(DEADLINES)})
     (record,) = read(data, "programmes")
     assert (record["name"], record["tuition_raw"], record["tuition_status"]) == ("Laurea Magistrale", 3943.04,
-                                                                               "unverified")
+                                                                               "verified")
+    assert record["tuition_academic_year"] == "2026" and record["tuition_range_min"] is None
+    assert record["tuition_note"].startswith("Maximum band")
     assert record["intakes"][0]["start_date"] == "2027-09"
 
 

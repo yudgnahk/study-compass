@@ -14,12 +14,14 @@ from pydantic import ValidationError
 import jsonio
 import validate
 from adapters import load_adapters
-from diff import diff_programme, make_event, merge_events
+from diff import diff_programme, diff_scholarship, make_event, merge_events
 from extract import Evidenced, is_discontinued, run_adapter
 from fetch import FetchResult, FetchStatus, fetch_all
-from facts import ExtractionError
+from facts import SCHOLARSHIP_FIELD, ExtractionError
 from merge import merge_programme
-from models import ChangeEvent, ChangeEventType, Programme, Source, SourceStatus, VerificationStatus
+from merge_scholarship import merge_scholarship
+from models import (ChangeEvent, ChangeEventType, Programme, Scholarship, Source, SourceStatus,
+                    VerificationStatus)
 from page import to_page
 
 STALE_AFTER_DAYS = 7
@@ -31,6 +33,7 @@ Fetcher = Callable[[list[Source]], Mapping[str, FetchResult]]
 @dataclass
 class Outcome:
     programmes: list[Programme]
+    scholarships: list[Scholarship]
     sources: list[Source]
     changes: list[ChangeEvent]
     report: list[str] = field(default_factory=list)
@@ -91,7 +94,7 @@ def _merge_all(pending: dict[str, dict[str, list[Evidenced]]], adapters: dict[st
                scholarship_ids: set[str], now: datetime, report: list[str]) -> list[ChangeEvent]:
     events: list[ChangeEvent] = []
     for pid, by_source in sorted(pending.items()):
-        identity = next(a.IDENTITY for a in adapters.values() if a.IDENTITY.id == pid)
+        identity = next(a.IDENTITY for a in adapters.values() if getattr(a, "IDENTITY", None) and a.IDENTITY.id == pid)
         old = programmes.get(pid)
         try:
             candidate = merge_programme(identity, old, by_source, now)
@@ -109,6 +112,42 @@ def _merge_all(pending: dict[str, dict[str, list[Evidenced]]], adapters: dict[st
         programmes[pid] = candidate
         events += diff_programme(old, candidate, now)
     return events
+
+
+def _merge_scholarships(pending: dict[str, dict[str, list[Evidenced]]], adapters: dict[str, ModuleType],
+                        scholarships: dict[str, Scholarship], programmes: dict[str, Programme],
+                        sources: dict[str, Source], originals: dict[str, Source], now: datetime,
+                        report: list[str]) -> list[ChangeEvent]:
+    events: list[ChangeEvent] = []
+    for sid_, by_source in sorted(pending.items()):
+        identity = next(a.SCHOLARSHIP for a in adapters.values()
+                        if getattr(a, "SCHOLARSHIP", None) and a.SCHOLARSHIP.id == sid_)
+        old = scholarships.get(sid_)
+        try:
+            candidate = merge_scholarship(identity, old, by_source)
+            errors = validate._scholarship_errors(candidate, set(sources), set(programmes))
+            if errors:
+                raise ExtractionError("; ".join(errors))
+        except (ExtractionError, ValidationError) as exc:
+            detail = str(exc).splitlines()[0] if isinstance(exc, ValidationError) else str(exc)
+            report.append(f"rejected   {sid_}: {detail[:ERROR_MAX]}")
+            for source_id in by_source:
+                sources[source_id] = _failure(originals[source_id], f"update rejected: {detail}", now)
+            continue
+        scholarships[sid_] = candidate
+        events += diff_scholarship(old, candidate, now)
+    return events
+
+
+def _scholarship_states(scholarships: dict[str, Scholarship], sources: dict[str, Source]) -> None:
+    """Removed or stale sources downgrade a scholarship; last-known values stay."""
+    for sid_, s in list(scholarships.items()):
+        states = {sources[i].status for i in s.source_ids if i in sources}
+        if SourceStatus.removed in states:
+            scholarships[sid_] = s.model_copy(update={"verification_status": VerificationStatus.needs_review})
+        elif SourceStatus.stale in states and s.verification_status in (VerificationStatus.verified,
+                                                                        VerificationStatus.unverified):
+            scholarships[sid_] = s.model_copy(update={"verification_status": VerificationStatus.stale})
 
 
 def _after_failures(programmes: dict[str, Programme], sources: dict[str, Source], removed_now: set[str],
@@ -131,23 +170,30 @@ def _after_failures(programmes: dict[str, Programme], sources: dict[str, Source]
 def crawl(data: Mapping[str, list], adapters: dict[str, ModuleType], results: Mapping[str, FetchResult],
           now: datetime) -> Outcome:
     programmes = {p.id: p for p in data["programmes"]}
+    scholarships = {s.id: s for s in data["scholarships"]}
     sources = {s.id: s for s in data["sources"]}
     originals = dict(sources)
     report: list[str] = []
     pending: dict[str, dict[str, list[Evidenced]]] = defaultdict(dict)
+    pending_awards: dict[str, dict[str, list[Evidenced]]] = defaultdict(dict)
     removed_now: set[str] = set()
     for sid, result in sorted(results.items()):
         src, facts, removed = _read_source(sources[sid], adapters[sid], result, now, report)
         sources[sid] = src
         if removed and originals[sid].status != SourceStatus.removed:
             removed_now.add(sid)
-        if facts is not None:
-            pending[adapters[sid].IDENTITY.id][sid] = facts
-    scholarship_ids = {s.id for s in data["scholarships"]}
-    events = _merge_all(pending, adapters, programmes, sources, originals, scholarship_ids, now, report)
+        programme_facts = [f for f in facts or [] if f.fact.field != SCHOLARSHIP_FIELD]
+        award_facts = [f for f in facts or [] if f.fact.field == SCHOLARSHIP_FIELD]
+        if programme_facts:
+            pending[adapters[sid].IDENTITY.id][sid] = programme_facts
+        if award_facts:
+            pending_awards[adapters[sid].SCHOLARSHIP.id][sid] = award_facts
+    events = _merge_all(pending, adapters, programmes, sources, originals, set(scholarships), now, report)
+    events += _merge_scholarships(pending_awards, adapters, scholarships, programmes, sources, originals, now, report)
     events += _after_failures(programmes, sources, removed_now, now)
-    return Outcome(sorted(programmes.values(), key=lambda p: p.id), sorted(sources.values(), key=lambda s: s.id),
-                   merge_events(data["changes"], events), report)
+    _scholarship_states(scholarships, sources)
+    return Outcome(sorted(programmes.values(), key=lambda p: p.id), sorted(scholarships.values(), key=lambda s: s.id),
+                   sorted(sources.values(), key=lambda s: s.id), merge_events(data["changes"], events), report)
 
 
 def run(data_dir: Path, *, only: list[str] | None = None, dry_run: bool = False, fetcher: Fetcher = fetch_all,
@@ -165,14 +211,14 @@ def run(data_dir: Path, *, only: list[str] | None = None, dry_run: bool = False,
         return 2, [f"no adapter or registry entry for: {', '.join(unknown)}"]
     chosen = [registry[sid] for sid in (only or adapters) if sid in registry]
     outcome = crawl(data, adapters, fetcher(chosen), now)
-    after = {"programmes": outcome.programmes, "scholarships": data["scholarships"],
+    after = {"programmes": outcome.programmes, "scholarships": outcome.scholarships,
              "sources": outcome.sources, "changes": outcome.changes}
     problems = validate.check(after)[0]
     if problems:
         return 1, [*outcome.report, *[f"output invalid, nothing written: {p}" for p in problems]]
     if not dry_run:
-        for name, rows in (("programmes", outcome.programmes), ("sources", outcome.sources),
-                           ("changes", outcome.changes)):
+        for name, rows in (("programmes", outcome.programmes), ("scholarships", outcome.scholarships),
+                           ("sources", outcome.sources), ("changes", outcome.changes)):
             jsonio.write(data_dir / f"{name}.json", [r.model_dump(mode="json") for r in rows])
     return 0, outcome.report
 

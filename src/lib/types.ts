@@ -1,7 +1,7 @@
 // Mirrors crawler/models.py; crawler/tests/test_types_alignment.py keeps them in sync.
 
 export type DegreeLevel = "master" | "phd";
-export type TuitionBasis = "full_programme" | "per_year" | "per_semester" | "per_credit";
+export type TuitionBasis = "full_programme" | "per_year" | "per_semester" | "per_credit" | "unknown";
 export type VerificationStatus = "unverified" | "verified" | "needs_review" | "stale";
 export type AwardType =
   | "tuition_fixed"
@@ -43,6 +43,12 @@ export interface Intake {
   source_id: string | null;
 }
 
+export interface OtherFee {
+  label: string;
+  amount: number;
+  currency: string;
+}
+
 export interface Programme {
   id: string;
   university: string;
@@ -57,6 +63,11 @@ export interface Programme {
   currency: string | null;
   tuition_raw: number | null;
   tuition_basis: TuitionBasis | null;
+  tuition_academic_year: string | null;
+  tuition_range_min: number | null;
+  tuition_range_max: number | null;
+  tuition_note: string | null;
+  other_fees: OtherFee[];
   tuition_status: VerificationStatus;
   scholarship_ids: string[];
   intakes: Intake[];
@@ -72,6 +83,7 @@ export interface Scholarship {
   country: string | null;
   eligible_programme_ids: string[];
   eligible_nationalities: string[] | null;
+  international_eligible: boolean | null;
   eligibility_text: string | null;
   currency: string | null;
   award_type: AwardType;

@@ -19,7 +19,7 @@ LIST_FILES: dict[str, type[BaseModel]] = {
     "changes": ChangeEvent,
 }
 REQUIRED_FILES = ("programmes", "scholarships", "changes", "fx")
-TUITION_FIELD = "tuition_raw"
+TUITION_PATHS = ("tuition_raw", "tuition_range_min")
 INTAKE_YEAR_LEAD = 1
 
 
@@ -72,9 +72,9 @@ def _duplicates(label: str, ids: Iterable[str]) -> list[str]:
     return [f"{label}: duplicate id {i!r}" for i, n in Counter(ids).items() if n > 1]
 
 
-def _verified_evidence(evidence: list, field: str | None = None) -> bool:
+def _verified_evidence(evidence: list, fields: tuple[str, ...] | None = None) -> bool:
     return any(
-        e.verification_status == VerificationStatus.verified and (field is None or e.field_path == field)
+        e.verification_status == VerificationStatus.verified and (fields is None or e.field_path in fields)
         for e in evidence
     )
 
@@ -85,15 +85,18 @@ def _programme_errors(p: Programme, source_ids: set[str], scholarship_ids: set[s
     errs += [f"programme {p.id}: evidence references unknown source {e.source_id!r}"
              for e in p.evidence if e.source_id not in source_ids]
     errs += [f"programme {p.id}: evidence academic_year {e.academic_year} != {p.academic_year}"
-             for e in p.evidence if e.academic_year not in (None, p.academic_year)]
+             for e in p.evidence if e.field_path not in TUITION_PATHS and e.academic_year not in (None, p.academic_year)]
+    errs += [f"programme {p.id}: tuition evidence academic_year {e.academic_year} != tuition_academic_year "
+             f"{p.tuition_academic_year}" for e in p.evidence
+             if e.field_path in TUITION_PATHS and e.academic_year != p.tuition_academic_year]
     year = int(p.academic_year)
     for intake in p.intakes:
         if intake.source_id and intake.source_id not in source_ids:
             errs.append(f"programme {p.id}: intake {intake.id} references unknown source {intake.source_id!r}")
         if intake.start_date and not year - INTAKE_YEAR_LEAD <= int(intake.start_date[:4]) <= year:
             errs.append(f"programme {p.id}: intake {intake.id} start_date {intake.start_date} outside academic_year {year}")
-    if p.tuition_status == VerificationStatus.verified and not _verified_evidence(p.evidence, TUITION_FIELD):
-        errs.append(f"programme {p.id}: verified tuition has no verified {TUITION_FIELD} evidence")
+    if p.tuition_status == VerificationStatus.verified and not _verified_evidence(p.evidence, TUITION_PATHS):
+        errs.append(f"programme {p.id}: verified tuition has no verified tuition evidence")
     if p.verified_at is not None and not _verified_evidence(p.evidence):
         errs.append(f"programme {p.id}: verified_at set without verified field evidence")
     return errs

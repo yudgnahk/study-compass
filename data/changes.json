@@ -1,5 +1,240 @@
 [
   {
+    "detected_at": "2026-12-03T11:16:07Z",
+    "entity_id": "au-adelaide-aurs-rtps",
+    "event_type": "new_scholarship",
+    "field": "scholarship",
+    "id": "ff30d8eb5aa9310c",
+    "new_value": "Adelaide University Research Scholarships (AURS and RTPS)",
+    "old_value": null,
+    "source_id": "src-au-adelaide-research-scholarships",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T11:16:07Z",
+    "entity_id": "se-kth-phd-general-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "fa1b017fe906420f",
+    "new_value": "Doctoral studies (PhD)",
+    "old_value": null,
+    "source_id": "src-se-kth-phd-introduction",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T11:16:07Z",
+    "entity_id": "ie-ul-master-finance-2026",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "e31c36d5e8f5d694",
+    "new_value": "Masters of Science in Finance",
+    "old_value": null,
+    "source_id": "src-ie-ul-pg-taught-fees-2026-27",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T11:16:07Z",
+    "entity_id": "au-anu-master-mlcv-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "e18a94fee5884305",
+    "new_value": "Master of Machine Learning and Computer Vision",
+    "old_value": null,
+    "source_id": "src-au-anu-mmlcv-programme",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T11:16:07Z",
+    "entity_id": "fi-aalto-phd-general-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "e183a836051defb3",
+    "new_value": "Aalto Doctoral Programme in Science (SCI)",
+    "old_value": null,
+    "source_id": "src-fi-aalto-doctoral-how-to-apply",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T11:16:07Z",
+    "entity_id": "nz-auckland-master-ba-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "d652bbdc2ce1e075",
+    "new_value": "Master of Business Analytics",
+    "old_value": null,
+    "source_id": "src-nz-auckland-mbusan-programme",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T11:16:07Z",
+    "entity_id": "nz-canterbury-master-ai-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "c39b0d3f926b24ea",
+    "new_value": "Master of Artificial Intelligence",
+    "old_value": null,
+    "source_id": "src-nz-canterbury-mai-programme",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T11:16:07Z",
+    "entity_id": "au-unsw-master-it-2026",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "b6e9cf3c3aa93bfb",
+    "new_value": "Master of Information Technology",
+    "old_value": null,
+    "source_id": "src-au-unsw-mit-programme",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T11:16:07Z",
+    "entity_id": "be-kuleuven-mai-fee-waiver",
+    "event_type": "new_scholarship",
+    "field": "scholarship",
+    "id": "a53fffec861696d2",
+    "new_value": "Master of Artificial Intelligence Fee Waiver",
+    "old_value": null,
+    "source_id": "src-be-kuleuven-mai-fee-waiver",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T11:16:07Z",
+    "entity_id": "ie-ucc-master-cs-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "97224194bd15c0a5",
+    "new_value": "Computing Science MSc",
+    "old_value": null,
+    "source_id": "src-ie-ucc-computing-science-programme",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T11:16:07Z",
+    "entity_id": "de-mannheim-master-ds-2027",
+    "event_type": "field_changed",
+    "field": "intakes.de-mannheim-master-ds-2027-spring",
+    "id": "911e76c82187b963",
+    "new_value": {
+      "application_deadline": "2026-11-15"
+    },
+    "old_value": null,
+    "source_id": "src-de-mannheim-application-deadlines",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T11:16:07Z",
+    "entity_id": "nl-tudelft-phd-general-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "82a7e29f156fdd7b",
+    "new_value": "PhD Programme",
+    "old_value": null,
+    "source_id": "src-nl-tudelft-phd-fees-funding",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T11:16:07Z",
+    "entity_id": "de-tum-master-informatics-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "7ae946dadb8d1cf7",
+    "new_value": "Master Informatics",
+    "old_value": null,
+    "source_id": "src-de-tum-informatics-programme",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T11:16:07Z",
+    "entity_id": "nz-canterbury-doctoral-scholarship",
+    "event_type": "new_scholarship",
+    "field": "scholarship",
+    "id": "75a67127764b5631",
+    "new_value": "UC Doctoral Scholarship",
+    "old_value": null,
+    "source_id": "src-nz-canterbury-doctoral-scholarships",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T11:16:07Z",
+    "entity_id": "de-mannheim-master-ds-2027",
+    "event_type": "field_changed",
+    "field": "intakes.de-mannheim-master-ds-2027-fall",
+    "id": "7039ceb502ffa62b",
+    "new_value": {
+      "application_deadline": "2027-05-15"
+    },
+    "old_value": null,
+    "source_id": "src-de-mannheim-application-deadlines",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T11:16:07Z",
+    "entity_id": "nz-canterbury-phd-general-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "61d0268b443877cf",
+    "new_value": "Doctor of Philosophy (PhD)",
+    "old_value": null,
+    "source_id": "src-nz-canterbury-phd-intl-fees",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T11:16:07Z",
+    "entity_id": "nz-auckland-doctoral-scholarship",
+    "event_type": "new_scholarship",
+    "field": "scholarship",
+    "id": "3b6475c69c48d1df",
+    "new_value": "University of Auckland Doctoral Scholarship",
+    "old_value": null,
+    "source_id": "src-nz-auckland-doctoral-scholarship-intl",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T11:16:07Z",
+    "entity_id": "au-sydney-rtp-international",
+    "event_type": "new_scholarship",
+    "field": "scholarship",
+    "id": "292f42fb36ff5c97",
+    "new_value": "RTP Stipend Scholarship and Fee Offset (international)",
+    "old_value": null,
+    "source_id": "src-au-sydney-rtp-international",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T11:16:07Z",
+    "entity_id": "ie-ucd-master-ba-ai-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "21f1418c92373396",
+    "new_value": "Business Analytics & AI",
+    "old_value": null,
+    "source_id": "src-ie-ucd-business-analytics-ai-programme",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T11:16:07Z",
+    "entity_id": "be-kuleuven-master-ai-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "2077a0dab7d9cd62",
+    "new_value": "Advanced Master of Artificial Intelligence",
+    "old_value": null,
+    "source_id": "src-be-kuleuven-mai-application",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T11:16:07Z",
+    "entity_id": "it-polimi-master-general-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "0ac2ffa6d031c60a",
+    "new_value": "Laurea Magistrale",
+    "old_value": null,
+    "source_id": "src-it-polimi-lm-deadlines",
+    "verification_status": "verified"
+  },
+  {
     "detected_at": "2026-12-03T10:49:44Z",
     "entity_id": "ie-ucc-master-business-analytics-2027",
     "event_type": "new_programme",

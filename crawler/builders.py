@@ -4,7 +4,7 @@ import re
 
 from facts import ExtractionError, Fact
 from page import Page
-from parsing import parse_duration_months, parse_money
+from parsing import EU_AMOUNT_RE, Money, MONEY_RE, parse_duration_months, parse_eu_amount, parse_money
 
 CREDITS_RE = re.compile(r"(\d{2,3})\s*(?:ECTS|EC|credits?|points?)\b|(?:ECTS credits|credits)\D{0,12}(\d{2,3})", re.I)
 
@@ -32,22 +32,105 @@ def credits_fact(page: Page, i: int, year: str | None, last: int | None = None) 
     return Fact("credits", int(number), page.excerpt(i, end, number), year)
 
 
-def tuition_fact(page: Page, i: int, *, basis: str, year: str | None, assumed_currency: str | None = None,
-                 assumed_basis: bool = False, first: int | None = None, last: int | None = None,
-                 after: str | None = None) -> Fact:
-    """Tuition from lines[i] (text after the `after` pattern, if given). An unprinted currency or unstated basis is `assumed`."""
-    text = page.lines[i]
+ZERO_TUITION_RE = re.compile(r"\b(free of (?:any )?tuition fees?|no tuition fees?|tuition[- ]free)\b", re.I)
+EU_CURRENCY_RE = re.compile(r"€|\beuros?\b|\bEUR\b", re.I)
+
+
+def _money_text(page: Page, i: int, span: int, after: str | None) -> str:
+    text = " ".join(page.lines[i : i + span])
     if after and (m := re.search(after, text, re.I)):
         text = text[m.end():]
-    money = parse_money(text)
-    if money is None:
-        raise ExtractionError("tuition amount not parseable")
-    currency = money.currency or assumed_currency
+    return text
+
+
+def tuition_fact(page: Page, i: int, *, basis: str, year: str | None, assumed_currency: str | None = None,
+                 assumed_basis: bool = False, first: int | None = None, last: int | None = None,
+                 after: str | None = None, span: int = 1, eu: bool = False, less: float = 0) -> Fact:
+    """Tuition from lines[i:i+span] (text after the `after` pattern, if given).
+
+    An unprinted currency or unstated basis is `assumed`; basis "unknown" is never assumed. `eu` reads
+    Belgian-format numbers; `less` takes an included fee (stored via other_fee_fact) out of the printed amount.
+    """
+    text = _money_text(page, i, span, after)
+    if eu:
+        amount = parse_eu_amount(text)
+        if amount is None:
+            raise ExtractionError("tuition amount not parseable")
+        currency = "EUR" if EU_CURRENCY_RE.search(text) else None
+        printed = EU_AMOUNT_RE.search(text).group(0)
+    else:
+        money = parse_money(text)
+        if money is None:
+            raise ExtractionError("tuition amount not parseable")
+        amount, currency, printed = money.amount, money.currency, money.printed
+    explicit = currency is not None
+    currency = currency or assumed_currency
     if currency is None:
         raise ExtractionError("tuition currency not stated")
-    value = {"tuition_raw": money.amount, "currency": currency, "tuition_basis": basis}
-    excerpt = page.excerpt(i if first is None else first, i if last is None else last, money.printed)
-    return Fact("tuition", value, excerpt, year, assumed=money.currency is None or assumed_basis)
+    value = {"tuition_raw": round(amount - less, 2), "currency": currency, "tuition_basis": basis}
+    end = i + span - 1 if last is None else last
+    excerpt = page.excerpt(i if first is None else first, end, printed)
+    return Fact("tuition", value, excerpt, year, assumed=not explicit or assumed_basis,
+                printed=amount if less else None)
+
+
+def zero_tuition_fact(page: Page, i: int, *, year: str | None = None) -> Fact:
+    """Confirmed zero tuition: the line itself must say tuition is free (SPEC §6)."""
+    m = ZERO_TUITION_RE.search(page.lines[i])
+    if not m:
+        raise ExtractionError("page does not state free tuition")
+    value = {"tuition_raw": 0, "currency": None, "tuition_basis": None}
+    return Fact("tuition", value, page.excerpt(i, i, m.group(0)), year)
+
+
+def range_fact(page: Page, i: int, *, basis: str, year: str | None, assumed_currency: str | None = None,
+               after: str | None = None) -> Fact:
+    """A 'low - high' fee on lines[i]; stored as a range, never as tuition_raw."""
+    text = _money_text(page, i, 1, after)
+    found = list(MONEY_RE.finditer(text))
+    if len(found) < 2:
+        raise ExtractionError("tuition range not parseable")
+    low, high = (parse_money(m.group(0)) for m in found[:2])
+    currency = low.currency or high.currency
+    if currency is None and assumed_currency is None:
+        raise ExtractionError("tuition currency not stated")
+    value = {"tuition_range_min": low.amount, "tuition_range_max": high.amount,
+             "currency": currency or assumed_currency, "tuition_basis": basis}
+    return Fact("tuition_range", value, page.excerpt(i, i, low.printed), year, assumed=currency is None)
+
+
+def note_fact(page: Page, first: int, last: int, token: str, note: str) -> Fact:
+    """Short free-text note about the tuition, backed by the excerpt around `token`."""
+    return Fact("tuition_note", note, page.excerpt(first, last, token))
+
+
+def other_fee_fact(page: Page, i: int, *, label: str, amount: float, currency: str, token: str,
+                   last: int | None = None) -> Fact:
+    return Fact("other_fee", {"label": label, "amount": amount, "currency": currency},
+                page.excerpt(i, i if last is None else last, token))
+
+
+PERCENT_RE = re.compile(r"(\d{1,3}(?:\.\d+)?)\s*%")
+
+
+def money_at(page: Page, i: int, after: str | None = None) -> Money:
+    """First amount on lines[i] (after the `after` pattern, if given)."""
+    money = parse_money(_money_text(page, i, 1, after))
+    if money is None:
+        raise ExtractionError("amount not parseable")
+    return money
+
+
+def percent_at(page: Page, i: int) -> float:
+    m = PERCENT_RE.search(page.lines[i])
+    if not m:
+        raise ExtractionError("percentage not parseable")
+    return float(m.group(1))
+
+
+def scholarship_fact(page: Page, first: int, last: int, token: str, *, assumed: bool = False, **attrs) -> Fact:
+    """Scholarship attributes shown together by one excerpt; the first keyword names the evidence path."""
+    return Fact("scholarship", attrs, page.excerpt(first, last, token), assumed=assumed)
 
 
 def intake_fact(page: Page, programme_id: str, slug: str, *, key: str, value: str, first: int,
