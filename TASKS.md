@@ -1,0 +1,53 @@
+# TASKS — study-compass
+
+Goal: ship SPEC.md MVP. This file is the single checklist; agents update only their own items.
+
+## Decisions
+- D1 (2026-12-03): No V4 seed. All data is crawled from scratch from official pages; §11/§12 "import V4" is N/A.
+- D2: Python 3.12 via uv; Node 22 + npm, pinned deps, lockfile committed.
+- D3: No LLM extraction, no shadcn/ui (Tailwind only).
+- D4: FX = fixed SPEC snapshot (EUR 31000, NZD 15500, USD 26000 VND); other currencies convert to null.
+- D5: No real Telegram send (deferred). Superseded for GitHub/deploy by D8/D9.
+- D6 (2026-12-03): Scope extends SPEC §2 to PhD (`degree_level`: master|phd) and Australia. Priority: AU, NZ, then Europe (original 6 + other EU countries with good official sources).
+- D7: AUD has no approved reference rate yet → AUD converted values are null until Kelvin approves one.
+- D8 (2026-12-03): Public GitHub repo `yudgnahk/study-compass`, branch `master`; commit per phase after review.
+- D9 (2026-12-03): Deploy to Cloudflare approved: account `b6568720b132d6eeefd1dc869fec9ce1` (owns active zone `codience.tech`), domain `study.codience.tech`. Telegram deferred (notify.py dry-run only).
+
+## Phase 1 — Scaffold, schemas, fixtures
+- [x] Astro + React + TS + Tailwind scaffold builds (`npm run build`)
+- [x] `wrangler.jsonc` per SPEC §10 (not deployed)
+- [x] Crawler skeleton (`crawler/`, uv, py3.12), Pydantic models for §5 entities
+- [x] JSON Schemas generated from models; `validate.py` + tests
+- [x] `data/` files: programmes, scholarships, changes (empty), fx.json
+- [x] Mock HTML fixtures for tests
+
+## Phase 1b — Source research
+- [ ] `data/sources.json`: verified official URLs (6 countries, §2 subjects), robots.txt checked
+- [ ] `research/source-candidates.md`: per-page fields available, page type (static/JS), notes
+
+## Phase 2 — UI
+- [ ] Finance lib (raw/max/net, FX, null-last sort) + unit tests
+- [ ] Directory `/` + `/programmes/`: filters, 3 independent sorts, query params, mobile
+- [ ] `/programmes/[id]/` with evidence + calculation details
+- [ ] `/scholarships/`, `/changes/`, local shortlist
+
+## Phase 3 — Monitoring
+- [ ] fetch.py (timeout, concurrency, retry, conditional GET, robots)
+- [ ] Per-source extract adapters (≥5 official sources) + fixture tests changed/unchanged
+- [ ] Evidence validation; failure preserves data; stale marking
+- [ ] diff.py deterministic change events, no duplicates on re-run
+
+## Phase 4 — CI/CD + alerts (code only, per D5)
+- [ ] monitor.yml / discover.yml / deploy.yml, shared concurrency, least privilege
+- [ ] Deploy to Cloudflare (`study.codience.tech`) + CI deploy with CLOUDFLARE_API_TOKEN/ACCOUNT_ID secrets
+- [ ] (deferred) notify.py Telegram with dry-run, dedupe, delivery state, reminders, digest
+
+## Phase 5 — Expansion
+- [ ] discover.py weekly → review queue
+- [ ] Expand registry
+- [ ] README (setup, add source, tests, crawler, deploy, secrets, troubleshooting)
+
+## Blockers (need Kelvin)
+- CLOUDFLARE_API_TOKEN for GitHub Actions (Workers Scripts:Edit + zone Workers Routes:Edit) — Kelvin creates
+- Telegram bot token + channel ID (deferred)
+- AUD→VND reference rate (and SEK/DKK/NOK/CHF etc. if those countries are added)

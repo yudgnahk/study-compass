@@ -1,0 +1,119 @@
+// Mirrors crawler/models.py; crawler/tests/test_types_alignment.py keeps them in sync.
+
+export type DegreeLevel = "master" | "phd";
+export type TuitionBasis = "full_programme" | "per_year" | "per_semester" | "per_credit";
+export type VerificationStatus = "unverified" | "verified" | "needs_review" | "stale";
+export type AwardType =
+  | "tuition_fixed"
+  | "tuition_percent"
+  | "tuition_waiver"
+  | "stipend"
+  | "mixed"
+  | "unknown";
+export type IntakeStatus = "upcoming" | "open" | "closed" | "rolling" | "unknown";
+export type SourceKind = "programme" | "tuition" | "scholarship" | "admission" | "discovery";
+export type SourceStatus = "pending" | "ok" | "failed" | "stale" | "removed";
+export type ChangeEventType =
+  | "new_programme"
+  | "new_scholarship"
+  | "tuition_changed"
+  | "award_changed"
+  | "deadline_changed"
+  | "field_changed"
+  | "removed";
+
+/** YYYY-MM or YYYY-MM-DD; precision is the format. */
+export type PartialDate = string;
+
+export interface FieldEvidence {
+  source_id: string;
+  field_path: string;
+  excerpt: string;
+  retrieved_at: string;
+  academic_year: string | null;
+  verification_status: VerificationStatus;
+}
+
+export interface Intake {
+  id: string;
+  start_date: PartialDate | null;
+  application_deadline: PartialDate | null;
+  deadline_timezone: string | null;
+  status: IntakeStatus;
+  source_id: string | null;
+}
+
+export interface Programme {
+  id: string;
+  university: string;
+  country: string;
+  city: string | null;
+  name: string;
+  degree_level: DegreeLevel;
+  subjects: string[];
+  academic_year: string;
+  duration_months: number | null;
+  credits: number | null;
+  currency: string | null;
+  tuition_raw: number | null;
+  tuition_basis: TuitionBasis | null;
+  tuition_status: VerificationStatus;
+  scholarship_ids: string[];
+  intakes: Intake[];
+  sources: string[];
+  evidence: FieldEvidence[];
+  verified_at: string | null;
+}
+
+export interface Scholarship {
+  id: string;
+  name: string;
+  university: string | null;
+  country: string | null;
+  eligible_programme_ids: string[];
+  eligible_nationalities: string[] | null;
+  eligibility_text: string | null;
+  currency: string | null;
+  award_type: AwardType;
+  tuition_amount: number | null;
+  tuition_percent: number | null;
+  stipend_amount: number | null;
+  award_period: string | null;
+  renewal_conditions: string | null;
+  stacking_rules: string | null;
+  deadline: PartialDate | null;
+  source_ids: string[];
+  evidence: FieldEvidence[];
+  verification_status: VerificationStatus;
+}
+
+export interface Source {
+  id: string;
+  url: string;
+  kind: SourceKind;
+  related_ids: string[];
+  last_checked_at: string | null;
+  last_success_at: string | null;
+  content_hash: string | null;
+  status: SourceStatus;
+  error: string | null;
+}
+
+export interface ChangeEvent {
+  id: string;
+  entity_id: string;
+  field: string;
+  old_value: unknown;
+  new_value: unknown;
+  detected_at: string;
+  source_id: string | null;
+  verification_status: VerificationStatus;
+  event_type: ChangeEventType;
+}
+
+export interface FxSnapshot {
+  as_of: string;
+  status: string;
+  target_currency: string;
+  rates: Record<string, number>;
+}

@@ -1,0 +1,83 @@
+[
+  {
+    "academic_year": "2027",
+    "city": "Testville",
+    "country": "NZ",
+    "credits": 180,
+    "currency": "NZD",
+    "degree_level": "master",
+    "duration_months": 18,
+    "evidence": [
+      {
+        "academic_year": "2027",
+        "excerpt": "Fake fee page: international tuition NZD 59,400 for the programme.",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T00:00:00Z",
+        "source_id": "src-mock-uni-fees",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "nz-mockuni-master-ai-2027",
+    "intakes": [
+      {
+        "application_deadline": "2026-11",
+        "deadline_timezone": "Pacific/Auckland",
+        "id": "nz-mockuni-master-ai-2027-feb",
+        "source_id": "src-mock-uni-fees",
+        "start_date": "2027-02",
+        "status": "open"
+      }
+    ],
+    "name": "Master of Mock Intelligence",
+    "scholarship_ids": [
+      "sch-mock-merit"
+    ],
+    "sources": [
+      "src-mock-uni-fees"
+    ],
+    "subjects": [
+      "AI"
+    ],
+    "tuition_basis": "full_programme",
+    "tuition_raw": 59400,
+    "tuition_status": "verified",
+    "university": "Mockland University",
+    "verified_at": "2026-12-03T00:00:00Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "AU",
+    "currency": "AUD",
+    "degree_level": "phd",
+    "evidence": [
+      {
+        "academic_year": "2027",
+        "excerpt": "Fake page: doctoral candidates pay no tuition.",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T00:00:00Z",
+        "source_id": "src-fake-phd",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "au-fakeuni-phd-cs-2027",
+    "intakes": [
+      {
+        "id": "au-fakeuni-phd-cs-2027-rolling",
+        "status": "rolling"
+      }
+    ],
+    "name": "PhD in Imaginary Computing",
+    "sources": [
+      "src-fake-phd"
+    ],
+    "subjects": [
+      "Computer Science"
+    ],
+    "tuition_basis": "full_programme",
+    "tuition_raw": 0,
+    "tuition_status": "verified",
+    "university": "Fakeland Institute",
+    "verified_at": null
+  }
+]

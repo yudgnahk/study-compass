@@ -1,0 +1,18 @@
+[
+  {
+    "id": "src-mock-uni-fees",
+    "kind": "tuition",
+    "related_ids": [
+      "nz-mockuni-master-ai-2027"
+    ],
+    "url": "https://mockuni.example/fees"
+  },
+  {
+    "id": "src-fake-phd",
+    "kind": "tuition",
+    "related_ids": [
+      "au-fakeuni-phd-cs-2027"
+    ],
+    "url": "https://fakeland.example/phd"
+  }
+]

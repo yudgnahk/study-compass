@@ -1,0 +1,251 @@
+"""Pydantic v2 models for SPEC §5/§6. Unknown is None, never 0; confirmed-zero tuition is 0 with status verified."""
+
+import hashlib
+import json
+import re
+from datetime import date, datetime
+from enum import StrEnum
+from typing import Annotated, Any
+from zoneinfo import ZoneInfo
+
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, model_validator
+
+CURRENCIES = frozenset({"AUD", "CAD", "CHF", "EUR", "GBP", "NZD", "USD", "VND"})
+ID_PATTERN = r"^[a-z0-9]+(-[a-z0-9]+)*$"
+PARTIAL_DATE_PATTERN = r"^\d{4}-\d{2}(-\d{2})?$"
+ACADEMIC_YEAR_PATTERN = r"^\d{4}$"
+EXCERPT_MAX_LENGTH = 300
+PERCENT_MAX = 100
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class DegreeLevel(StrEnum):
+    master = "master"
+    phd = "phd"
+
+
+class TuitionBasis(StrEnum):
+    full_programme = "full_programme"
+    per_year = "per_year"
+    per_semester = "per_semester"
+    per_credit = "per_credit"
+
+
+class VerificationStatus(StrEnum):
+    unverified = "unverified"
+    verified = "verified"
+    needs_review = "needs_review"
+    stale = "stale"
+
+
+class AwardType(StrEnum):
+    tuition_fixed = "tuition_fixed"
+    tuition_percent = "tuition_percent"
+    tuition_waiver = "tuition_waiver"
+    stipend = "stipend"
+    mixed = "mixed"
+    unknown = "unknown"
+
+
+class IntakeStatus(StrEnum):
+    upcoming = "upcoming"
+    open = "open"
+    closed = "closed"
+    rolling = "rolling"
+    unknown = "unknown"
+
+
+class SourceKind(StrEnum):
+    programme = "programme"
+    tuition = "tuition"
+    scholarship = "scholarship"
+    admission = "admission"
+    discovery = "discovery"
+
+
+class SourceStatus(StrEnum):
+    pending = "pending"
+    ok = "ok"
+    failed = "failed"
+    stale = "stale"
+    removed = "removed"
+
+
+class ChangeEventType(StrEnum):
+    new_programme = "new_programme"
+    new_scholarship = "new_scholarship"
+    tuition_changed = "tuition_changed"
+    award_changed = "award_changed"
+    deadline_changed = "deadline_changed"
+    field_changed = "field_changed"
+    removed = "removed"
+
+
+def _check_partial_date(value: str) -> str:
+    """Accepts YYYY-MM or YYYY-MM-DD; precision is the format, so no day is ever invented."""
+    year, month = int(value[:4]), int(value[5:7])
+    date(year, month, int(value[8:10]) if len(value) == 10 else 1)
+    return value
+
+
+def date_precision(value: str) -> str:
+    return "day" if len(value) == 10 else "month"
+
+
+def _check_currency(value: str) -> str:
+    if value not in CURRENCIES:
+        raise ValueError(f"unsupported currency {value!r}")
+    return value
+
+
+def _check_timezone(value: str) -> str:
+    try:
+        ZoneInfo(value)
+    except (KeyError, ValueError) as exc:
+        raise ValueError(f"unknown timezone {value!r}") from exc
+    return value
+
+
+Id = Annotated[str, StringConstraints(pattern=ID_PATTERN)]
+Country = Annotated[str, StringConstraints(pattern=r"^[A-Z]{2}$")]
+Currency = Annotated[str, StringConstraints(pattern=r"^[A-Z]{3}$"), AfterValidator(_check_currency)]
+PartialDate = Annotated[str, StringConstraints(pattern=PARTIAL_DATE_PATTERN), AfterValidator(_check_partial_date)]
+Timezone = Annotated[str, AfterValidator(_check_timezone)]
+AcademicYear = Annotated[str, StringConstraints(pattern=ACADEMIC_YEAR_PATTERN)]
+Amount = Annotated[float, Field(ge=0)]
+HttpUrl = Annotated[str, StringConstraints(pattern=r"^https?://\S+$")]
+
+
+class FieldEvidence(Strict):
+    source_id: Id
+    field_path: str = Field(min_length=1)
+    excerpt: str = Field(min_length=1, max_length=EXCERPT_MAX_LENGTH)
+    retrieved_at: datetime
+    academic_year: AcademicYear | None = None
+    verification_status: VerificationStatus
+
+
+class Intake(Strict):
+    id: Id
+    start_date: PartialDate | None = None
+    application_deadline: PartialDate | None = None
+    deadline_timezone: Timezone | None = None
+    status: IntakeStatus = IntakeStatus.unknown
+    source_id: Id | None = None
+
+    @model_validator(mode="after")
+    def _rolling_has_no_deadline(self) -> "Intake":
+        if self.status == IntakeStatus.rolling and self.application_deadline is not None:
+            raise ValueError("rolling intake must not have an application_deadline")
+        return self
+
+
+class Programme(Strict):
+    id: Id
+    university: str = Field(min_length=1)
+    country: Country
+    city: str | None = None
+    name: str = Field(min_length=1)
+    degree_level: DegreeLevel
+    subjects: list[str] = Field(min_length=1)
+    academic_year: AcademicYear
+    duration_months: int | None = Field(default=None, gt=0)
+    credits: int | None = Field(default=None, gt=0)
+    currency: Currency | None = None
+    tuition_raw: Amount | None = None
+    tuition_basis: TuitionBasis | None = None
+    tuition_status: VerificationStatus = VerificationStatus.unverified
+    scholarship_ids: list[Id] = []
+    intakes: list[Intake] = []
+    sources: list[Id] = []
+    evidence: list[FieldEvidence] = []
+    verified_at: datetime | None = None
+
+    @model_validator(mode="after")
+    def _tuition_is_consistent(self) -> "Programme":
+        if self.tuition_raw is None:
+            return self
+        if self.currency is None or self.tuition_basis is None:
+            raise ValueError("tuition_raw requires currency and tuition_basis")
+        if self.tuition_raw == 0 and self.tuition_status != VerificationStatus.verified:
+            raise ValueError("zero tuition must be confirmed (tuition_status=verified); unknown is null")
+        return self
+
+
+class Scholarship(Strict):
+    id: Id
+    name: str = Field(min_length=1)
+    university: str | None = None
+    country: Country | None = None
+    eligible_programme_ids: list[Id] = []
+    eligible_nationalities: list[Country] | None = None
+    eligibility_text: str | None = None
+    currency: Currency | None = None
+    award_type: AwardType = AwardType.unknown
+    tuition_amount: Amount | None = None
+    tuition_percent: float | None = Field(default=None, ge=0, le=PERCENT_MAX)
+    stipend_amount: Amount | None = None
+    award_period: str | None = None
+    renewal_conditions: str | None = None
+    stacking_rules: str | None = None
+    deadline: PartialDate | None = None
+    source_ids: list[Id] = []
+    evidence: list[FieldEvidence] = []
+    verification_status: VerificationStatus = VerificationStatus.unverified
+
+    @model_validator(mode="after")
+    def _amounts_need_currency(self) -> "Scholarship":
+        if (self.tuition_amount is not None or self.stipend_amount is not None) and self.currency is None:
+            raise ValueError("amounts require currency")
+        return self
+
+
+class Source(Strict):
+    id: Id
+    url: HttpUrl
+    kind: SourceKind
+    related_ids: list[Id] = []
+    last_checked_at: datetime | None = None
+    last_success_at: datetime | None = None
+    content_hash: str | None = None
+    status: SourceStatus = SourceStatus.pending
+    error: str | None = None
+
+
+class ChangeEvent(Strict):
+    id: str = Field(pattern=r"^[0-9a-f]{16}$")
+    entity_id: Id
+    field: str = Field(min_length=1)
+    old_value: Any = None
+    new_value: Any = None
+    detected_at: datetime
+    source_id: Id | None = None
+    verification_status: VerificationStatus
+    event_type: ChangeEventType
+
+
+def change_event_id(entity_id: str, field: str, old_value: Any, new_value: Any, source_id: str | None) -> str:
+    """Deterministic id; excludes detected_at so re-runs never duplicate."""
+    payload = json.dumps([entity_id, field, old_value, new_value, source_id], sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(payload.encode()).hexdigest()[:16]
+
+
+class FxSnapshot(Strict):
+    as_of: date
+    status: str = Field(min_length=1)
+    target_currency: Currency
+    rates: dict[Currency, Annotated[float, Field(gt=0)]]
+
+
+MODELS: dict[str, type[BaseModel]] = {
+    "programme": Programme,
+    "intake": Intake,
+    "scholarship": Scholarship,
+    "source": Source,
+    "field_evidence": FieldEvidence,
+    "change_event": ChangeEvent,
+    "fx_snapshot": FxSnapshot,
+}

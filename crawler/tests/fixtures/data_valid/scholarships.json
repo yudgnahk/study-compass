@@ -1,0 +1,13 @@
+[
+  {
+    "award_type": "tuition_percent",
+    "country": "NZ",
+    "currency": "NZD",
+    "eligible_programme_ids": ["nz-mockuni-master-ai-2027"],
+    "id": "sch-mock-merit",
+    "name": "Mock Merit Award",
+    "source_ids": ["src-mock-uni-fees"],
+    "tuition_percent": 25,
+    "verification_status": "unverified"
+  }
+]

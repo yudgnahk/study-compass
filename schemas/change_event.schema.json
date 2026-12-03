@@ -1,0 +1,87 @@
+{
+  "$defs": {
+    "ChangeEventType": {
+      "enum": [
+        "new_programme",
+        "new_scholarship",
+        "tuition_changed",
+        "award_changed",
+        "deadline_changed",
+        "field_changed",
+        "removed"
+      ],
+      "title": "ChangeEventType",
+      "type": "string"
+    },
+    "VerificationStatus": {
+      "enum": [
+        "unverified",
+        "verified",
+        "needs_review",
+        "stale"
+      ],
+      "title": "VerificationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "detected_at": {
+      "format": "date-time",
+      "title": "Detected At",
+      "type": "string"
+    },
+    "entity_id": {
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "title": "Entity Id",
+      "type": "string"
+    },
+    "event_type": {
+      "$ref": "#/$defs/ChangeEventType"
+    },
+    "field": {
+      "minLength": 1,
+      "title": "Field",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^[0-9a-f]{16}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "new_value": {
+      "default": null,
+      "title": "New Value"
+    },
+    "old_value": {
+      "default": null,
+      "title": "Old Value"
+    },
+    "source_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Id"
+    },
+    "verification_status": {
+      "$ref": "#/$defs/VerificationStatus"
+    }
+  },
+  "required": [
+    "id",
+    "entity_id",
+    "field",
+    "detected_at",
+    "verification_status",
+    "event_type"
+  ],
+  "title": "ChangeEvent",
+  "type": "object"
+}

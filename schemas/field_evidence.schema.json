@@ -1,0 +1,63 @@
+{
+  "$defs": {
+    "VerificationStatus": {
+      "enum": [
+        "unverified",
+        "verified",
+        "needs_review",
+        "stale"
+      ],
+      "title": "VerificationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "academic_year": {
+      "anyOf": [
+        {
+          "pattern": "^\\d{4}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Academic Year"
+    },
+    "excerpt": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Excerpt",
+      "type": "string"
+    },
+    "field_path": {
+      "minLength": 1,
+      "title": "Field Path",
+      "type": "string"
+    },
+    "retrieved_at": {
+      "format": "date-time",
+      "title": "Retrieved At",
+      "type": "string"
+    },
+    "source_id": {
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "verification_status": {
+      "$ref": "#/$defs/VerificationStatus"
+    }
+  },
+  "required": [
+    "source_id",
+    "field_path",
+    "excerpt",
+    "retrieved_at",
+    "verification_status"
+  ],
+  "title": "FieldEvidence",
+  "type": "object"
+}

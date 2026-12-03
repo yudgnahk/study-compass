@@ -1,0 +1,83 @@
+{
+  "$defs": {
+    "IntakeStatus": {
+      "enum": [
+        "upcoming",
+        "open",
+        "closed",
+        "rolling",
+        "unknown"
+      ],
+      "title": "IntakeStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "application_deadline": {
+      "anyOf": [
+        {
+          "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Application Deadline"
+    },
+    "deadline_timezone": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Deadline Timezone"
+    },
+    "id": {
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "source_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Id"
+    },
+    "start_date": {
+      "anyOf": [
+        {
+          "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Start Date"
+    },
+    "status": {
+      "$ref": "#/$defs/IntakeStatus",
+      "default": "unknown"
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "Intake",
+  "type": "object"
+}

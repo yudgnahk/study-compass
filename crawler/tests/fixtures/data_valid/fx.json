@@ -1,0 +1,10 @@
+{
+  "as_of": "2026-12-03",
+  "rates": {
+    "EUR": 31000,
+    "NZD": 15500,
+    "USD": 26000
+  },
+  "status": "reference, not live",
+  "target_currency": "VND"
+}

@@ -1,0 +1,38 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "as_of": {
+      "format": "date",
+      "title": "As Of",
+      "type": "string"
+    },
+    "rates": {
+      "patternProperties": {
+        "^[A-Z]{3}$": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      },
+      "title": "Rates",
+      "type": "object"
+    },
+    "status": {
+      "minLength": 1,
+      "title": "Status",
+      "type": "string"
+    },
+    "target_currency": {
+      "pattern": "^[A-Z]{3}$",
+      "title": "Target Currency",
+      "type": "string"
+    }
+  },
+  "required": [
+    "as_of",
+    "status",
+    "target_currency",
+    "rates"
+  ],
+  "title": "FxSnapshot",
+  "type": "object"
+}

@@ -1,0 +1,340 @@
+{
+  "$defs": {
+    "DegreeLevel": {
+      "enum": [
+        "master",
+        "phd"
+      ],
+      "title": "DegreeLevel",
+      "type": "string"
+    },
+    "FieldEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "academic_year": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Academic Year"
+        },
+        "excerpt": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "field_path": {
+          "minLength": 1,
+          "title": "Field Path",
+          "type": "string"
+        },
+        "retrieved_at": {
+          "format": "date-time",
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "verification_status": {
+          "$ref": "#/$defs/VerificationStatus"
+        }
+      },
+      "required": [
+        "source_id",
+        "field_path",
+        "excerpt",
+        "retrieved_at",
+        "verification_status"
+      ],
+      "title": "FieldEvidence",
+      "type": "object"
+    },
+    "Intake": {
+      "additionalProperties": false,
+      "properties": {
+        "application_deadline": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Application Deadline"
+        },
+        "deadline_timezone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Deadline Timezone"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Id"
+        },
+        "start_date": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Date"
+        },
+        "status": {
+          "$ref": "#/$defs/IntakeStatus",
+          "default": "unknown"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Intake",
+      "type": "object"
+    },
+    "IntakeStatus": {
+      "enum": [
+        "upcoming",
+        "open",
+        "closed",
+        "rolling",
+        "unknown"
+      ],
+      "title": "IntakeStatus",
+      "type": "string"
+    },
+    "TuitionBasis": {
+      "enum": [
+        "full_programme",
+        "per_year",
+        "per_semester",
+        "per_credit"
+      ],
+      "title": "TuitionBasis",
+      "type": "string"
+    },
+    "VerificationStatus": {
+      "enum": [
+        "unverified",
+        "verified",
+        "needs_review",
+        "stale"
+      ],
+      "title": "VerificationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "academic_year": {
+      "pattern": "^\\d{4}$",
+      "title": "Academic Year",
+      "type": "string"
+    },
+    "city": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "City"
+    },
+    "country": {
+      "pattern": "^[A-Z]{2}$",
+      "title": "Country",
+      "type": "string"
+    },
+    "credits": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Credits"
+    },
+    "currency": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Z]{3}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Currency"
+    },
+    "degree_level": {
+      "$ref": "#/$defs/DegreeLevel"
+    },
+    "duration_months": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Duration Months"
+    },
+    "evidence": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/FieldEvidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "id": {
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "intakes": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Intake"
+      },
+      "title": "Intakes",
+      "type": "array"
+    },
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "scholarship_ids": {
+      "default": [],
+      "items": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "title": "Scholarship Ids",
+      "type": "array"
+    },
+    "sources": {
+      "default": [],
+      "items": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "subjects": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Subjects",
+      "type": "array"
+    },
+    "tuition_basis": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TuitionBasis"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "tuition_raw": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tuition Raw"
+    },
+    "tuition_status": {
+      "$ref": "#/$defs/VerificationStatus",
+      "default": "unverified"
+    },
+    "university": {
+      "minLength": 1,
+      "title": "University",
+      "type": "string"
+    },
+    "verified_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Verified At"
+    }
+  },
+  "required": [
+    "id",
+    "university",
+    "country",
+    "name",
+    "degree_level",
+    "subjects",
+    "academic_year"
+  ],
+  "title": "Programme",
+  "type": "object"
+}
