@@ -63,6 +63,8 @@ def _plausible(old: Programme | None, new: Programme) -> bool:
 
 def _read_source(src: Source, adapter: ModuleType, result: FetchResult, now: datetime, report: list[str]):
     """Returns (source, extracted, removed). extracted is None when extraction was skipped or wholly rejected."""
+    if result.note:
+        report.append(f"note       {src.id}: {result.note}")
     if result.status == FetchStatus.failed:
         report.append(f"failed     {src.id}: {result.error}")
         return _failure(src, result.error or "fetch failed", now), None, False
@@ -218,7 +220,7 @@ def _record_adapter(src: Source, fingerprint: str | None) -> Source:
     return src.model_copy(update={"adapter_hash": fingerprint})
 
 
-def run(data_dir: Path, *, only: list[str] | None = None, dry_run: bool = False, fetcher: Fetcher = fetch_all,
+def run(data_dir: Path, *, only: list[str] | None = None, dry_run: bool = False, fetcher: Fetcher | None = None,
         now: datetime | None = None, adapters: dict[str, ModuleType] | None = None) -> tuple[int, list[str]]:
     adapters = load_adapters() if adapters is None else adapters
     errors: list[str] = []
@@ -235,7 +237,9 @@ def run(data_dir: Path, *, only: list[str] | None = None, dry_run: bool = False,
     registry = {sid: _expect_adapter(src, prints.get(sid)) for sid, src in registry.items()}
     data = {**data, "sources": list(registry.values())}
     chosen = [registry[sid] for sid in prints]
-    outcome = crawl(data, adapters, fetcher(chosen), now)
+    selectors = {sid: a.SELECTOR for sid, a in adapters.items() if getattr(a, "SELECTOR", None)}
+    fetch = fetcher or (lambda srcs: fetch_all(srcs, selectors=selectors))
+    outcome = crawl(data, adapters, fetch(chosen), now)
     sources = [_record_adapter(s, prints.get(s.id)) for s in outcome.sources]
     outcome = replace(outcome, sources=sources)
     after = {"programmes": outcome.programmes, "scholarships": outcome.scholarships,

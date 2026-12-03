@@ -27,6 +27,30 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
+      - name: Detect browser-mode sources
+        id: browser
+        run: |
+          if jq -e 'any(.[]; .fetch_mode == "browser")' data/sources.json > /dev/null; then
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Cache Playwright browser
+        id: pw-cache
+        if: steps.browser.outputs.needed == 'true'
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('crawler/uv.lock') }}
+      # A failed install only fails the browser sources (Chromium unavailable), never the crawl.
+      - name: Install Chromium
+        continue-on-error: true
+        if: steps.browser.outputs.needed == 'true'
+        working-directory: crawler
+        run: |
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" = "true" ]; then
+            uv run playwright install-deps chromium
+          else
+            uv run playwright install --with-deps chromium
+          fi
       - name: Crawler tests
         working-directory: crawler
         run: uv run pytest -q

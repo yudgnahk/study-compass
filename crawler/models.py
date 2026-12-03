@@ -87,6 +87,16 @@ class SourceStatus(StrEnum):
     removed = "removed"
 
 
+class FetchMode(StrEnum):
+    http = "http"
+    browser = "browser"
+
+
+class BrowserUA(StrEnum):
+    honest = "honest"
+    default = "default"  # Playwright's unmodified Chromium UA; never anything custom
+
+
 class ChangeEventType(StrEnum):
     new_programme = "new_programme"
     new_scholarship = "new_scholarship"
@@ -284,6 +294,8 @@ class Source(Strict):
     id: Id
     url: HttpUrl
     kind: SourceKind
+    fetch_mode: FetchMode = FetchMode.http  # browser: render with headless Chromium (TASKS.md D11)
+    browser_ua: BrowserUA = BrowserUA.honest
     related_ids: list[Id] = []
     last_checked_at: datetime | None = None
     last_success_at: datetime | None = None

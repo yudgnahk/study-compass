@@ -1,0 +1,202 @@
+[
+  {
+    "id": "src-nz-vuw-mcom-programme",
+    "url": "https://www.wgtn.ac.nz/study/sq/qualifications/postgraduate/master-of-commerce",
+    "kind": "programme",
+    "related_ids": [
+      "nz-vuw-master-commerce-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null,
+    "fetch_mode": "browser"
+  },
+  {
+    "id": "src-nz-vuw-mgb-programme",
+    "url": "https://www.wgtn.ac.nz/study/sq/qualifications/postgraduate/master-of-global-business",
+    "kind": "programme",
+    "related_ids": [
+      "nz-vuw-master-global-business-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null,
+    "fetch_mode": "browser"
+  },
+  {
+    "id": "src-nz-vuw-mai-programme",
+    "url": "https://www.wgtn.ac.nz/explore/postgraduate-programmes/master-of-artificial-intelligence/overview",
+    "kind": "programme",
+    "related_ids": [
+      "nz-vuw-master-ai-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null,
+    "fetch_mode": "browser"
+  },
+  {
+    "id": "src-nz-vuw-international-fees",
+    "url": "https://www.wgtn.ac.nz/students/money/fees/international",
+    "kind": "tuition",
+    "related_ids": [
+      "nz-vuw-master-commerce-2027",
+      "nz-vuw-master-global-business-2027",
+      "nz-vuw-master-ai-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null,
+    "fetch_mode": "browser"
+  },
+  {
+    "id": "src-nz-vuw-pg-international-scholarship",
+    "url": "https://www.wgtn.ac.nz/scholarships/current/vuw-postgraduate-international-scholarship",
+    "kind": "scholarship",
+    "related_ids": [
+      "nz-vuw-pg-international-scholarship",
+      "nz-vuw-master-commerce-2027",
+      "nz-vuw-master-global-business-2027",
+      "nz-vuw-master-ai-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null,
+    "fetch_mode": "browser"
+  },
+  {
+    "id": "src-nz-otago-business-intl-fees",
+    "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/business-school",
+    "kind": "tuition",
+    "related_ids": [
+      "nz-otago-master-business-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null,
+    "fetch_mode": "browser"
+  },
+  {
+    "id": "src-nz-otago-mbus-programme",
+    "url": "https://www.otago.ac.nz/courses/qualifications/master-of-business",
+    "kind": "programme",
+    "related_ids": [
+      "nz-otago-master-business-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null,
+    "fetch_mode": "browser"
+  },
+  {
+    "id": "src-nz-otago-global-masters-scholarship",
+    "url": "https://www.otago.ac.nz/courses/scholarships/university-of-otago-global-masters-scholarship",
+    "kind": "scholarship",
+    "related_ids": [
+      "nz-otago-global-masters-scholarship",
+      "nz-otago-master-business-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null,
+    "fetch_mode": "browser"
+  },
+  {
+    "id": "src-ie-tcd-cs-intelligent-systems-programme",
+    "url": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---intelligent-systems--mscpgraddip/",
+    "kind": "programme",
+    "related_ids": [
+      "ie-tcd-master-cs-intelligent-systems-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null,
+    "fetch_mode": "browser",
+    "browser_ua": "default"
+  },
+  {
+    "id": "src-ie-tcd-postgraduate-fees",
+    "url": "https://www.tcd.ie/courses/postgraduate/fees",
+    "kind": "tuition",
+    "related_ids": [
+      "ie-tcd-master-cs-intelligent-systems-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null,
+    "fetch_mode": "browser",
+    "browser_ua": "default"
+  },
+  {
+    "id": "src-de-saarland-dsai-programme",
+    "url": "https://www.uni-saarland.de/en/study/programmes/master/data-science.html",
+    "kind": "programme",
+    "related_ids": [
+      "de-saarland-master-dsai-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null,
+    "fetch_mode": "browser"
+  },
+  {
+    "id": "src-de-saarland-fees",
+    "url": "https://www.uni-saarland.de/en/study/organisation/fees.html",
+    "kind": "tuition",
+    "related_ids": [
+      "de-saarland-master-dsai-2027"
+    ],
+    "status": "pending",
+    "last_checked_at": null,
+    "last_success_at": null,
+    "content_hash": null,
+    "etag": null,
+    "last_modified": null,
+    "error": null,
+    "fetch_mode": "browser"
+  }
+]

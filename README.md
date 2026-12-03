@@ -56,6 +56,19 @@ Adapters are picked up automatically; no registration step.
 
 Programme ids: `<cc>-<uni-slug>-<master|phd>-<prog-slug>-<year>`, for example `nz-auckland-master-ds-2027`.
 
+### Browser mode
+
+Sources behind a WAF can set `fetch_mode: "browser"` in `data/sources.json` (default `"http"`). They are rendered
+with real headless Chromium (Playwright, pinned): one browser per run, one page per domain at a time, at least 10 s
+between requests to a domain, 30 s timeout, wait for network idle and the adapter's optional `SELECTOR`. The honest
+`StudyCompassBot` user agent is the default; `browser_ua: "default"` uses Playwright's unmodified UA and nothing else
+is allowed. Locally run `uv run playwright install chromium` once.
+
+Limits (TASKS.md D11): no stealth plugins, fingerprint or navigator spoofing, CAPTCHA solving or proxy rotation.
+robots.txt is honoured when readable (HTTP first, then through the browser); when unreadable the explicitly
+browser-mode source is still fetched and the report says so. A CAPTCHA or interactive challenge marks the source
+`failed` and is not retried; enter evidence manually instead. A failed browser source never fails the crawl.
+
 ### Discovery
 
 Weekly, `crawler/discover.py` fetches the official index pages listed in `data/discovery.json` (hosts must already be in the registry), extracts links matching the subject and degree keywords, and appends new ones to `data/review_queue.json`. It never touches `programmes.json`. Review the queue, then add a source and adapter as above; a promoted URL drops out of the queue.

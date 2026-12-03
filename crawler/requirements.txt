@@ -12,6 +12,8 @@ certifi==2026.11.20
     #   httpx
 colorama==0.4.6 ; sys_platform == 'win32'
     # via pytest
+greenlet==3.5.6
+    # via playwright
 h11==0.16.0
     # via httpcore
 httpcore==1.0.9
@@ -26,6 +28,8 @@ iniconfig==2.3.1
     # via pytest
 packaging==26.4
     # via pytest
+playwright==1.65.3
+    # via study-compass-crawler
 pluggy==1.7.0
     # via pytest
 pydantic==2.14.4

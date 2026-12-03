@@ -14,6 +14,8 @@ export type StipendPeriod = "month" | "year" | "total";
 export type DatePrecision = "day" | "month";
 export type IntakeStatus = "upcoming" | "open" | "closed" | "rolling" | "unknown";
 export type SourceKind = "programme" | "tuition" | "scholarship" | "admission" | "discovery";
+export type FetchMode = "http" | "browser";
+export type BrowserUA = "honest" | "default";
 export type SourceStatus = "pending" | "ok" | "failed" | "stale" | "removed";
 export type ChangeEventType =
   | "new_programme"
@@ -125,6 +127,8 @@ export interface Source {
   id: string;
   url: string;
   kind: SourceKind;
+  fetch_mode: FetchMode;
+  browser_ua: BrowserUA;
   related_ids: string[];
   last_checked_at: string | null;
   last_success_at: string | null;

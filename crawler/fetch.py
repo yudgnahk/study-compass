@@ -4,9 +4,10 @@ import asyncio
 import io
 import re
 from collections import defaultdict
-from collections.abc import Awaitable, Callable, Sequence
+from collections.abc import Awaitable, Callable, Mapping, Sequence
 from dataclasses import dataclass
 from enum import StrEnum
+from typing import Any
 from urllib.parse import urlsplit
 from urllib.robotparser import RobotFileParser
 
@@ -14,7 +15,7 @@ import httpx
 from pypdf import PdfReader
 from pypdf.errors import PyPdfError
 
-from models import Source, SourceKind, SourceStatus
+from models import FetchMode, Source, SourceKind, SourceStatus
 
 USER_AGENT = "StudyCompassBot/0.1 (+https://study.codience.tech)"
 ROBOTS_TOKEN = "StudyCompassBot"
@@ -46,6 +47,8 @@ class FetchConfig:
     max_concurrency: int = 4
     max_bytes: int = 5_000_000
     max_pdf_pages: int = 30
+    browser_delay: float = 10.0  # between requests to one domain in browser mode
+    browser_timeout: float = 30.0
 
 
 @dataclass(frozen=True)
@@ -58,6 +61,7 @@ class FetchResult:
     last_modified: str | None = None
     error: str | None = None
     pdf_text: str | None = None  # extracted text when the source is a PDF; html is then None
+    note: str | None = None  # non-fatal fact for the report (e.g. robots.txt unreadable in browser mode)
 
 
 def _failed(source_id: str, error: str, http_status: int | None = None) -> FetchResult:
@@ -178,7 +182,18 @@ async def _fetch_source(client: httpx.AsyncClient, source: Source, robots: Robot
 
 
 async def _fetch_all(sources: Sequence[Source], cfg: FetchConfig, transport: httpx.AsyncBaseTransport | None,
-                     sleep: Sleep) -> dict[str, FetchResult]:
+                     sleep: Sleep, selectors: Mapping[str, str], opener: Any) -> dict[str, FetchResult]:
+    browser_sources = [s for s in sources if s.fetch_mode == FetchMode.browser]
+    results = await _fetch_http([s for s in sources if s.fetch_mode != FetchMode.browser], cfg, transport, sleep)
+    if browser_sources:
+        from browser_fetch import fetch_browser, open_chromium
+
+        results |= await fetch_browser(browser_sources, cfg, selectors, transport, sleep, opener or open_chromium)
+    return results
+
+
+async def _fetch_http(sources: Sequence[Source], cfg: FetchConfig, transport: httpx.AsyncBaseTransport | None,
+                      sleep: Sleep) -> dict[str, FetchResult]:
     by_domain: dict[str, list[Source]] = defaultdict(list)
     for source in sources:
         parts = urlsplit(source.url)
@@ -200,5 +215,7 @@ async def _fetch_all(sources: Sequence[Source], cfg: FetchConfig, transport: htt
 
 
 def fetch_all(sources: Sequence[Source], cfg: FetchConfig | None = None, *,
-              transport: httpx.AsyncBaseTransport | None = None, sleep: Sleep = asyncio.sleep) -> dict[str, FetchResult]:
-    return asyncio.run(_fetch_all(sources, cfg or FetchConfig(), transport, sleep))
+              transport: httpx.AsyncBaseTransport | None = None, sleep: Sleep = asyncio.sleep,
+              selectors: Mapping[str, str] | None = None, browser_opener: Any = None) -> dict[str, FetchResult]:
+    """HTTP sources via httpx, browser-mode sources via headless Chromium; selectors are per-source wait selectors."""
+    return asyncio.run(_fetch_all(sources, cfg or FetchConfig(), transport, sleep, selectors or {}, browser_opener))

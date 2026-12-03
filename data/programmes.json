@@ -211,6 +211,56 @@
   {
     "academic_year": "2027",
     "city": null,
+    "country": "AU",
+    "credits": null,
+    "currency": "AUD",
+    "degree_level": "master",
+    "duration_months": null,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "Master of Data Science - Study - The University of Queensland",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T13:52:16Z",
+        "source_id": "src-au-uq-mds-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "of full-time tuition (16 units). Your fees will vary according to your study load. Fees are reviewed each year and may increase. AUD $60,952 2027",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T13:52:16Z",
+        "source_id": "src-au-uq-mds-programme",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "au-uq-master-ds-2027",
+    "intakes": [],
+    "name": "Master of Data Science",
+    "other_fees": [],
+    "scholarship_ids": [],
+    "sources": [
+      "src-au-uq-mds-programme"
+    ],
+    "subjects": [
+      "Data Science"
+    ],
+    "tuition_academic_year": "2027",
+    "tuition_basis": "per_year",
+    "tuition_basis_credits": null,
+    "tuition_note": null,
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": 60952,
+    "tuition_status": "verified",
+    "university": "The University of Queensland",
+    "verified_at": "2026-12-03T13:52:16Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
     "country": "BE",
     "credits": null,
     "currency": "EUR",

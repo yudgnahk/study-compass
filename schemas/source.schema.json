@@ -1,5 +1,21 @@
 {
   "$defs": {
+    "BrowserUA": {
+      "enum": [
+        "honest",
+        "default"
+      ],
+      "title": "BrowserUA",
+      "type": "string"
+    },
+    "FetchMode": {
+      "enum": [
+        "http",
+        "browser"
+      ],
+      "title": "FetchMode",
+      "type": "string"
+    },
     "SourceKind": {
       "enum": [
         "programme",
@@ -37,6 +53,10 @@
       "default": null,
       "title": "Adapter Hash"
     },
+    "browser_ua": {
+      "$ref": "#/$defs/BrowserUA",
+      "default": "honest"
+    },
     "content_hash": {
       "anyOf": [
         {
@@ -72,6 +92,10 @@
       ],
       "default": null,
       "title": "Etag"
+    },
+    "fetch_mode": {
+      "$ref": "#/$defs/FetchMode",
+      "default": "http"
     },
     "id": {
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",

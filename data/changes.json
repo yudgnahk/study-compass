@@ -1,5 +1,38 @@
 [
   {
+    "detected_at": "2026-12-03T13:52:16Z",
+    "entity_id": "nz-auckland-international-student-excellence-scholarship",
+    "event_type": "new_scholarship",
+    "field": "scholarship",
+    "id": "d0a637a81b66daf1",
+    "new_value": "University of Auckland International Student Excellence Scholarship",
+    "old_value": null,
+    "source_id": "src-nz-auckland-ises-scholarship",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T13:52:16Z",
+    "entity_id": "nz-manaaki-scholarship",
+    "event_type": "new_scholarship",
+    "field": "scholarship",
+    "id": "653abf149ae6c6f5",
+    "new_value": "Manaaki New Zealand Scholarships",
+    "old_value": null,
+    "source_id": "src-nz-manaaki-eligibility-criteria",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T13:46:16Z",
+    "entity_id": "au-uq-master-ds-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "5b29244471a7aa8a",
+    "new_value": "Master of Data Science",
+    "old_value": null,
+    "source_id": "src-au-uq-mds-programme",
+    "verification_status": "verified"
+  },
+  {
     "detected_at": "2026-12-03T13:36:56Z",
     "entity_id": "nl-vu-fellowship-programme",
     "event_type": "award_changed",
