@@ -15,7 +15,7 @@ SCHOLARSHIP_TRACKED = ("name", "currency", "award_type", "tuition_amount", "tuit
                        "stipend_period",
                        "amount_is_cap", "amount_levels", "award_period", "deadlines", "eligible_nationalities",
                        "international_eligible", "eligible_programme_ids", "eligibility_text", "stacking_allowed",
-                       "stacking_rules")
+                       "stacking_rules", "scope_university", "scope_levels", "scope_all_programmes", "competitive")
 INTAKE_FIELDS = ("start_date", "application_deadline", "status")
 MAX_EVENTS = 200
 

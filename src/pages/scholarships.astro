@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { loadProgrammes, loadScholarships } from "../lib/data";
-import { STATUS_LABEL, formatDeadline, formatStipend, formatTuitionAward } from "../lib/format";
+import { LEVEL_LABEL, STATUS_LABEL, countryName, formatDeadline, formatStipend, formatTuitionAward } from "../lib/format";
 
 const list = loadScholarships();
 const names = new Map(loadProgrammes().map((p) => [p.id, p]));
@@ -32,13 +32,19 @@ const award = (s: (typeof list)[number]) => {
             <h2 class="font-medium">{s.name}</h2>
             <span class="text-xs text-slate-500">{STATUS_LABEL[s.verification_status]}</span>
           </div>
-          <p class="text-sm text-slate-600">{[s.university, s.country].filter(Boolean).join(" · ") || "Provider not stated"}</p>
+          <p class="text-sm text-slate-600">{[s.university, s.country ? countryName(s.country) : null].filter(Boolean).join(" · ") || "Provider not stated"}</p>
           <dl class="mt-2 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
             <div><dt class="inline text-slate-500">Award: </dt><dd class="inline">{award(s)}</dd></div>
             <div><dt class="inline text-slate-500">{s.deadlines.length > 1 ? "Deadlines" : "Deadline"}: </dt><dd class="inline">{s.deadlines.length ? s.deadlines.map(formatDeadline).join("; ") : "Not stated"}</dd></div>
             <div><dt class="inline text-slate-500">Eligibility: </dt><dd class="inline">{[s.international_eligible === true ? "Open to international students" : s.international_eligible === false ? "Not open to international students" : "International eligibility unknown", s.eligibility_text].filter(Boolean).join(". ")}</dd></div>
             <div><dt class="inline text-slate-500">Stacking: </dt><dd class="inline">{s.stacking_rules ?? (s.stacking_allowed === null ? "Unknown" : s.stacking_allowed ? "Allowed" : "Not allowed")}</dd></div>
           </dl>
+          {s.scope_all_programmes === true && s.scope_university !== null && (
+            <p class="mt-2 text-sm text-slate-600">
+              Page-stated scope: all {s.scope_levels ? s.scope_levels.map((l) => LEVEL_LABEL[l]).join(" and ") + " " : ""}programmes at {s.university ?? s.scope_university}
+              {s.competitive === true ? " (competitive)" : ""}. Conditional, not guaranteed.
+            </p>
+          )}
           {s.eligible_programme_ids.length > 0 && (
             <p class="mt-2 text-sm">
               Programmes:{" "}

@@ -1005,7 +1005,7 @@
         "academic_year": null,
         "excerpt": "Duration FT-1 Year, PT-2 Years",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-03T13:36:56Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1013,7 +1013,7 @@
         "academic_year": null,
         "excerpt": "Closing date for NON EU applicants is 01st July 2027",
         "field_path": "intakes.ie-dcu-master-computing-ai-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-03T13:36:56Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1021,7 +1021,7 @@
         "academic_year": null,
         "excerpt": "MSc in Computing",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-03T13:36:56Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1029,7 +1029,7 @@
         "academic_year": null,
         "excerpt": "Non-EU Tuition fee. All programme fees are per annum and subject to an annual increase. Full time EU Status Fee €8,100 Non EU Fee. €25,000",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-03T13:36:56Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       }
@@ -1864,7 +1864,7 @@
         "academic_year": null,
         "excerpt": "Second Cycle Degree/Two Year Master in Artificial intelligence",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-03T13:36:56Z",
         "source_id": "src-it-unibo-ai-how-to-enrol",
         "verification_status": "unverified"
       },

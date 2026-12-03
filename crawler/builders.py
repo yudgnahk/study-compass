@@ -146,6 +146,12 @@ def scholarship_fact(page: Page, first: int, last: int, token: str, *, assumed: 
     return Fact("scholarship", attrs, page.excerpt(first, last, token), assumed=assumed)
 
 
+def scope_fact(page: Page, first: int, last: int, token: str, university: str, levels: list[str]) -> Fact:
+    """The page opens the award to every programme of `university` at `levels` (university_id slug)."""
+    return scholarship_fact(page, first, last, token, scope_university=university, scope_levels=levels,
+                            scope_all_programmes=True)
+
+
 def deadline_entry(date: str, intake: str | None = None) -> dict:
     """One scholarship deadline row: ISO date (day or month precision), intake label, precision."""
     return {"date": date, "intake": intake, "precision": date_precision(date)}

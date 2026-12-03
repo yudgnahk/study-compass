@@ -69,6 +69,7 @@ Goal: ship SPEC.md MVP. This file is the single checklist; agents update only th
 - Not done: visual QA desktop/mobile, independent code review, registry expansion (7 queued candidates), Telegram (deferred), AUD/SEK FX rates.
 
 ## Wave: consultant leads (2026-12-03)
+- D11 (2026-12-03): Kelvin approved rendering WAF-protected official pages with a real headless Chromium (no stealth/fingerprint spoofing, no CAPTCHA solving, no proxy rotation), low frequency, robots.txt honoured when readable. CAPTCHA → manual evidence entry.
 - D10: Kelvin's consultant files (NZ business PDF, AI/ML EU+NZ docx) live in gitignored `research/private/`; used as leads + cross-check only, never published or used as evidence.
 - [ ] Core: multi-programme adapters (one source → many programmes)
 - [ ] Research NZ business leads → research/new-sources-nz-business.json
@@ -94,3 +95,6 @@ Goal: ship SPEC.md MVP. This file is the single checklist; agents update only th
 ## Blockers (need Kelvin)
 - Telegram bot token + channel ID (deferred)
 - AUD→VND reference rate (and SEK/DKK/NOK/CHF etc. if those countries are added)
+
+## Feedback 2026-12-03
+- [x] Scholarship eligibility scope (`scope_university`/`scope_levels`/`scope_all_programmes`/`competitive`, set by 11 adapters only where the page says it; Massey grant lists degrees so no scope), finance applies explicit ids + scope, "may apply" vs "none found" wording, "Scholarships that may apply" detail section, full country names in the UI, subject chips in table and cards; real crawl, vitest and pytest added

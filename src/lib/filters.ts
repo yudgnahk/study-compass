@@ -1,5 +1,6 @@
 import { compareNullLast, type SortDir } from "./finance";
 import { intakeYears } from "./dates";
+import { countryName } from "./format";
 import type { Row } from "./rows";
 
 export type SortKey = "raw" | "max" | "net";
@@ -81,7 +82,7 @@ export function isFiltered(f: Filters): boolean {
 
 function matches(r: Row, f: Filters, shortlist: ReadonlySet<string>): boolean {
   if (f.q) {
-    const hay = `${r.university} ${r.name} ${r.city ?? ""} ${r.subjects.join(" ")}`.toLowerCase();
+    const hay = `${r.university} ${r.name} ${r.city ?? ""} ${countryName(r.country)} ${r.subjects.join(" ")}`.toLowerCase();
     if (!f.q.toLowerCase().split(/\s+/).every((t) => hay.includes(t))) return false;
   }
   if (f.country && r.country !== f.country) return false;

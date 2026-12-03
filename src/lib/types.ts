@@ -93,6 +93,13 @@ export interface Scholarship {
   university: string | null;
   country: string | null;
   eligible_programme_ids: string[];
+  /** university_id ("<cc>-<slug>") the page's scope names; null when it states none. */
+  scope_university: string | null;
+  scope_levels: DegreeLevel[] | null;
+  /** The page opens the award to every programme of scope_university (at scope_levels). */
+  scope_all_programmes: boolean | null;
+  /** The page says selection is competitive or merit-based. */
+  competitive: boolean | null;
   eligible_nationalities: string[] | null;
   international_eligible: boolean | null;
   eligibility_text: string | null;

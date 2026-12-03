@@ -1,6 +1,6 @@
 """KU Leuven Inspiring the Outstanding Scholarship 2027-28: full fee waiver for master's students, EUR 13,200 a year."""
 
-from builders import deadline_entry, money_at, scholarship_fact
+from builders import deadline_entry, money_at, scholarship_fact, scope_fact
 from facts import ScholarshipIdentity
 from parsing import parse_date
 
@@ -11,6 +11,7 @@ EXPECTED = ("scholarship",)
 
 
 def extract(page):
+    available = page.index(r"The scholarship is available for all master's and advanced master's")
     coverage = page.index(r"^Incoming students will receive a scholarship of$")
     duration = page.index(r"^The duration of the scholarship is one academic year", coverage)
     nationalities = page.index(r"^All nationalities are eligible", duration)
@@ -22,6 +23,7 @@ def extract(page):
         scholarship_fact(page, coverage, coverage + 1, money.printed, tuition_amount=money.amount,
                          currency=money.currency, award_type="tuition_waiver", amount_levels=["master"],
                          award_period="Per academic year, for a maximum of two academic years"),
+        scope_fact(page, available, available, "all", "be-kuleuven", ["master"]),
         scholarship_fact(page, duration, duration, "duration",
                          renewal_conditions="One academic year for a 60 ECTS master's programme, two for 120 ECTS"),
         scholarship_fact(page, nationalities, nationalities, "nationalities", international_eligible=True),

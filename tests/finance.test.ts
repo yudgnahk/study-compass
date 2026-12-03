@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { universityId } from "../src/lib/scope";
 import {
   compareNullLast,
   computeFinance,
@@ -52,6 +53,10 @@ const sch = (o: Partial<Scholarship> = {}): Scholarship => ({
   university: null,
   country: null,
   eligible_programme_ids: [],
+  scope_university: null,
+  scope_levels: null,
+  scope_all_programmes: null,
+  competitive: null,
   eligible_nationalities: null,
   international_eligible: null,
   eligibility_text: null,
@@ -262,8 +267,16 @@ describe("computeFinance", () => {
     expect(f.net.native).toBe(32000);
   });
 
-  it("stacks only awards that explicitly permit it", () => {
-    const f = computeFinance(
+  it("stacks only when every award with an amount explicitly permits it", () => {
+    const all = computeFinance(
+      prog({ scholarship_ids: ["a", "b"] }),
+      [sch({ id: "a", tuition_amount: 5000, stacking_allowed: true }), sch({ id: "b", tuition_amount: 4000, stacking_allowed: true })],
+      fx,
+    );
+    expect(all.max.native).toBe(9000);
+    expect(all.max.stacked).toBe(true);
+    expect(all.max.awardIds.sort()).toEqual(["a", "b"]);
+    const mixed = computeFinance(
       prog({ scholarship_ids: ["a", "b", "c"] }),
       [
         sch({ id: "a", tuition_amount: 5000, stacking_allowed: true }),
@@ -272,9 +285,8 @@ describe("computeFinance", () => {
       ],
       fx,
     );
-    expect(f.max.native).toBe(9000);
-    expect(f.max.stacked).toBe(true);
-    expect(f.max.awardIds.sort()).toEqual(["a", "b"]);
+    expect(mixed.max.native).toBe(5000);
+    expect(mixed.max.stacked).toBe(false);
   });
 
   it("treats explicit false like unknown and caps a stacked sum at tuition", () => {
@@ -435,5 +447,92 @@ describe("confirmed zero, unknown basis and unknown eligibility", () => {
     const linked = { eligible_programme_ids: ["p1"], award_type: "tuition_fixed" as const, tuition_amount: 1000, currency: "NZD" };
     expect(computeFinance(prog(), [sch({ ...linked, international_eligible: false })], fx).max.kind).toBe("none");
     expect(computeFinance(prog(), [sch({ ...linked, international_eligible: null })], fx).max.kind).toBe("amount");
+  });
+});
+
+describe("university/level scope", () => {
+  const ucMaster = prog({ id: "nz-canterbury-master-marketing-2027", currency: "NZD", tuition_raw: 59400 });
+  const scoped = (o: Partial<Scholarship> = {}) =>
+    sch({
+      id: "sea",
+      tuition_amount: 20000,
+      scope_university: "nz-canterbury",
+      scope_levels: ["master"],
+      scope_all_programmes: true,
+      ...o,
+    });
+
+  it("derives the university key from the programme id", () => {
+    expect(universityId("nz-canterbury-master-marketing-2027")).toBe("nz-canterbury");
+  });
+
+  it("applies a scoped award to programmes of the same university and level, conditional", () => {
+    const f = computeFinance(ucMaster, [scoped()], fx);
+    expect(f.max.native).toBe(20000);
+    expect(f.net.native).toBe(39400);
+    expect(f.max.conditional).toBe(true);
+    expect(f.availability).toBe("counted");
+    expect(f.matches).toEqual([{ id: "sea", via: "scope" }]);
+  });
+
+  it("does not match another university, another level, or a scope without all-programmes", () => {
+    expect(computeFinance(prog({ id: "nz-massey-master-x-2027" }), [scoped()], fx).availability).toBe("none");
+    expect(computeFinance({ ...ucMaster, degree_level: "phd" }, [scoped()], fx).availability).toBe("none");
+    expect(computeFinance(ucMaster, [scoped({ scope_all_programmes: null })], fx).availability).toBe("none");
+    expect(computeFinance(ucMaster, [scoped({ scope_all_programmes: false })], fx).availability).toBe("none");
+  });
+
+  it("treats null scope_levels as every level", () => {
+    const f = computeFinance({ ...ucMaster, degree_level: "phd" }, [scoped({ scope_levels: null })], fx);
+    expect(f.max.native).toBe(20000);
+  });
+
+  it("respects nationality and international flags for scoped awards", () => {
+    expect(computeFinance(ucMaster, [scoped({ eligible_nationalities: ["TH"] })], fx).availability).toBe("none");
+    expect(computeFinance(ucMaster, [scoped({ eligible_nationalities: ["VN"] })], fx).max.native).toBe(20000);
+    expect(computeFinance(ucMaster, [scoped({ international_eligible: false })], fx).availability).toBe("none");
+  });
+
+  it("does not count a cap that is not documented for the programme level", () => {
+    const noLevel = computeFinance(ucMaster, [scoped({ amount_is_cap: true, amount_levels: null })], fx);
+    expect(noLevel.max.kind).toBe("unknown");
+    expect(noLevel.availability).toBe("may_apply");
+    const wrongLevel = computeFinance(ucMaster, [scoped({ amount_is_cap: true, amount_levels: ["phd"], scope_levels: null })], fx);
+    expect(wrongLevel.max.kind).toBe("unknown");
+    const right = computeFinance(ucMaster, [scoped({ amount_is_cap: true, amount_levels: ["master"] })], fx);
+    expect(right.max.native).toBe(20000);
+    expect(right.max.capped).toBe(true);
+  });
+
+  it("keeps a scoped stipend out of max but reports that scholarships may apply", () => {
+    const f = computeFinance(
+      ucMaster,
+      [scoped({ award_type: "stipend", tuition_amount: null, stipend_amount: 5000 })],
+      fx,
+    );
+    expect(f.max.kind).toBe("none");
+    expect(f.net.native).toBe(59400);
+    expect(f.availability).toBe("may_apply");
+  });
+
+  it("unions explicit ids with scope and takes the largest, flagging competitive", () => {
+    const f = computeFinance(
+      { ...ucMaster, scholarship_ids: ["own"] },
+      [sch({ id: "own", tuition_amount: 8000 }), scoped({ competitive: true })],
+      fx,
+    );
+    expect(f.matches.map((m) => m.via).sort()).toEqual(["explicit", "scope"]);
+    expect(f.max.native).toBe(20000);
+    expect(f.max.competitive).toBe(true);
+  });
+
+  it("does not stack scoped awards unless all permit it", () => {
+    const f = computeFinance(
+      { ...ucMaster, scholarship_ids: ["own"] },
+      [sch({ id: "own", tuition_amount: 8000, stacking_allowed: true }), scoped()],
+      fx,
+    );
+    expect(f.max.stacked).toBe(false);
+    expect(f.max.native).toBe(20000);
   });
 });

@@ -61,7 +61,7 @@ export function buildRows(
       },
       intakes: p.intakes,
       verified_at: p.verified_at,
-      hasScholarship: finance.max.kind !== "none" || p.scholarship_ids.length > 0,
+      hasScholarship: finance.availability !== "none",
       finance,
     };
   });

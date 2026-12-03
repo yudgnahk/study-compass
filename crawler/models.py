@@ -97,6 +97,11 @@ class ChangeEventType(StrEnum):
     removed = "removed"
 
 
+def university_id(programme_id: str) -> str:
+    """Stable university key: the first two dash-separated tokens of a programme id (`<cc>-<slug>-...`)."""
+    return "-".join(programme_id.split("-")[:2])
+
+
 def _check_partial_date(value: str) -> str:
     """Accepts YYYY-MM or YYYY-MM-DD; precision is the format, so no day is ever invented."""
     year, month = int(value[:4]), int(value[5:7])
@@ -236,6 +241,10 @@ class Scholarship(Strict):
     university: str | None = None
     country: Country | None = None
     eligible_programme_ids: list[Id] = []
+    scope_university: Id | None = None  # university_id ("<cc>-<slug>"); set only when the page states the scope
+    scope_levels: list[DegreeLevel] | None = None  # levels the scope covers; null = the page names none
+    scope_all_programmes: bool | None = None  # the page opens the award to every programme of scope_university
+    competitive: bool | None = None  # the page says selection is competitive or merit-based
     eligible_nationalities: list[Country] | None = None
     international_eligible: bool | None = None
     eligibility_text: str | None = None
@@ -255,6 +264,14 @@ class Scholarship(Strict):
     source_ids: list[Id] = []
     evidence: list[FieldEvidence] = []
     verification_status: VerificationStatus = VerificationStatus.unverified
+
+    @model_validator(mode="after")
+    def _scope_needs_university(self) -> "Scholarship":
+        if self.scope_university is None and (self.scope_levels is not None or self.scope_all_programmes is not None):
+            raise ValueError("scope_levels and scope_all_programmes require scope_university")
+        if self.scope_university and self.country and not self.scope_university.startswith(f"{self.country.lower()}-"):
+            raise ValueError("scope_university must start with the lower-case country code")
+        return self
 
     @model_validator(mode="after")
     def _amounts_need_currency(self) -> "Scholarship":

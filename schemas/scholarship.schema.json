@@ -169,6 +169,18 @@
       "$ref": "#/$defs/AwardType",
       "default": "unknown"
     },
+    "competitive": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Competitive"
+    },
     "country": {
       "anyOf": [
         {
@@ -281,6 +293,46 @@
       ],
       "default": null,
       "title": "Renewal Conditions"
+    },
+    "scope_all_programmes": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scope All Programmes"
+    },
+    "scope_levels": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/DegreeLevel"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scope Levels"
+    },
+    "scope_university": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scope University"
     },
     "source_ids": {
       "default": [],

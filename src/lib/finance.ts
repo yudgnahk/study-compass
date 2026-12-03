@@ -1,3 +1,4 @@
+import { matchKind, type MatchKind } from "./scope";
 import type { FxSnapshot, Programme, Scholarship } from "./types";
 
 export type SortDir = "asc" | "desc";
@@ -26,8 +27,23 @@ export interface MaxScholarship extends Amount {
   percent: number | null;
   awardIds: string[];
   stacked: boolean;
+  /** An award behind the figure reaches this programme only through a university/level scope. */
+  conditional: boolean;
+  /** An award behind the figure is competitive or merit-based per its page. */
+  competitive: boolean;
+  /** The figure is an "up to" maximum. */
+  capped: boolean;
   notes: string[];
 }
+
+/** An award that may apply to a programme, whether or not it yields a counted tuition reduction. */
+export interface AwardMatch {
+  id: string;
+  via: MatchKind;
+}
+
+/** counted: a documented tuition reduction; may_apply: awards match but give no counted amount; none: nothing found. */
+export type Availability = "counted" | "may_apply" | "none";
 
 export interface NetTuition extends Amount {
   estimated: boolean;
@@ -37,6 +53,8 @@ export interface Finance {
   raw: RawTuition;
   max: MaxScholarship;
   net: NetTuition;
+  matches: AwardMatch[];
+  availability: Availability;
 }
 
 const MONTHS_PER_SEMESTER = 6;
@@ -106,13 +124,23 @@ function scaled(t: number, months: number | null, per: number, lead: string, uni
   return { amount: (t * months) / per, estimated: true, assumption: `${lead} ${months} ${unit}` };
 }
 
-function appliesTo(s: Scholarship, p: Programme, audience: Audience): boolean {
-  const linked = p.scholarship_ids.includes(s.id) || s.eligible_programme_ids.includes(p.id);
-  if (!linked) return false;
+function eligibleFor(s: Scholarship, audience: Audience): boolean {
   if (s.international_eligible === false) return false;
   if (s.eligible_nationalities === null) return true;
   const wanted = [audience.code, audience.name].map((x) => x.toLowerCase());
   return s.eligible_nationalities.some((n) => wanted.includes(n.toLowerCase()));
+}
+
+/** Awards linked by id or by a page-stated scope, for an international audience member of `audience`. */
+export function applicableAwards(
+  p: Programme,
+  scholarships: readonly Scholarship[],
+  audience: Audience = DEFAULT_AUDIENCE,
+): { scholarship: Scholarship; via: MatchKind }[] {
+  return scholarships.flatMap((scholarship) => {
+    const via = matchKind(scholarship, p);
+    return via !== null && eligibleFor(scholarship, audience) ? [{ scholarship, via }] : [];
+  });
 }
 
 interface Candidate {
@@ -122,10 +150,21 @@ interface Candidate {
   percent: number | null;
   stackable: boolean;
   note: string | null;
+  via: MatchKind;
+  competitive: boolean;
+  cap: boolean;
 }
 
-function candidate(s: Scholarship, p: Programme, raw: number | null): Candidate | null {
-  const base = { id: s.id, percent: null, stackable: isStackable(s.stacking_allowed), note: null };
+function candidate(s: Scholarship, via: MatchKind, p: Programme, raw: number | null): Candidate | null {
+  const base = {
+    id: s.id,
+    percent: null,
+    stackable: isStackable(s.stacking_allowed),
+    note: null,
+    via,
+    competitive: s.competitive === true,
+    cap: false,
+  };
   if (s.award_type === "stipend") return null;
   if (s.award_type === "tuition_waiver") return { ...base, full: true, amount: raw, percent: 100 };
   const pct = s.tuition_percent;
@@ -143,11 +182,32 @@ function candidate(s: Scholarship, p: Programme, raw: number | null): Candidate 
   }
   if (s.currency !== p.currency) return unknown("currency differs from tuition, amount unknown");
   const note = s.amount_is_cap ? `${s.name}: "up to" maximum, the actual award may be lower` : null;
-  return { ...base, full: false, amount: s.tuition_amount, note };
+  return { ...base, full: false, amount: s.tuition_amount, note, cap: s.amount_is_cap };
 }
 
 function emptyMax(currency: string | null): MaxScholarship {
-  return { native: null, vnd: null, currency, kind: "none", percent: null, awardIds: [], stacked: false, notes: [] };
+  return {
+    native: null,
+    vnd: null,
+    currency,
+    kind: "none",
+    percent: null,
+    awardIds: [],
+    stacked: false,
+    conditional: false,
+    competitive: false,
+    capped: false,
+    notes: [],
+  };
+}
+
+/** Flags describing the awards behind a figure: reached only via scope, competitive, "up to". */
+function flagsOf(used: Candidate[]): Pick<MaxScholarship, "conditional" | "competitive" | "capped"> {
+  return {
+    conditional: used.some((c) => c.via === "scope"),
+    competitive: used.some((c) => c.competitive),
+    capped: used.some((c) => c.cap),
+  };
 }
 
 function bestReduction(cands: Candidate[], raw: number | null): Omit<MaxScholarship, "vnd" | "currency"> {
@@ -155,7 +215,7 @@ function bestReduction(cands: Candidate[], raw: number | null): Omit<MaxScholars
   const notes = cands.flatMap((c) => (c.note ? [c.note] : []));
   const full = cands.find((c) => c.full);
   if (full) {
-    return { ...base, kind: "full_waiver", native: raw, percent: 100, awardIds: [full.id], notes };
+    return { ...base, ...flagsOf([full]), kind: "full_waiver", native: raw, percent: 100, awardIds: [full.id], notes };
   }
   const known = cands.filter((c): c is Candidate & { amount: number } => c.amount !== null);
   if (known.length === 0) {
@@ -163,15 +223,16 @@ function bestReduction(cands: Candidate[], raw: number | null): Omit<MaxScholars
     return { ...base, kind: cands.length ? "unknown" : "none", native: cands.length ? null : 0, percent, notes };
   }
   const largest = known.reduce((a, b) => (b.amount > a.amount ? b : a));
-  const stackable = known.filter((c) => c.stackable);
-  const sum = stackable.reduce((t, c) => t + c.amount, 0);
-  const stacked = stackable.length > 1 && sum > largest.amount;
-  const amount = stacked ? sum : largest.amount;
+  // Sum only when every award that has an amount explicitly allows stacking.
+  const stacked = known.length > 1 && known.every((c) => c.stackable);
+  const used = stacked ? known : [largest];
+  const amount = stacked ? known.reduce((t, c) => t + c.amount, 0) : largest.amount;
   return {
     ...base,
+    ...flagsOf(used),
     kind: "amount",
     native: raw === null ? amount : Math.min(amount, raw),
-    awardIds: stacked ? stackable.map((c) => c.id) : [largest.id],
+    awardIds: used.map((c) => c.id),
     stacked,
     notes,
   };
@@ -193,17 +254,19 @@ export function computeFinance(
     assumption: r.assumption,
   };
 
-  const cands = scholarships
-    .filter((s) => appliesTo(s, p, audience))
-    .flatMap((s) => {
-      const c = candidate(s, p, r.amount);
-      return c ? [c] : [];
-    });
+  const applicable = applicableAwards(p, scholarships, audience);
+  const cands = applicable.flatMap(({ scholarship, via }) => {
+    const c = candidate(scholarship, via, p, r.amount);
+    return c ? [c] : [];
+  });
   const red = bestReduction(cands, r.amount);
   const max: MaxScholarship = { ...red, currency: cur, vnd: toVnd(red.native, cur, fx) };
 
   const net = netTuition(raw, max, fx);
-  return { raw, max, net };
+  const matches = applicable.map(({ scholarship, via }) => ({ id: scholarship.id, via }));
+  const counted = max.kind === "amount" || max.kind === "full_waiver";
+  const availability: Availability = counted ? "counted" : matches.length > 0 ? "may_apply" : "none";
+  return { raw, max, net, matches, availability };
 }
 
 function netTuition(raw: RawTuition, max: MaxScholarship, fx: FxSnapshot): NetTuition {

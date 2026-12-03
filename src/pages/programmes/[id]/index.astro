@@ -1,8 +1,8 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
 import { loadFx, loadProgrammes, loadScholarships, loadSources } from "../../../lib/data";
-import { computeFinance, DEFAULT_AUDIENCE, isStackable } from "../../../lib/finance";
-import { DASH, LEVEL_LABEL, STATUS_LABEL, feeYearLabel, formatBasis, formatDeadline, formatDurationView, formatMoney, formatPartialDate, formatRange, formatStipend, formatTuitionAward, formatVnd } from "../../../lib/format";
+import { applicableAwards, computeFinance, DEFAULT_AUDIENCE } from "../../../lib/finance";
+import { countryName, DASH, LEVEL_LABEL, MAY_APPLY, NONE_FOUND, maxTags, STATUS_LABEL, feeYearLabel, formatBasis, formatDeadline, formatDurationView, formatMoney, formatPartialDate, formatRange, formatStipend, formatTuitionAward, formatVnd } from "../../../lib/format";
 import type { Programme } from "../../../lib/types";
 
 export function getStaticPaths() {
@@ -15,7 +15,7 @@ const fx = loadFx();
 const allSch = loadScholarships();
 const f = computeFinance(p, allSch, fx);
 const sources = new Map(loadSources().map((s) => [s.id, s]));
-const linked = allSch.filter((s) => p.scholarship_ids.includes(s.id) || s.eligible_programme_ids.includes(p.id));
+const linked = applicableAwards(p, allSch);
 const used = new Set(f.max.awardIds);
 const rate = p.currency ? fx.rates[p.currency] : undefined;
 const basis = formatBasis(p.tuition_basis, p.tuition_basis_credits);
@@ -23,8 +23,8 @@ const duration = { months: p.duration_months, min: p.duration_months_min, max: p
 const durationMonths = duration.min !== null && duration.max !== null ? `${duration.min}–${duration.max} months` : duration.months !== null ? `${duration.months} months` : null;
 const feeYear = feeYearLabel(p.tuition_academic_year, p.academic_year);
 const hasRange = p.tuition_range_min !== null && p.tuition_range_max !== null;
-const nat = (s: (typeof linked)[number]) => {
-  if (s.eligible_nationalities !== null) return s.eligible_nationalities.join(", ");
+const nat = (s: (typeof linked)[number]["scholarship"]) => {
+  if (s.eligible_nationalities !== null) return s.eligible_nationalities.map(countryName).join(", ");
   if (s.international_eligible === true) return "Open to international students";
   if (s.international_eligible === false) return "Not open to international students";
   return "International eligibility unknown";
@@ -37,7 +37,7 @@ const nat = (s: (typeof linked)[number]) => {
     {p.name}
     <span class="ml-1 rounded bg-slate-100 px-1.5 py-0.5 align-middle text-xs font-normal text-slate-700">{LEVEL_LABEL[p.degree_level]}</span>
   </h1>
-  <p class="text-slate-600">{p.university} · {p.country}{p.city ? `, ${p.city}` : ""}</p>
+  <p class="text-slate-600">{p.university} · {countryName(p.country)}{p.city ? `, ${p.city}` : ""}</p>
 
   <div class="mt-4 rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900" role="note">
     Net tuition is a <strong>best case, not guaranteed</strong>. Scholarships are usually competitive and may carry
@@ -108,15 +108,17 @@ const nat = (s: (typeof linked)[number]) => {
       <li>
         <p class="font-medium">
           2. Max scholarship:
-          {f.max.kind === "none" && " none documented"}
-          {f.max.kind === "unknown" && " unknown"}
+          {f.availability === "none" && ` ${NONE_FOUND.main.toLowerCase()} ${NONE_FOUND.sub}`}
+          {f.availability === "may_apply" && ` ${MAY_APPLY.main.toLowerCase()}, no counted amount (${MAY_APPLY.sub} below)`}
           {f.max.kind === "full_waiver" && ` 100% waiver${f.max.native === null ? ", amount unknown" : `, ${formatMoney(f.max.native, f.max.currency)}`}`}
           {f.max.kind === "amount" && ` ${formatMoney(f.max.native, f.max.currency)}`}
-          {f.max.vnd !== null && f.max.kind !== "none" && <span class="font-normal text-slate-500"> {formatVnd(f.max.vnd)}</span>}
+          {f.max.kind !== "none" && maxTags(f.max) && <span class="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-normal text-amber-900">{maxTags(f.max)}</span>}
+          {f.max.vnd !== null && f.availability === "counted" && <span class="font-normal text-slate-500"> {formatVnd(f.max.vnd)}</span>}
         </p>
         <p class="text-slate-600">
           Largest documented tuition reduction, not a sum of all awards.
-          {f.max.stacked ? " Stacked because every combined award explicitly permits it." : " Awards are not stacked unless explicitly permitted."}
+          {f.max.stacked ? " Stacked because every combined award explicitly permits it." : " Awards are not stacked unless every award with an amount explicitly permits it."}
+          {f.max.conditional && " Conditional: the figure comes from an award the official page opens to a whole university/level, not to this programme by name."}
           {" "}Stipends and living allowances are never counted.
           {f.max.notes.length > 0 && ` Notes: ${f.max.notes.join("; ")}.`}
         </p>
@@ -139,32 +141,59 @@ const nat = (s: (typeof linked)[number]) => {
   </section>
 
   <section class="mt-6 rounded-lg border border-slate-200 bg-white p-4" aria-labelledby="sch">
-    <h2 id="sch" class="font-medium">Scholarships</h2>
+    <h2 id="sch" class="font-medium">Scholarships that may apply</h2>
     {linked.length === 0 ? (
-      <p class="mt-2 text-sm text-slate-600">No scholarships documented for this programme.</p>
+      <p class="mt-2 text-sm text-slate-600">{NONE_FOUND.main} {NONE_FOUND.sub}.</p>
     ) : (
-      <ul class="mt-2 divide-y divide-slate-100 text-sm">
-        {linked.map((s) => (
-          <li class="py-2">
-            <p class="font-medium">
-              {s.name}
-              {used.has(s.id) && <span class="ml-2 rounded bg-green-100 px-1.5 py-0.5 text-xs font-normal text-green-800">used in max</span>}
-              {s.award_type === "stipend" && <span class="ml-2 rounded bg-slate-100 px-1.5 py-0.5 text-xs font-normal text-slate-700">stipend, excluded</span>}
-            </p>
-            <p class="text-slate-600">
-              {s.award_type.replace(/_/g, " ")}
-              {s.tuition_percent !== null && ` · ${s.tuition_percent}%`}
-              {s.tuition_amount !== null && ` · ${formatTuitionAward(s)}`}
-              {s.stipend_amount !== null && ` · stipend ${formatStipend(s)}`}
-              {" · "}{nat(s)}
-              {isStackable(s.stacking_allowed) ? " · stackable" : ""}
-            </p>
-            {s.eligibility_text && <p class="text-slate-600">{s.eligibility_text}</p>}
-            {s.renewal_conditions && <p class="text-slate-600">Renewal: {s.renewal_conditions}</p>}
-            {s.deadlines.length > 0 && <p class="text-slate-600">Deadlines: {s.deadlines.map(formatDeadline).join("; ")}</p>}
-          </li>
-        ))}
-      </ul>
+      <>
+        <p class="mt-1 text-sm text-slate-600">Awards matched by programme or by a university/level scope stated on the official page. Eligibility, selection and stacking rules decide whether you receive one.</p>
+        <ul class="mt-2 divide-y divide-slate-100 text-sm">
+          {linked.map(({ scholarship: s, via }) => {
+            const scope = s.evidence.find((e) => e.field_path === "scholarship.scope_university");
+            const stack = s.stacking_rules ?? (s.stacking_allowed === null ? null : s.stacking_allowed ? "Stacking allowed" : "Stacking not allowed");
+            return (
+              <li class="py-3">
+                <p class="font-medium">
+                  {s.name}
+                  {used.has(s.id) && <span class="ml-2 rounded bg-green-100 px-1.5 py-0.5 text-xs font-normal text-green-800">used in max</span>}
+                  {s.award_type === "stipend" && <span class="ml-2 rounded bg-slate-100 px-1.5 py-0.5 text-xs font-normal text-slate-700">stipend, excluded</span>}
+                  {via === "scope" && <span class="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-normal text-amber-900">conditional</span>}
+                  {s.competitive === true && <span class="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-normal text-amber-900">competitive</span>}
+                </p>
+                <p class="text-slate-600">
+                  {s.award_type.replace(/_/g, " ")}
+                  {s.tuition_percent !== null && ` · ${s.tuition_percent}%`}
+                  {s.tuition_amount !== null && ` · ${formatTuitionAward(s)}`}
+                  {s.stipend_amount !== null && ` · stipend ${formatStipend(s)}`}
+                  {s.tuition_amount === null && s.tuition_percent === null && s.award_type !== "stipend" && " · amount not stated"}
+                  {s.award_period && ` · ${s.award_period}`}
+                </p>
+                <p class="text-slate-600">Who: {nat(s)}{s.eligibility_text && `. ${s.eligibility_text}`}</p>
+                {via === "scope" && (
+                  <p class="text-slate-600">
+                    Reaches this programme because the page opens it to {s.scope_levels ? s.scope_levels.map((l) => LEVEL_LABEL[l]).join(" and ") + " " : ""}programmes at {s.university ?? "this university"}
+                    {scope && <> (<q>{scope.excerpt}</q>)</>}.
+                  </p>
+                )}
+                {stack && <p class="text-slate-600">Stacking: {stack}</p>}
+                {s.renewal_conditions && <p class="text-slate-600">Renewal: {s.renewal_conditions}</p>}
+                {s.deadlines.length > 0 && <p class="text-slate-600">Deadlines: {s.deadlines.map(formatDeadline).join("; ")}</p>}
+                {s.source_ids.length > 0 && (
+                  <p class="text-slate-600">
+                    Sources:{" "}
+                    {s.source_ids.map((id, i) => (
+                      <>
+                        {i > 0 && ", "}
+                        {sources.get(id) ? <a class="break-all text-blue-700 hover:underline" href={sources.get(id)!.url} rel="noopener noreferrer">{new URL(sources.get(id)!.url).hostname}</a> : id}
+                      </>
+                    ))}
+                  </p>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </>
     )}
   </section>
 

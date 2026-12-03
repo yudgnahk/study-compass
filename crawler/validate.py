@@ -89,6 +89,8 @@ def _programme_errors(p: Programme, source_ids: set[str], scholarship_ids: set[s
     errs += [f"programme {p.id}: tuition evidence academic_year {e.academic_year} != tuition_academic_year "
              f"{p.tuition_academic_year}" for e in p.evidence
              if e.field_path in TUITION_PATHS and e.academic_year != p.tuition_academic_year]
+    if not p.id.startswith(f"{p.country.lower()}-"):
+        errs.append(f"programme {p.id}: id must start with the lower-case country code (university_id key)")
     year = int(p.academic_year)
     for intake in p.intakes:
         if intake.source_id and intake.source_id not in source_ids:

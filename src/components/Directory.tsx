@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { applyFilters, DEFAULT_FILTERS, isFiltered, parseFilters, serializeFilters, type Filters, type SortKey } from "../lib/filters";
 import { intakeYears, nextDeadline, todayIso } from "../lib/dates";
-import { DASH, formatDurationView, formatPartialDate, LEVEL_LABEL, STATUS_LABEL } from "../lib/format";
+import { countryName, DASH, formatDurationView, formatPartialDate, LEVEL_LABEL, STATUS_LABEL, subjectList } from "../lib/format";
 import type { Row } from "../lib/rows";
 import { MaxCell, NetCell, RawCell } from "./FinanceCells";
 
@@ -77,6 +77,28 @@ function ProgrammeLink({ row }: { row: Row }) {
   );
 }
 
+function SubjectChips({ subjects, active, pick }: { subjects: string[]; active: string; pick: (s: string) => void }) {
+  const list = subjectList(subjects);
+  if (list.length === 0) return null;
+  return (
+    <ul className="mt-1 flex flex-wrap gap-1" aria-label="Subjects">
+      {list.map((s) => (
+        <li key={s}>
+          <button
+            type="button"
+            onClick={() => pick(active === s ? "" : s)}
+            aria-pressed={active === s}
+            title={active === s ? "Clear subject filter" : `Filter by ${s}`}
+            className={`rounded-full border px-2 py-0.5 text-xs ${active === s ? "border-blue-600 bg-blue-50 text-blue-800" : "border-slate-200 bg-white text-slate-600 hover:border-slate-400"}`}
+          >
+            {s}
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 const SORT_LABEL: Record<SortKey, string> = { raw: "Raw Tuition", max: "Max Scholarship", net: "Net Tuition" };
 
 function SortHeader({ k, f, set }: { k: SortKey; f: Filters; set: (p: Partial<Filters>) => void }) {
@@ -135,7 +157,7 @@ export default function Directory({ rows, fx }: Props) {
 
   const opts = useMemo(
     () => ({
-      countries: uniq(rows.map((r) => r.country)),
+      countries: uniq(rows.map((r) => r.country)).sort((a, b) => countryName(a).localeCompare(countryName(b))),
       subjects: uniq(rows.flatMap((r) => r.subjects)),
       years: uniq(rows.flatMap((r) => intakeYears(r.intakes, r.academic_year))),
     }),
@@ -143,6 +165,8 @@ export default function Directory({ rows, fx }: Props) {
   );
   const shown = useMemo(() => applyFilters(rows, f, shortlist), [rows, f, shortlist]);
   const pair = (xs: string[]): [string, string][] => xs.map((x) => [x, x]);
+  const countryOptions = opts.countries.map((c): [string, string] => [c, countryName(c)]);
+  const pickSubject = (subject: string) => set({ subject });
 
   if (rows.length === 0) return <EmptyDirectory />;
 
@@ -165,11 +189,11 @@ export default function Directory({ rows, fx }: Props) {
             className="mt-1 w-full rounded border border-slate-300 px-2 py-1.5 text-sm"
           />
         </div>
-        <Select id="f-country" label="Country" value={f.country} onChange={(v) => set({ country: v })} options={pair(opts.countries)} any="All countries" />
+        <Select id="f-country" label="Country" value={f.country} onChange={(v) => set({ country: v })} options={countryOptions} any="All countries" />
         <Select id="f-subject" label="Subject" value={f.subject} onChange={(v) => set({ subject: v })} options={pair(opts.subjects)} any="All subjects" />
         <Select id="f-level" label="Degree level" value={f.level} onChange={(v) => set({ level: v })} options={[["master", "Master"], ["phd", "PhD"]]} any="All levels" />
         <Select id="f-year" label="Intake year" value={f.year} onChange={(v) => set({ year: v })} options={pair(opts.years)} any="Any year" />
-        <Select id="f-sch" label="Scholarship" value={f.scholarship} onChange={(v) => set({ scholarship: v as Filters["scholarship"] })} options={[["yes", "Has scholarship"], ["no", "No scholarship listed"]]} any="Any" />
+        <Select id="f-sch" label="Scholarship" value={f.scholarship} onChange={(v) => set({ scholarship: v as Filters["scholarship"] })} options={[["yes", "May have a scholarship"], ["no", "None found on monitored pages"]]} any="Any" />
         <Select id="f-status" label="Verification" value={f.status} onChange={(v) => set({ status: v })} options={Object.entries(STATUS_LABEL)} any="Any status" />
         <div>
           <label htmlFor="f-max" className="block text-xs font-medium text-slate-600">Max raw tuition (VND)</label>
@@ -239,8 +263,11 @@ export default function Directory({ rows, fx }: Props) {
                   <tr key={r.id} className="hover:bg-slate-50">
                     <td className="px-3 py-2"><Star row={r} on={shortlist.has(r.id)} toggle={toggle} /></td>
                     <td className="px-3 py-2">{r.university}</td>
-                    <td className="px-3 py-2">{r.country}{r.city ? ` / ${r.city}` : ""}</td>
-                    <td className="px-3 py-2"><ProgrammeLink row={r} /></td>
+                    <td className="px-3 py-2">{countryName(r.country)}{r.city ? ` / ${r.city}` : ""}</td>
+                    <td className="px-3 py-2">
+                      <ProgrammeLink row={r} />
+                      <SubjectChips subjects={r.subjects} active={f.subject} pick={pickSubject} />
+                    </td>
                     <td className="px-3 py-2 whitespace-nowrap">{durationOf(r)}</td>
                     <td className="px-3 py-2"><RawCell row={r} /></td>
                     <td className="px-3 py-2"><MaxCell f={r.finance} /></td>
@@ -258,8 +285,9 @@ export default function Directory({ rows, fx }: Props) {
               <li key={r.id} className="rounded-lg border border-slate-200 bg-white p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="text-sm text-slate-600">{r.university} · {r.country}{r.city ? `, ${r.city}` : ""}</p>
+                    <p className="text-sm text-slate-600">{r.university} · {countryName(r.country)}{r.city ? `, ${r.city}` : ""}</p>
                     <p className="mt-0.5"><ProgrammeLink row={r} /></p>
+                    <SubjectChips subjects={r.subjects} active={f.subject} pick={pickSubject} />
                   </div>
                   <Star row={r} on={shortlist.has(r.id)} toggle={toggle} />
                 </div>
@@ -279,7 +307,8 @@ export default function Directory({ rows, fx }: Props) {
 
       <p className="mt-4 text-xs text-slate-500">
         VND values use one reference snapshot dated {fx.as_of} ({fx.status}). Net tuition is a best case, not guaranteed,
-        and assumes eligibility; see each programme for assumptions.
+        and assumes eligibility. Scholarships marked conditional apply university-wide per the official page and are
+        usually competitive; see each programme for assumptions.
       </p>
     </div>
   );

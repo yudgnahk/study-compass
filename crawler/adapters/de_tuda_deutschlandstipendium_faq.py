@@ -1,6 +1,6 @@
 """TU Darmstadt Deutschlandstipendium FAQ: a EUR 300 monthly stipend open to international master's students."""
 
-from builders import money_at, scholarship_fact
+from builders import money_at, scholarship_fact, scope_fact
 from facts import ScholarshipIdentity
 
 SOURCE_ID = "src-de-tuda-deutschlandstipendium-faq"
@@ -20,6 +20,7 @@ def extract(page):
         scholarship_fact(page, who + 1, who + 1, "enrolled",
                          eligibility_text="Students enrolled at TU Darmstadt within the regular study timeframe, "
                                           "in bachelor and master programmes from the first semester"),
+        scope_fact(page, who + 1, who + 1, "master", "de-tuda", ["master"]),
         scholarship_fact(page, international, international + 1, "international", international_eligible=True),
         scholarship_fact(page, amount, amount, money.printed, stipend_amount=money.amount,
                          stipend_period="month", currency="EUR"),

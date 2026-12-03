@@ -3,7 +3,7 @@
 import re
 
 from adapters.nz_canterbury_business_from_vietnam import SEA
-from builders import deadline_entry, scholarship_fact
+from builders import deadline_entry, scholarship_fact, scope_fact
 from facts import ExtractionError
 from parsing import countries_in, parse_date
 
@@ -44,6 +44,8 @@ def extract(page):
                          tuition_amount=float(postgraduate[1].replace(",", "")), currency="NZD",
                          amount_levels=["master"]),
         scholarship_fact(page, intl, intl + 1, "international", international_eligible=True),
+        # Any postgraduate programme; the documented value is for a Master's, so the scope stays at that level.
+        scope_fact(page, intl, intl + 1, "postgraduate1", "nz-canterbury", ["master"]),
         scholarship_fact(page, citizens, citizens + 1, "Vietnam",
                          eligible_nationalities=countries_in(" ".join(page.lines[citizens : citizens + 2]))),
         scholarship_fact(page, prior, prior + 2, "previous",

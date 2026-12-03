@@ -1,5 +1,5 @@
 import type { Finance } from "../lib/finance";
-import { DASH, feeYearLabel, formatBasis, formatMoney, formatRange, formatVnd } from "../lib/format";
+import { DASH, feeYearLabel, formatBasis, formatMoney, formatRange, formatVnd, MAY_APPLY, maxTags, NONE_FOUND } from "../lib/format";
 import type { Row } from "../lib/rows";
 
 function Stack({ main, sub, tag }: { main: string; sub?: string; tag?: string }) {
@@ -12,13 +12,13 @@ function Stack({ main, sub, tag }: { main: string; sub?: string; tag?: string })
   );
 }
 
-function amountView(native: number | null, currency: string | null, vnd: number | null, estimated: boolean) {
+function amountView(native: number | null, currency: string | null, vnd: number | null, tag?: string) {
   if (native === null) return <Stack main="Unknown" />;
   return (
     <Stack
       main={formatMoney(native, currency)}
       sub={vnd === null ? (native === 0 ? undefined : "VND rate unavailable") : formatVnd(vnd)}
-      tag={estimated ? "Estimate" : undefined}
+      tag={tag}
     />
   );
 }
@@ -49,7 +49,7 @@ export function RawCell({ row }: { row: Row }) {
   }
   return (
     <span className="block">
-      {amountView(raw.native, raw.currency, raw.vnd, raw.estimated)}
+      {amountView(raw.native, raw.currency, raw.vnd, raw.estimated ? "Estimate" : undefined)}
       {yearTag}
     </span>
   );
@@ -57,18 +57,17 @@ export function RawCell({ row }: { row: Row }) {
 
 export function MaxCell({ f }: { f: Finance }) {
   const m = f.max;
-  if (m.kind === "none") return <Stack main="None documented" />;
-  if (m.kind === "unknown") {
-    return <Stack main="Unknown" sub={m.percent ? `${m.percent}% of tuition` : undefined} />;
-  }
+  if (f.availability === "none") return <Stack main={NONE_FOUND.main} sub={NONE_FOUND.sub} />;
+  if (f.availability === "may_apply") return <Stack main={MAY_APPLY.main} sub={MAY_APPLY.sub} />;
+  const tag = maxTags(m);
   if (m.kind === "full_waiver") {
     return m.native === null ? (
-      <Stack main="100% waiver" sub="Amount unknown" />
+      <Stack main="100% waiver" sub="Amount unknown" tag={tag} />
     ) : (
-      <Stack main="100% waiver" sub={`${formatMoney(m.native, m.currency)} ${formatVnd(m.vnd)}`.trim()} />
+      <Stack main="100% waiver" sub={`${formatMoney(m.native, m.currency)} ${formatVnd(m.vnd)}`.trim()} tag={tag} />
     );
   }
-  return amountView(m.native, m.currency, m.vnd, false);
+  return amountView(m.native, m.currency, m.vnd, tag);
 }
 
 export function NetCell({ f }: { f: Finance }) {

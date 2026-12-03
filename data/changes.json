@@ -1,5 +1,467 @@
 [
   {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "nl-vu-fellowship-programme",
+    "event_type": "award_changed",
+    "field": "scope_university",
+    "id": "fb5de24d3e949589",
+    "new_value": "nl-vu",
+    "old_value": null,
+    "source_id": "src-nl-vu-incoming-master-scholarships",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "nz-canterbury-sea-high-achievers",
+    "event_type": "award_changed",
+    "field": "scope_levels",
+    "id": "f61ed0571af5005e",
+    "new_value": [
+      "master"
+    ],
+    "old_value": null,
+    "source_id": "src-nz-canterbury-business-from-vietnam",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "it-polimi-merit-scholarship",
+    "event_type": "award_changed",
+    "field": "competitive",
+    "id": "e7d98156b7dd770d",
+    "new_value": true,
+    "old_value": null,
+    "source_id": "src-it-polimi-merit-scholarships",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "be-kuleuven-inspiring-outstanding-scholarship",
+    "event_type": "award_changed",
+    "field": "scope_levels",
+    "id": "d21dd67aaf976e9c",
+    "new_value": [
+      "master"
+    ],
+    "old_value": null,
+    "source_id": "src-be-kuleuven-inspiring-outstanding-2027-28",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "nz-canterbury-sea-high-achievers",
+    "event_type": "award_changed",
+    "field": "scope_university",
+    "id": "d154f95c51aac26b",
+    "new_value": "nz-canterbury",
+    "old_value": null,
+    "source_id": "src-nz-canterbury-business-from-vietnam",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "au-sydney-rtp-international",
+    "event_type": "award_changed",
+    "field": "scope_all_programmes",
+    "id": "bdd8c2ecb479cdd3",
+    "new_value": true,
+    "old_value": null,
+    "source_id": "src-au-sydney-rtp-international",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "nz-canterbury-doctoral-scholarship",
+    "event_type": "award_changed",
+    "field": "scope_university",
+    "id": "bc8be03a962f9bfa",
+    "new_value": "nz-canterbury",
+    "old_value": null,
+    "source_id": "src-nz-canterbury-doctoral-scholarships",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "be-uantwerp-high-potential-incentive",
+    "event_type": "award_changed",
+    "field": "scope_all_programmes",
+    "id": "adfb58a0683f640b",
+    "new_value": true,
+    "old_value": null,
+    "source_id": "src-be-uantwerp-high-potential-incentives",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "nz-auckland-doctoral-scholarship",
+    "event_type": "award_changed",
+    "field": "scope_all_programmes",
+    "id": "ac59c46e52728c14",
+    "new_value": true,
+    "old_value": null,
+    "source_id": "src-nz-auckland-doctoral-scholarship-intl",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "be-uantwerp-high-potential-incentive",
+    "event_type": "award_changed",
+    "field": "scope_university",
+    "id": "a3ee4d2d392d1601",
+    "new_value": "be-uantwerp",
+    "old_value": null,
+    "source_id": "src-be-uantwerp-high-potential-incentives",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "nz-auckland-doctoral-scholarship",
+    "event_type": "award_changed",
+    "field": "scope_university",
+    "id": "9d974945f7046d58",
+    "new_value": "nz-auckland",
+    "old_value": null,
+    "source_id": "src-nz-auckland-doctoral-scholarship-intl",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "nl-vu-fellowship-programme",
+    "event_type": "award_changed",
+    "field": "competitive",
+    "id": "93d6eff05357e5c6",
+    "new_value": true,
+    "old_value": null,
+    "source_id": "src-nl-vu-incoming-master-scholarships",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "au-sydney-rtp-international",
+    "event_type": "award_changed",
+    "field": "competitive",
+    "id": "8be17ded3de48322",
+    "new_value": true,
+    "old_value": null,
+    "source_id": "src-au-sydney-rtp-international",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "nl-vu-fellowship-programme",
+    "event_type": "award_changed",
+    "field": "scope_levels",
+    "id": "89493aa9af3c28a7",
+    "new_value": [
+      "master"
+    ],
+    "old_value": null,
+    "source_id": "src-nl-vu-incoming-master-scholarships",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "nz-waikato-vcies-sea",
+    "event_type": "award_changed",
+    "field": "competitive",
+    "id": "86e55a73c770d479",
+    "new_value": true,
+    "old_value": null,
+    "source_id": "src-nz-waikato-vcies-sea-regulations",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "au-adelaide-aurs-rtps",
+    "event_type": "award_changed",
+    "field": "scope_levels",
+    "id": "8549a3a58e3eafe3",
+    "new_value": [
+      "phd"
+    ],
+    "old_value": null,
+    "source_id": "src-au-adelaide-research-scholarships",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "nz-waikato-vcies-sea",
+    "event_type": "award_changed",
+    "field": "scope_university",
+    "id": "80ed642fe3a417a7",
+    "new_value": "nz-waikato",
+    "old_value": null,
+    "source_id": "src-nz-waikato-vcies-sea-regulations",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "be-uantwerp-high-potential-incentive",
+    "event_type": "award_changed",
+    "field": "scope_levels",
+    "id": "7f7083844e423ff5",
+    "new_value": [
+      "master"
+    ],
+    "old_value": null,
+    "source_id": "src-be-uantwerp-high-potential-incentives",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "au-sydney-rtp-international",
+    "event_type": "award_changed",
+    "field": "scope_university",
+    "id": "6cf3a8eb0e50a483",
+    "new_value": "au-sydney",
+    "old_value": null,
+    "source_id": "src-au-sydney-rtp-international",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "nz-canterbury-doctoral-scholarship",
+    "event_type": "award_changed",
+    "field": "scope_all_programmes",
+    "id": "6c00abed6aca9015",
+    "new_value": true,
+    "old_value": null,
+    "source_id": "src-nz-canterbury-doctoral-scholarships",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "au-adelaide-aurs-rtps",
+    "event_type": "award_changed",
+    "field": "competitive",
+    "id": "61a1be3d3371ddef",
+    "new_value": true,
+    "old_value": null,
+    "source_id": "src-au-adelaide-research-scholarships",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "nz-canterbury-doctoral-scholarship",
+    "event_type": "award_changed",
+    "field": "scope_levels",
+    "id": "5648b860cbc54618",
+    "new_value": [
+      "phd"
+    ],
+    "old_value": null,
+    "source_id": "src-nz-canterbury-doctoral-scholarships",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "nz-canterbury-sea-high-achievers",
+    "event_type": "award_changed",
+    "field": "scope_all_programmes",
+    "id": "55ffec3c53c87d9b",
+    "new_value": true,
+    "old_value": null,
+    "source_id": "src-nz-canterbury-business-from-vietnam",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "nz-waikato-vcies-sea",
+    "event_type": "award_changed",
+    "field": "scope_levels",
+    "id": "553ea8244bdb17b1",
+    "new_value": [
+      "master"
+    ],
+    "old_value": null,
+    "source_id": "src-nz-waikato-vcies-sea-regulations",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "it-polimi-merit-scholarship",
+    "event_type": "award_changed",
+    "field": "scope_levels",
+    "id": "45d553b4ef659e21",
+    "new_value": [
+      "master"
+    ],
+    "old_value": null,
+    "source_id": "src-it-polimi-merit-scholarships",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "au-adelaide-aurs-rtps",
+    "event_type": "award_changed",
+    "field": "scope_all_programmes",
+    "id": "45687139eb850616",
+    "new_value": true,
+    "old_value": null,
+    "source_id": "src-au-adelaide-research-scholarships",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "de-tuda-deutschlandstipendium",
+    "event_type": "award_changed",
+    "field": "scope_all_programmes",
+    "id": "407be1f92782d091",
+    "new_value": true,
+    "old_value": null,
+    "source_id": "src-de-tuda-deutschlandstipendium-faq",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "de-tuda-deutschlandstipendium",
+    "event_type": "award_changed",
+    "field": "scope_university",
+    "id": "3d00d29fb7bba410",
+    "new_value": "de-tuda",
+    "old_value": null,
+    "source_id": "src-de-tuda-deutschlandstipendium-faq",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "nz-massey-pg-international-study-grant",
+    "event_type": "award_changed",
+    "field": "eligibility_text",
+    "id": "3442e191e1b0f0be",
+    "new_value": "We're looking for international students from any region who are intending to study full time with Massey University in 2027. Only the 21 postgraduate degrees listed on the page qualify; other degrees may qualify for the Toroa International Postgraduate Fee Scholarship",
+    "old_value": "We're looking for international students from any region who are intending to study full time with Massey University in 2027.",
+    "source_id": "src-nz-massey-pg-intl-study-grants",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "it-polimi-merit-scholarship",
+    "event_type": "award_changed",
+    "field": "scope_university",
+    "id": "33a6c39894fa1bd5",
+    "new_value": "it-polimi",
+    "old_value": null,
+    "source_id": "src-it-polimi-merit-scholarships",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "nz-waikato-vcies-sea",
+    "event_type": "award_changed",
+    "field": "scope_all_programmes",
+    "id": "32af3e8cb3a5b6da",
+    "new_value": true,
+    "old_value": null,
+    "source_id": "src-nz-waikato-vcies-sea-regulations",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "it-polimi-merit-scholarship",
+    "event_type": "award_changed",
+    "field": "scope_all_programmes",
+    "id": "2da97547083d0509",
+    "new_value": true,
+    "old_value": null,
+    "source_id": "src-it-polimi-merit-scholarships",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "be-kuleuven-inspiring-outstanding-scholarship",
+    "event_type": "award_changed",
+    "field": "scope_all_programmes",
+    "id": "2d4f206d72e89e94",
+    "new_value": true,
+    "old_value": null,
+    "source_id": "src-be-kuleuven-inspiring-outstanding-2027-28",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "au-adelaide-aurs-rtps",
+    "event_type": "award_changed",
+    "field": "scope_university",
+    "id": "23fb1c004afa0716",
+    "new_value": "au-adelaide",
+    "old_value": null,
+    "source_id": "src-au-adelaide-research-scholarships",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "nl-vu-fellowship-programme",
+    "event_type": "award_changed",
+    "field": "scope_all_programmes",
+    "id": "234e019f3ed11b96",
+    "new_value": true,
+    "old_value": null,
+    "source_id": "src-nl-vu-incoming-master-scholarships",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "be-uantwerp-high-potential-incentive",
+    "event_type": "award_changed",
+    "field": "competitive",
+    "id": "223052d36ad29260",
+    "new_value": true,
+    "old_value": null,
+    "source_id": "src-be-uantwerp-high-potential-incentives",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "be-kuleuven-inspiring-outstanding-scholarship",
+    "event_type": "award_changed",
+    "field": "scope_university",
+    "id": "0db7284e577171e3",
+    "new_value": "be-kuleuven",
+    "old_value": null,
+    "source_id": "src-be-kuleuven-inspiring-outstanding-2027-28",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "nz-auckland-doctoral-scholarship",
+    "event_type": "award_changed",
+    "field": "scope_levels",
+    "id": "0a2f0d192895954c",
+    "new_value": [
+      "phd"
+    ],
+    "old_value": null,
+    "source_id": "src-nz-auckland-doctoral-scholarship-intl",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "de-tuda-deutschlandstipendium",
+    "event_type": "award_changed",
+    "field": "scope_levels",
+    "id": "0530e92f6b66ecd2",
+    "new_value": [
+      "master"
+    ],
+    "old_value": null,
+    "source_id": "src-de-tuda-deutschlandstipendium-faq",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T13:36:56Z",
+    "entity_id": "au-sydney-rtp-international",
+    "event_type": "award_changed",
+    "field": "scope_levels",
+    "id": "04a5fdb19bea93c0",
+    "new_value": [
+      "phd"
+    ],
+    "old_value": null,
+    "source_id": "src-au-sydney-rtp-international",
+    "verification_status": "unverified"
+  },
+  {
     "detected_at": "2026-12-03T12:40:08Z",
     "entity_id": "de-tuda-deutschlandstipendium",
     "event_type": "award_changed",

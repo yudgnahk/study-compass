@@ -1,6 +1,27 @@
+import type { MaxScholarship } from "./finance";
 import type { PartialDate, Programme, Scholarship, ScholarshipDeadline, StipendPeriod, VerificationStatus } from "./types";
 
 export const DASH = "—";
+
+const COUNTRY_NAMES: Record<string, string> = {
+  AU: "Australia", AT: "Austria", BE: "Belgium", BN: "Brunei", CA: "Canada", CH: "Switzerland", DE: "Germany",
+  DK: "Denmark", ES: "Spain", FI: "Finland", FR: "France", GB: "United Kingdom", ID: "Indonesia", IE: "Ireland",
+  IT: "Italy", KH: "Cambodia", LA: "Laos", MM: "Myanmar", MY: "Malaysia", NL: "Netherlands", NO: "Norway",
+  NZ: "New Zealand", PH: "Philippines", SE: "Sweden", SG: "Singapore", TH: "Thailand", TL: "Timor-Leste",
+  US: "United States", VN: "Vietnam",
+};
+
+/** Full English country name for an ISO code; the code itself when the name is unknown. */
+export function countryName(code: string): string {
+  const upper = code.toUpperCase();
+  if (COUNTRY_NAMES[upper]) return COUNTRY_NAMES[upper];
+  try {
+    const name = new Intl.DisplayNames(["en"], { type: "region" }).of(upper);
+    return name && name !== "Unknown Region" ? name : code;
+  } catch {
+    return code;
+  }
+}
 
 export function formatMoney(amount: number | null, currency: string | null): string {
   if (amount === null) return "Unknown";
@@ -98,4 +119,20 @@ export function formatTuitionAward(s: Pick<Scholarship, "tuition_amount" | "curr
   if (s.tuition_amount === null) return null;
   const levels = s.amount_levels === null ? "" : ` (${s.amount_levels.map((l) => LEVEL_LABEL[l]).join(", ")} level)`;
   return `${s.amount_is_cap ? "up to " : ""}${formatMoney(s.tuition_amount, s.currency)}${levels}`;
+}
+
+export const NONE_FOUND = { main: "No scholarship found", sub: "on official pages we monitor" } as const;
+export const MAY_APPLY = { main: "Scholarships may apply", sub: "see conditions" } as const;
+
+/** Qualifiers for a counted figure: never guaranteed, so scope-derived and competitive awards say so. */
+export function maxTags(max: Pick<MaxScholarship, "conditional" | "competitive" | "capped">): string | undefined {
+  const parts = [max.capped && "Up to", max.conditional && "Conditional", max.competitive && "Competitive"].filter(
+    (p): p is string => typeof p === "string",
+  );
+  return parts.length ? parts.join(" · ") : undefined;
+}
+
+/** Subjects for display: trimmed, de-duplicated, order kept. */
+export function subjectList(subjects: readonly string[]): string[] {
+  return [...new Set(subjects.map((s) => s.trim()).filter(Boolean))];
 }

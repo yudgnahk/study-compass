@@ -1,6 +1,6 @@
 """VU Fellowship Programme (VUFP): merit tuition fee waiver for non-EU/EEA Master's students."""
 
-from builders import deadline_entry, scholarship_fact
+from builders import deadline_entry, scholarship_fact, scope_fact
 from facts import ScholarshipIdentity
 from parsing import parse_date
 
@@ -20,6 +20,8 @@ def extract(page):
         scholarship_fact(page, intro - 1, intro, "waiver", award_type="tuition_waiver"),
         scholarship_fact(page, intro - 1, intro + 1, "combined",
                          stacking_rules="Can be combined with the NL Scholarship"),
+        scholarship_fact(page, intro - 1, intro, "merit-based", competitive=True),
+        scope_fact(page, renewal, renewal, "Master", "nl-vu", ["master"]),
         scholarship_fact(page, passport, passport, "passport", international_eligible=True),
         scholarship_fact(page, gpa, gpa, "excellence", eligibility_text="GPA equivalent to a Dutch 8"),
         scholarship_fact(page, renewal, renewal, "100%",

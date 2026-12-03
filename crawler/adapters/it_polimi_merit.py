@@ -2,7 +2,7 @@
 
 import re
 
-from builders import deadline_entry, scholarship_fact
+from builders import deadline_entry, scholarship_fact, scope_fact
 from facts import ExtractionError, ScholarshipIdentity
 from parsing import parse_date
 
@@ -16,6 +16,7 @@ ALLOWANCE_RE = re.compile(r"allowance up to ([\d,]+)€/year")
 def extract(page):
     benefits = page.index(r"All scholarships include a full tuition-fee waiver")
     allowance = ALLOWANCE_RE.search(page.lines[benefits])
+    merit = page.index(r"^international candidates admitted to a Master of Science programme$")
     who = page.index(r"^Only international students who have$", benefits)
     certificate = page.index(r"^A valid certificate of English language proficiency must be submitted", who)
     deadline = parse_date(page.lines[certificate].replace("March 4th,", "4 March"))
@@ -27,6 +28,8 @@ def extract(page):
                          stipend_period="year", amount_levels=["master"],
                          award_period="Full tuition-fee waiver for all awards; some add a gross allowance of up "
                                       "to EUR 10,000 a year; students pay an administrative fee of about EUR 170"),
+        scope_fact(page, merit, merit, "Master", "it-polimi", ["master"]),
+        scholarship_fact(page, merit - 1, merit, "merit-based", competitive=True),
         scholarship_fact(page, who, who + 4, "international", international_eligible=True,
                          eligibility_text="International students who applied to the first year of an English-taught "
                                           "Master of Science programme during the early bird period, paying the "

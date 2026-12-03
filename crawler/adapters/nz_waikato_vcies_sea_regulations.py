@@ -2,7 +2,7 @@
 
 import re
 
-from builders import scholarship_fact
+from builders import scholarship_fact, scope_fact
 from facts import ExtractionError, ScholarshipIdentity
 from parsing import countries_in
 
@@ -16,6 +16,7 @@ EXPECTED = ("scholarship",)
 def extract(page):
     citizens = page.index(r"^1\.1\.1\. be a citizen of one of the following countries")
     intl = page.index(r"^1\.1\.2\. be applying to enrol full-time")
+    selection = page.index(r"^1\.3\. Selection is based on:")
     cap = page.index(r"\$[\d,]+, and those studying postgraduate courses may receive up to \$[\d,]+")
     ongoing = page.index(r"^1\.4\. On-going eligibility is conditional")
     tenure = page.index(r"^2\.9\. The scholarship tenure is")
@@ -31,6 +32,9 @@ def extract(page):
         scholarship_fact(page, citizens, citizens + 3, "Vietnam",
                          eligible_nationalities=countries_in(" ".join(page.lines[citizens : citizens + 3]))),
         scholarship_fact(page, intl, intl + 1, "international", international_eligible=True),
+        # The documented postgraduate cap is for a Master's, so the scope stays at that level.
+        scope_fact(page, intl, intl + 1, "postgraduate", "nz-waikato", ["master"]),
+        scholarship_fact(page, selection, selection + 1, "merit", competitive=True),
         scholarship_fact(page, tenure, tenure, "12 months", award_period="12 months"),
         scholarship_fact(page, held, held + 3, "conjunction", stacking_allowed=False,
                          stacking_rules="Not to be held with any other University of Waikato funded tuition fee "

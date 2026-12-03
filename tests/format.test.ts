@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { feeYearLabel, formatBasis, formatDeadline, formatDurationView, formatRange, formatStipend, formatTuitionAward } from "../src/lib/format";
+import { countryName, maxTags, subjectList, feeYearLabel, formatBasis, formatDeadline, formatDurationView, formatRange, formatStipend, formatTuitionAward } from "../src/lib/format";
 
 describe("feeYearLabel", () => {
   it("is null when the fee year is unknown or equals the record year", () => {
@@ -61,5 +61,24 @@ describe("formatStipend", () => {
     expect(formatStipend({ ...base, stipend_period: "total" })).toBe("EUR 300 in total");
     expect(formatStipend({ ...base, stipend_period: null })).toBe("EUR 300");
     expect(formatStipend({ ...base, stipend_amount: null })).toBeNull();
+  });
+});
+
+describe("countryName", () => {
+  it("returns full English names and falls back to the code", () => {
+    expect(countryName("NZ")).toBe("New Zealand");
+    expect(countryName("DE")).toBe("Germany");
+    expect(countryName("nl")).toBe("Netherlands");
+    expect(countryName("ZZ")).toBe("ZZ");
+  });
+});
+
+describe("maxTags and subjectList", () => {
+  it("never implies a guarantee for scoped, competitive or capped figures", () => {
+    expect(maxTags({ conditional: false, competitive: false, capped: false })).toBeUndefined();
+    expect(maxTags({ conditional: true, competitive: true, capped: true })).toBe("Up to · Conditional · Competitive");
+  });
+  it("de-duplicates subjects", () => {
+    expect(subjectList(["AI", " AI ", "", "Finance"])).toEqual(["AI", "Finance"]);
   });
 });
