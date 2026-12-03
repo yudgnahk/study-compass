@@ -1,0 +1,331 @@
+import { describe, expect, it } from "vitest";
+import {
+  compareNullLast,
+  computeFinance,
+  isStackable,
+  rawTuition,
+  toVnd,
+} from "../src/lib/finance";
+import type { FxSnapshot, Programme, Scholarship } from "../src/lib/types";
+
+const fx: FxSnapshot = {
+  as_of: "2026-12-03",
+  status: "reference, not live",
+  target_currency: "VND",
+  rates: { EUR: 31000, NZD: 15500, USD: 26000 },
+};
+
+const prog = (o: Partial<Programme> = {}): Programme => ({
+  id: "p1",
+  university: "Fakeville University",
+  country: "NZ",
+  city: null,
+  name: "MSc Fake",
+  degree_level: "master",
+  subjects: [],
+  academic_year: "2027",
+  duration_months: 24,
+  credits: 120,
+  currency: "NZD",
+  tuition_raw: 40000,
+  tuition_basis: "full_programme",
+  tuition_status: "unverified",
+  scholarship_ids: [],
+  intakes: [],
+  sources: [],
+  evidence: [],
+  verified_at: null,
+  ...o,
+});
+
+const sch = (o: Partial<Scholarship> = {}): Scholarship => ({
+  id: "s1",
+  name: "Fake Award",
+  university: null,
+  country: null,
+  eligible_programme_ids: [],
+  eligible_nationalities: null,
+  eligibility_text: null,
+  currency: "NZD",
+  award_type: "tuition_fixed",
+  tuition_amount: 10000,
+  tuition_percent: null,
+  stipend_amount: null,
+  award_period: null,
+  renewal_conditions: null,
+  stacking_rules: null,
+  deadline: null,
+  source_ids: [],
+  evidence: [],
+  verification_status: "unverified",
+  ...o,
+});
+
+describe("toVnd", () => {
+  it("converts with the snapshot rate", () => {
+    expect(toVnd(100, "EUR", fx)).toBe(3_100_000);
+    expect(toVnd(100, "NZD", fx)).toBe(1_550_000);
+  });
+  it("returns null for a missing rate or currency", () => {
+    expect(toVnd(100, "AUD", fx)).toBeNull();
+    expect(toVnd(100, null, fx)).toBeNull();
+    expect(toVnd(null, "EUR", fx)).toBeNull();
+  });
+  it("keeps confirmed zero as zero in any currency", () => {
+    expect(toVnd(0, "AUD", fx)).toBe(0);
+  });
+  it("ignores non-positive rates", () => {
+    expect(toVnd(5, "EUR", { ...fx, rates: { EUR: 0 } })).toBeNull();
+  });
+});
+
+describe("rawTuition", () => {
+  it("uses full programme amounts as is", () => {
+    expect(rawTuition(prog())).toMatchObject({ amount: 40000, estimated: false });
+  });
+  it("estimates per-year from duration and labels it", () => {
+    const r = rawTuition(prog({ tuition_raw: 20000, tuition_basis: "per_year", duration_months: 18 }));
+    expect(r.amount).toBe(30000);
+    expect(r.estimated).toBe(true);
+    expect(r.assumption).toMatch(/18 months/);
+  });
+  it("estimates per-semester and per-credit", () => {
+    expect(rawTuition(prog({ tuition_raw: 5000, tuition_basis: "per_semester", duration_months: 24 })).amount).toBe(20000);
+    expect(rawTuition(prog({ tuition_raw: 400, tuition_basis: "per_credit", credits: 90 })).amount).toBe(36000);
+  });
+  it("is null when the multiplier is unknown", () => {
+    expect(rawTuition(prog({ tuition_basis: "per_year", duration_months: null })).amount).toBeNull();
+    expect(rawTuition(prog({ tuition_basis: "per_credit", credits: null })).amount).toBeNull();
+    expect(rawTuition(prog({ tuition_basis: "per_semester", duration_months: null })).amount).toBeNull();
+  });
+  it("is null when the amount or basis is unknown", () => {
+    expect(rawTuition(prog({ tuition_raw: null })).amount).toBeNull();
+    expect(rawTuition(prog({ tuition_basis: null })).amount).toBeNull();
+  });
+  it("keeps confirmed zero without needing a basis", () => {
+    expect(rawTuition(prog({ tuition_raw: 0, tuition_basis: null })).amount).toBe(0);
+  });
+});
+
+describe("computeFinance", () => {
+  it("handles mixed currencies with one snapshot", () => {
+    const eur = computeFinance(prog({ currency: "EUR", tuition_raw: 10000 }), [], fx);
+    const nzd = computeFinance(prog({ currency: "NZD", tuition_raw: 10000 }), [], fx);
+    expect(eur.raw.vnd).toBe(310_000_000);
+    expect(nzd.raw.vnd).toBe(155_000_000);
+  });
+
+  it("reports no documented scholarship as zero reduction, net = raw", () => {
+    const f = computeFinance(prog(), [], fx);
+    expect(f.max.kind).toBe("none");
+    expect(f.net.native).toBe(40000);
+  });
+
+  it("returns null net when raw tuition is unknown", () => {
+    const f = computeFinance(prog({ tuition_raw: null }), [], fx);
+    expect(f.raw.native).toBeNull();
+    expect(f.net.native).toBeNull();
+    expect(f.net.vnd).toBeNull();
+  });
+
+  it("treats confirmed zero tuition as zero net even with an award", () => {
+    const f = computeFinance(prog({ tuition_raw: 0, scholarship_ids: ["s1"] }), [sch()], fx);
+    expect(f.raw.native).toBe(0);
+    expect(f.net.native).toBe(0);
+    expect(f.net.vnd).toBe(0);
+  });
+
+  it("full waiver with unknown tuition is 100% with unknown amount and net 0", () => {
+    const f = computeFinance(
+      prog({ tuition_raw: null, scholarship_ids: ["s1"] }),
+      [sch({ award_type: "tuition_waiver", tuition_amount: null })],
+      fx,
+    );
+    expect(f.max.kind).toBe("full_waiver");
+    expect(f.max.percent).toBe(100);
+    expect(f.max.native).toBeNull();
+    expect(f.net.native).toBe(0);
+  });
+
+  it("full waiver with known tuition shows the amount", () => {
+    const f = computeFinance(
+      prog({ scholarship_ids: ["s1"] }),
+      [sch({ award_type: "tuition_percent", tuition_amount: null, tuition_percent: 100 })],
+      fx,
+    );
+    expect(f.max.native).toBe(40000);
+    expect(f.net.native).toBe(0);
+  });
+
+  it("applies percent awards to raw tuition", () => {
+    const f = computeFinance(
+      prog({ scholarship_ids: ["s1"] }),
+      [sch({ award_type: "tuition_percent", tuition_amount: null, tuition_percent: 25 })],
+      fx,
+    );
+    expect(f.max.native).toBe(10000);
+    expect(f.net.native).toBe(30000);
+  });
+
+  it("percent award with unknown tuition has unknown amount and null net", () => {
+    const f = computeFinance(
+      prog({ tuition_raw: null, scholarship_ids: ["s1"] }),
+      [sch({ award_type: "tuition_percent", tuition_amount: null, tuition_percent: 25 })],
+      fx,
+    );
+    expect(f.max.kind).toBe("unknown");
+    expect(f.max.percent).toBe(25);
+    expect(f.net.native).toBeNull();
+  });
+
+  it("takes only the largest of non-stackable awards", () => {
+    const f = computeFinance(
+      prog({ scholarship_ids: ["a", "b"] }),
+      [sch({ id: "a", tuition_amount: 5000 }), sch({ id: "b", tuition_amount: 8000 })],
+      fx,
+    );
+    expect(f.max.native).toBe(8000);
+    expect(f.max.stacked).toBe(false);
+    expect(f.max.awardIds).toEqual(["b"]);
+    expect(f.net.native).toBe(32000);
+  });
+
+  it("stacks only awards that explicitly permit it", () => {
+    const stackable = "Can be combined with other university awards.";
+    const f = computeFinance(
+      prog({ scholarship_ids: ["a", "b", "c"] }),
+      [
+        sch({ id: "a", tuition_amount: 5000, stacking_rules: stackable }),
+        sch({ id: "b", tuition_amount: 4000, stacking_rules: stackable }),
+        sch({ id: "c", tuition_amount: 3000 }),
+      ],
+      fx,
+    );
+    expect(f.max.native).toBe(9000);
+    expect(f.max.stacked).toBe(true);
+    expect(f.max.awardIds.sort()).toEqual(["a", "b"]);
+  });
+
+  it("prefers the largest single award when stacking is smaller", () => {
+    const f = computeFinance(
+      prog({ scholarship_ids: ["a", "b", "c"] }),
+      [
+        sch({ id: "a", tuition_amount: 1000, stacking_rules: "stackable" }),
+        sch({ id: "b", tuition_amount: 1000, stacking_rules: "stackable" }),
+        sch({ id: "c", tuition_amount: 15000 }),
+      ],
+      fx,
+    );
+    expect(f.max.native).toBe(15000);
+    expect(f.max.stacked).toBe(false);
+  });
+
+  it("caps the reduction at raw tuition so net is never negative", () => {
+    const f = computeFinance(prog({ scholarship_ids: ["s1"] }), [sch({ tuition_amount: 90000 })], fx);
+    expect(f.max.native).toBe(40000);
+    expect(f.net.native).toBe(0);
+  });
+
+  it("never counts stipends as tuition reductions", () => {
+    const f = computeFinance(
+      prog({ scholarship_ids: ["s1"] }),
+      [sch({ award_type: "stipend", tuition_amount: null, stipend_amount: 30000 })],
+      fx,
+    );
+    expect(f.max.kind).toBe("none");
+    expect(f.net.native).toBe(40000);
+  });
+
+  it("ignores the stipend part of a mixed award", () => {
+    const f = computeFinance(
+      prog({ scholarship_ids: ["s1"] }),
+      [sch({ award_type: "mixed", tuition_amount: 6000, stipend_amount: 20000 })],
+      fx,
+    );
+    expect(f.max.native).toBe(6000);
+  });
+
+  it("treats an unknown-amount award as unknown, not zero", () => {
+    const f = computeFinance(
+      prog({ scholarship_ids: ["s1"] }),
+      [sch({ award_type: "unknown", tuition_amount: null })],
+      fx,
+    );
+    expect(f.max.kind).toBe("unknown");
+    expect(f.net.native).toBeNull();
+  });
+
+  it("uses known awards when another award has an unknown amount", () => {
+    const f = computeFinance(
+      prog({ scholarship_ids: ["a", "b"] }),
+      [sch({ id: "a", tuition_amount: 7000 }), sch({ id: "b", award_type: "tuition_fixed", tuition_amount: null })],
+      fx,
+    );
+    expect(f.max.native).toBe(7000);
+    expect(f.max.notes.join(" ")).toMatch(/unknown/);
+  });
+
+  it("ignores fixed awards in a different currency", () => {
+    const f = computeFinance(
+      prog({ scholarship_ids: ["s1"] }),
+      [sch({ currency: "EUR", tuition_amount: 5000 })],
+      fx,
+    );
+    expect(f.max.kind).toBe("unknown");
+    expect(f.net.native).toBeNull();
+  });
+
+  it("links awards through eligible_programme_ids too", () => {
+    const f = computeFinance(prog(), [sch({ eligible_programme_ids: ["p1"] })], fx);
+    expect(f.max.native).toBe(10000);
+  });
+
+  it("skips awards that exclude the audience nationality", () => {
+    const awards = [sch({ eligible_nationalities: ["DE", "FR"] })];
+    const f = computeFinance(prog({ scholarship_ids: ["s1"] }), awards, fx);
+    expect(f.max.kind).toBe("none");
+    const vn = computeFinance(
+      prog({ scholarship_ids: ["s1"] }),
+      [sch({ eligible_nationalities: ["Vietnam"] })],
+      fx,
+    );
+    expect(vn.max.native).toBe(10000);
+  });
+
+  it("leaves VND null for a currency without a rate", () => {
+    const f = computeFinance(prog({ currency: "AUD", tuition_raw: 50000 }), [], fx);
+    expect(f.raw.native).toBe(50000);
+    expect(f.raw.vnd).toBeNull();
+    expect(f.net.vnd).toBeNull();
+  });
+
+  it("marks net as estimated when raw is an estimate", () => {
+    const f = computeFinance(prog({ tuition_raw: 20000, tuition_basis: "per_year" }), [], fx);
+    expect(f.net.estimated).toBe(true);
+  });
+});
+
+describe("isStackable", () => {
+  it.each([
+    ["Can be stacked with other awards", true],
+    ["May be combined with faculty scholarships", true],
+    ["Cannot be combined with other awards", false],
+    ["Not stackable", false],
+    [null, false],
+    ["", false],
+  ])("%s -> %s", (text, expected) => {
+    expect(isStackable(text)).toBe(expected);
+  });
+});
+
+describe("compareNullLast", () => {
+  const sort = (xs: (number | null)[], dir: "asc" | "desc") =>
+    [...xs].sort((a, b) => compareNullLast(a, b, dir));
+  const input = [5, null, 1, 3, null, 0];
+  it("sorts ascending with nulls last", () => {
+    expect(sort(input, "asc")).toEqual([0, 1, 3, 5, null, null]);
+  });
+  it("sorts descending with nulls last", () => {
+    expect(sort(input, "desc")).toEqual([5, 3, 1, 0, null, null]);
+  });
+});

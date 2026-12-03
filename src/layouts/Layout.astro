@@ -1,0 +1,52 @@
+---
+import "../styles/global.css";
+import { loadFx } from "../lib/data";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = "Free directory of international Master's and PhD programmes, tuition, scholarships and deadlines." } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const nav = [
+  { href: `${base}/`, label: "Programmes", match: (p: string) => p === `${base}/` || p.startsWith(`${base}/programmes`) },
+  { href: `${base}/scholarships/`, label: "Scholarships", match: (p: string) => p.startsWith(`${base}/scholarships`) },
+  { href: `${base}/changes/`, label: "Changes", match: (p: string) => p.startsWith(`${base}/changes`) },
+];
+const path = Astro.url.pathname;
+const fx = loadFx();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title} | StudyCompass</title>
+  </head>
+  <body class="min-h-screen bg-slate-50 font-sans text-slate-900">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:rounded focus:bg-white focus:px-3 focus:py-2">Skip to content</a>
+    <header class="border-b border-slate-200 bg-white">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+        <a href={`${base}/`} class="text-lg font-semibold">StudyCompass</a>
+        <nav aria-label="Main">
+          <ul class="flex gap-4 text-sm">
+            {nav.map((n) => (
+              <li>
+                <a href={n.href} aria-current={n.match(path) ? "page" : undefined} class:list={["rounded px-1 py-0.5 hover:text-blue-700", n.match(path) ? "font-semibold underline underline-offset-4" : "text-slate-600"]}>{n.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="mx-auto max-w-7xl px-4 py-6">
+      <slot />
+    </main>
+    <footer class="mx-auto max-w-7xl px-4 pb-8 text-xs text-slate-500">
+      Information is collected from official pages and may be outdated or unverified. Always confirm on the
+      university website. Reference FX snapshot {fx.as_of} ({fx.status}), not live rates.
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "src-fake-1",
+    "url": "https://example.invalid/fakeville/fees",
+    "kind": "tuition",
+    "related_ids": ["fake-nz-fakeville-msc-data-2027"],
+    "last_checked_at": "2026-12-02T00:00:00Z",
+    "last_success_at": "2026-12-02T00:00:00Z",
+    "content_hash": null,
+    "status": "ok",
+    "error": null
+  }
+]

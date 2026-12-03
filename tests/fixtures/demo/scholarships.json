@@ -1,0 +1,162 @@
+[
+  {
+    "id": "fake-sch-partial",
+    "name": "Fake Merit Award",
+    "university": null,
+    "country": null,
+    "eligible_programme_ids": [],
+    "eligible_nationalities": null,
+    "eligibility_text": "FAKE: eligibility text unknown",
+    "currency": "NZD",
+    "award_type": "tuition_fixed",
+    "tuition_amount": 10000,
+    "tuition_percent": null,
+    "stipend_amount": null,
+    "award_period": null,
+    "renewal_conditions": null,
+    "stacking_rules": null,
+    "deadline": "2027-03",
+    "source_ids": [
+      "src-fake-1"
+    ],
+    "evidence": [
+      {
+        "source_id": "src-fake-1",
+        "field_path": "award",
+        "excerpt": "FAKE FIXTURE: award excerpt",
+        "retrieved_at": "2026-12-02T00:00:00Z",
+        "academic_year": "2027",
+        "verification_status": "unverified"
+      }
+    ],
+    "verification_status": "unverified"
+  },
+  {
+    "id": "fake-sch-a",
+    "name": "Dummy Excellence Award",
+    "university": null,
+    "country": null,
+    "eligible_programme_ids": [],
+    "eligible_nationalities": null,
+    "eligibility_text": "FAKE: eligibility text unknown",
+    "currency": "EUR",
+    "award_type": "tuition_fixed",
+    "tuition_amount": 6000,
+    "tuition_percent": null,
+    "stipend_amount": null,
+    "award_period": null,
+    "renewal_conditions": null,
+    "stacking_rules": "Can be combined with other awards.",
+    "deadline": "2027-03",
+    "source_ids": [
+      "src-fake-1"
+    ],
+    "evidence": [
+      {
+        "source_id": "src-fake-1",
+        "field_path": "award",
+        "excerpt": "FAKE FIXTURE: award excerpt",
+        "retrieved_at": "2026-12-02T00:00:00Z",
+        "academic_year": "2027",
+        "verification_status": "unverified"
+      }
+    ],
+    "verification_status": "unverified"
+  },
+  {
+    "id": "fake-sch-b",
+    "name": "Dummy Faculty Award",
+    "university": null,
+    "country": null,
+    "eligible_programme_ids": [],
+    "eligible_nationalities": null,
+    "eligibility_text": "FAKE: eligibility text unknown",
+    "currency": "EUR",
+    "award_type": "tuition_percent",
+    "tuition_amount": null,
+    "tuition_percent": 25,
+    "stipend_amount": null,
+    "award_period": null,
+    "renewal_conditions": null,
+    "stacking_rules": "May be stacked with other awards.",
+    "deadline": "2027-03",
+    "source_ids": [
+      "src-fake-1"
+    ],
+    "evidence": [
+      {
+        "source_id": "src-fake-1",
+        "field_path": "award",
+        "excerpt": "FAKE FIXTURE: award excerpt",
+        "retrieved_at": "2026-12-02T00:00:00Z",
+        "academic_year": "2027",
+        "verification_status": "unverified"
+      }
+    ],
+    "verification_status": "unverified"
+  },
+  {
+    "id": "fake-sch-waiver",
+    "name": "Placeholder Full Waiver",
+    "university": null,
+    "country": null,
+    "eligible_programme_ids": [],
+    "eligible_nationalities": null,
+    "eligibility_text": "FAKE: eligibility text unknown",
+    "currency": "NZD",
+    "award_type": "tuition_waiver",
+    "tuition_amount": null,
+    "tuition_percent": null,
+    "stipend_amount": null,
+    "award_period": null,
+    "renewal_conditions": null,
+    "stacking_rules": null,
+    "deadline": "2027-03",
+    "source_ids": [
+      "src-fake-1"
+    ],
+    "evidence": [
+      {
+        "source_id": "src-fake-1",
+        "field_path": "award",
+        "excerpt": "FAKE FIXTURE: award excerpt",
+        "retrieved_at": "2026-12-02T00:00:00Z",
+        "academic_year": "2027",
+        "verification_status": "unverified"
+      }
+    ],
+    "verification_status": "unverified"
+  },
+  {
+    "id": "fake-sch-stipend",
+    "name": "Testfield Living Stipend",
+    "university": null,
+    "country": null,
+    "eligible_programme_ids": [],
+    "eligible_nationalities": null,
+    "eligibility_text": "FAKE: eligibility text unknown",
+    "currency": "USD",
+    "award_type": "stipend",
+    "tuition_amount": null,
+    "tuition_percent": null,
+    "stipend_amount": 12000,
+    "award_period": null,
+    "renewal_conditions": null,
+    "stacking_rules": null,
+    "deadline": "2027-03",
+    "source_ids": [
+      "src-fake-1"
+    ],
+    "evidence": [
+      {
+        "source_id": "src-fake-1",
+        "field_path": "award",
+        "excerpt": "FAKE FIXTURE: award excerpt",
+        "retrieved_at": "2026-12-02T00:00:00Z",
+        "academic_year": "2027",
+        "verification_status": "unverified"
+      }
+    ],
+    "verification_status": "unverified"
+  }
+]

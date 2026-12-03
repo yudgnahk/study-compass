@@ -1,19 +1,5 @@
 ---
-import programmes from "../../data/programmes.json";
-import "../styles/global.css";
-import type { Programme } from "../lib/types";
-
-const list = programmes as Programme[];
+import DirectoryPage from "../components/DirectoryPage.astro";
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>StudyCompass</title>
-  </head>
-  <body class="mx-auto max-w-3xl p-6 font-sans">
-    <h1 class="text-2xl font-semibold">StudyCompass</h1>
-    <p class="mt-2" data-testid="programme-count">{list.length} programmes indexed</p>
-  </body>
-</html>
+<DirectoryPage />

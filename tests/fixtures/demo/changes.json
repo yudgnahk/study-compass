@@ -1,0 +1,13 @@
+[
+  {
+    "id": "chg-fake-1",
+    "entity_id": "fake-nz-fakeville-msc-data-2027",
+    "field": "tuition_raw",
+    "old_value": 38000,
+    "new_value": 40000,
+    "detected_at": "2026-12-01T00:17:00Z",
+    "source_id": "src-fake-1",
+    "verification_status": "needs_review",
+    "event_type": "tuition_changed"
+  }
+]

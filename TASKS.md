@@ -22,14 +22,14 @@ Goal: ship SPEC.md MVP. This file is the single checklist; agents update only th
 - [x] Mock HTML fixtures for tests
 
 ## Phase 1b — Source research
-- [ ] `data/sources.json`: verified official URLs (6 countries, §2 subjects), robots.txt checked
-- [ ] `research/source-candidates.md`: per-page fields available, page type (static/JS), notes
+- [x] `data/sources.json` (31 sources, 20 master / 11 PhD): verified official URLs (6 countries, §2 subjects), robots.txt checked
+- [x] `research/source-candidates.md`: per-page fields available, page type (static/JS), notes
 
 ## Phase 2 — UI
-- [ ] Finance lib (raw/max/net, FX, null-last sort) + unit tests
-- [ ] Directory `/` + `/programmes/`: filters, 3 independent sorts, query params, mobile
-- [ ] `/programmes/[id]/` with evidence + calculation details
-- [ ] `/scholarships/`, `/changes/`, local shortlist
+- [x] Finance lib (raw/max/net, FX, null-last sort) + unit tests
+- [x] Directory `/` + `/programmes/`: filters, 3 independent sorts, query params, mobile
+- [x] `/programmes/[id]/` with evidence + calculation details
+- [x] `/scholarships/`, `/changes/`, local shortlist
 
 ## Phase 3 — Monitoring
 - [ ] fetch.py (timeout, concurrency, retry, conditional GET, robots)

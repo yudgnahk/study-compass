@@ -1,0 +1,18 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Directory from "./Directory";
+import { loadFx, loadProgrammes, loadScholarships } from "../lib/data";
+import { buildRows } from "../lib/rows";
+
+const fx = loadFx();
+const rows = buildRows(loadProgrammes(), loadScholarships(), fx);
+---
+
+<Layout title="Programmes">
+  <h1 class="text-2xl font-semibold">International Master's and PhD programmes</h1>
+  <p class="mt-1 mb-5 max-w-2xl text-sm text-slate-600">
+    Tuition, scholarships and deadlines from official sources. Figures are for Vietnamese applicants where
+    nationality matters, shown in native currency with an approximate VND value.
+  </p>
+  <Directory client:load rows={rows} fx={{ as_of: fx.as_of, status: fx.status }} />
+</Layout>

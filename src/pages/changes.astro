@@ -1,0 +1,40 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { loadChanges, loadProgrammes, loadScholarships } from "../lib/data";
+import { STATUS_LABEL } from "../lib/format";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const events = [...loadChanges()].sort((a, b) => b.detected_at.localeCompare(a.detected_at));
+const prog = new Map(loadProgrammes().map((p) => [p.id, p.name]));
+const sch = new Map(loadScholarships().map((s) => [s.id, s.name]));
+const show = (v: unknown) => (v === null || v === undefined ? "none" : typeof v === "object" ? JSON.stringify(v) : String(v));
+const label = (t: string) => t.replace(/_/g, " ");
+---
+
+<Layout title="Changes">
+  <h1 class="text-2xl font-semibold">Recent changes</h1>
+  <p class="mt-1 mb-5 text-sm text-slate-600">Newest first. Entries marked unverified or needs review have not been confirmed by a person.</p>
+  {events.length === 0 ? (
+    <div class="rounded-lg border border-dashed border-slate-300 bg-white p-10 text-center" data-testid="empty-changes">
+      <p class="text-lg font-medium">No changes recorded yet</p>
+      <p class="mx-auto mt-2 max-w-md text-sm text-slate-600">New programmes and changes to tuition, awards or deadlines will be listed here.</p>
+    </div>
+  ) : (
+    <ul class="space-y-3">
+      {events.map((e) => (
+        <li class="rounded-lg border border-slate-200 bg-white p-4 text-sm">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <span class="font-medium capitalize">{label(e.event_type)}</span>
+            <time datetime={e.detected_at} class="text-xs text-slate-500">{e.detected_at.slice(0, 10)}</time>
+          </div>
+          <p class="mt-1">
+            {prog.has(e.entity_id) ? <a class="text-blue-700 hover:underline" href={`${base}/programmes/${e.entity_id}/`}>{prog.get(e.entity_id)}</a> : (sch.get(e.entity_id) ?? e.entity_id)}
+            <span class="text-slate-500"> · {e.field}</span>
+          </p>
+          <p class="mt-1 text-slate-700"><span class="text-slate-500">{show(e.old_value)}</span> &rarr; <span class="font-medium">{show(e.new_value)}</span></p>
+          <p class="mt-1 text-xs text-slate-500">{STATUS_LABEL[e.verification_status]}</p>
+        </li>
+      ))}
+    </ul>
+  )}
+</Layout>

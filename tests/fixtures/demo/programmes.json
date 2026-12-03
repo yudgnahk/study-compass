@@ -1,0 +1,285 @@
+[
+  {
+    "id": "fake-nz-fakeville-msc-data-2027",
+    "university": "Fakeville University",
+    "country": "NZ",
+    "city": "Faketown",
+    "name": "MSc Fake Data Science",
+    "degree_level": "master",
+    "subjects": [
+      "Data Science"
+    ],
+    "academic_year": "2027",
+    "duration_months": 18,
+    "credits": 180,
+    "currency": "NZD",
+    "tuition_raw": 40000,
+    "tuition_basis": "full_programme",
+    "tuition_status": "verified",
+    "scholarship_ids": [
+      "fake-sch-partial"
+    ],
+    "intakes": [
+      {
+        "id": "a",
+        "start_date": "2027-02",
+        "application_deadline": "2027-09-30",
+        "deadline_timezone": null,
+        "status": "open",
+        "source_id": "src-fake-1"
+      }
+    ],
+    "sources": [
+      "src-fake-1"
+    ],
+    "evidence": [
+      {
+        "source_id": "src-fake-1",
+        "field_path": "tuition_raw",
+        "excerpt": "FAKE FIXTURE: tuition listed as sample text",
+        "retrieved_at": "2026-12-02T00:00:00Z",
+        "academic_year": "2027",
+        "verification_status": "unverified"
+      }
+    ],
+    "verified_at": "2026-12-02T00:00:00Z"
+  },
+  {
+    "id": "fake-de-mockstadt-msc-ai-2027",
+    "university": "Mockstadt Technical University",
+    "country": "DE",
+    "city": "Mockstadt",
+    "name": "MSc Mock Artificial Intelligence",
+    "degree_level": "master",
+    "subjects": [
+      "AI"
+    ],
+    "academic_year": "2027",
+    "duration_months": 24,
+    "credits": 120,
+    "currency": "EUR",
+    "tuition_raw": 0,
+    "tuition_basis": null,
+    "tuition_status": "unverified",
+    "scholarship_ids": [],
+    "intakes": [
+      {
+        "id": "a",
+        "start_date": "2027-02",
+        "application_deadline": "2027-05-31",
+        "deadline_timezone": null,
+        "status": "open",
+        "source_id": "src-fake-1"
+      }
+    ],
+    "sources": [
+      "src-fake-1"
+    ],
+    "evidence": [
+      {
+        "source_id": "src-fake-1",
+        "field_path": "tuition_raw",
+        "excerpt": "FAKE FIXTURE: tuition listed as sample text",
+        "retrieved_at": "2026-12-02T00:00:00Z",
+        "academic_year": "2027",
+        "verification_status": "unverified"
+      }
+    ],
+    "verified_at": null
+  },
+  {
+    "id": "fake-nl-dummyton-msc-econ-2027",
+    "university": "Dummyton University",
+    "country": "NL",
+    "city": "Dummyton",
+    "name": "MSc Dummy Economics",
+    "degree_level": "master",
+    "subjects": [
+      "Economics"
+    ],
+    "academic_year": "2027",
+    "duration_months": 24,
+    "credits": 120,
+    "currency": "EUR",
+    "tuition_raw": 20000,
+    "tuition_basis": "per_year",
+    "tuition_status": "needs_review",
+    "scholarship_ids": [
+      "fake-sch-a",
+      "fake-sch-b"
+    ],
+    "intakes": [
+      {
+        "id": "a",
+        "start_date": null,
+        "application_deadline": null,
+        "deadline_timezone": null,
+        "status": "rolling",
+        "source_id": "src-fake-1"
+      }
+    ],
+    "sources": [
+      "src-fake-1"
+    ],
+    "evidence": [
+      {
+        "source_id": "src-fake-1",
+        "field_path": "tuition_raw",
+        "excerpt": "FAKE FIXTURE: tuition listed as sample text",
+        "retrieved_at": "2026-12-02T00:00:00Z",
+        "academic_year": "2027",
+        "verification_status": "unverified"
+      }
+    ],
+    "verified_at": "2026-11-20T00:00:00Z"
+  },
+  {
+    "id": "fake-au-samplebourne-msc-cs-2027",
+    "university": "Samplebourne University",
+    "country": "AU",
+    "city": "Samplebourne",
+    "name": "MSc Sample Computer Science",
+    "degree_level": "master",
+    "subjects": [
+      "Computer Science"
+    ],
+    "academic_year": "2027",
+    "duration_months": 24,
+    "credits": 192,
+    "currency": "AUD",
+    "tuition_raw": 52000,
+    "tuition_basis": "full_programme",
+    "tuition_status": "unverified",
+    "scholarship_ids": [],
+    "intakes": [
+      {
+        "id": "a",
+        "start_date": "2027-02",
+        "application_deadline": "2026-12-20",
+        "deadline_timezone": null,
+        "status": "open",
+        "source_id": "src-fake-1"
+      }
+    ],
+    "sources": [
+      "src-fake-1"
+    ],
+    "evidence": [
+      {
+        "source_id": "src-fake-1",
+        "field_path": "tuition_raw",
+        "excerpt": "FAKE FIXTURE: tuition listed as sample text",
+        "retrieved_at": "2026-12-02T00:00:00Z",
+        "academic_year": "2027",
+        "verification_status": "unverified"
+      }
+    ],
+    "verified_at": null
+  },
+  {
+    "id": "fake-nz-placeholder-phd-bio-2027",
+    "university": "Placeholder University",
+    "country": "NZ",
+    "city": "Placeton",
+    "name": "PhD Placeholder Biology",
+    "degree_level": "phd",
+    "subjects": [
+      "Biology"
+    ],
+    "academic_year": "2027",
+    "duration_months": 48,
+    "credits": null,
+    "currency": "NZD",
+    "tuition_raw": null,
+    "tuition_basis": null,
+    "tuition_status": "unverified",
+    "scholarship_ids": [
+      "fake-sch-waiver"
+    ],
+    "intakes": [
+      {
+        "id": "a",
+        "start_date": "2027-02",
+        "application_deadline": "2027-03-15",
+        "deadline_timezone": null,
+        "status": "open",
+        "source_id": "src-fake-1"
+      }
+    ],
+    "sources": [
+      "src-fake-1"
+    ],
+    "evidence": [],
+    "verified_at": null
+  },
+  {
+    "id": "fake-nl-stubville-msc-phys-2027",
+    "university": "Stubville University",
+    "country": "NL",
+    "city": "Stubville",
+    "name": "MSc Stub Physics",
+    "degree_level": "master",
+    "subjects": [
+      "Physics"
+    ],
+    "academic_year": "2027",
+    "duration_months": null,
+    "credits": null,
+    "currency": "EUR",
+    "tuition_raw": null,
+    "tuition_basis": null,
+    "tuition_status": "stale",
+    "scholarship_ids": [],
+    "intakes": [],
+    "sources": [
+      "src-fake-1"
+    ],
+    "evidence": [],
+    "verified_at": null
+  },
+  {
+    "id": "fake-us-testfield-msc-ds-2027",
+    "university": "Testfield University",
+    "country": "US",
+    "city": "Testfield",
+    "name": "MSc Test Data Science",
+    "degree_level": "master",
+    "subjects": [
+      "Data Science"
+    ],
+    "academic_year": "2027",
+    "duration_months": 12,
+    "credits": null,
+    "currency": "USD",
+    "tuition_raw": 30000,
+    "tuition_basis": "full_programme",
+    "tuition_status": "verified",
+    "scholarship_ids": [
+      "fake-sch-stipend"
+    ],
+    "intakes": [
+      {
+        "id": "a",
+        "start_date": "2027-02",
+        "application_deadline": "2027-01-15",
+        "deadline_timezone": null,
+        "status": "closed",
+        "source_id": "src-fake-1"
+      }
+    ],
+    "sources": [
+      "src-fake-1"
+    ],
+    "evidence": [
+      {
+        "source_id": "src-fake-1",
+        "field_path": "tuition_raw",
+        "excerpt": "FAKE FIXTURE: tuition listed as sample text",
+        "retrieved_at": "2026-12-02T00:00:00Z",
+        "academic_year": "2027",
+        "verification_status": "unverified"
+      }
+    ],
+    "verified_at": "2026-10-01T00:00:00Z"
+  }
+]
