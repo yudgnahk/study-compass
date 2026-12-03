@@ -98,6 +98,21 @@
     "url": "https://study.uq.edu.au/study-options/programs/master-data-science-5660"
   },
   {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-be-kuleuven-inspiring-outstanding-2027-28",
+    "kind": "scholarship",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "be-kuleuven-inspiring-outstanding-scholarship"
+    ],
+    "status": "pending",
+    "url": "https://kuleuven.be/scholarships/year/2027-2028/inspiring-the-outstanding-scholarship"
+  },
+  {
     "adapter_hash": "e12efafe64aca2d9",
     "content_hash": "ea80fcb038fcb88dcc13b774a80c717b3e3029b451bcbf17fc50bdfdb786b254",
     "error": null,
@@ -129,6 +144,129 @@
     ],
     "status": "ok",
     "url": "https://www.kuleuven.be/scholarships/year/2027-2028/master-of-artificial-intelligence-fee-waiver"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-be-uantwerp-high-potential-incentives",
+    "kind": "scholarship",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "be-uantwerp-high-potential-incentive",
+      "be-uantwerp-master-ds-ai-2027"
+    ],
+    "status": "pending",
+    "url": "https://uantwerpen.be/en/study/scholarships/high-potential-incentives"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-be-uantwerp-master-mind",
+    "kind": "scholarship",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "be-uantwerp-master-mind",
+      "be-uantwerp-master-ds-ai-2027"
+    ],
+    "status": "pending",
+    "url": "https://uantwerpen.be/en/study/scholarships/scholarships-with-uantwerp-participation/master-mind"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-be-uantwerp-tuition-2027-28",
+    "kind": "tuition",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "be-uantwerp-master-ds-ai-2027"
+    ],
+    "status": "pending",
+    "url": "https://uantwerpen.be/en/study/admission-and-enrolment/enrolment/tuition-fees/tuition-fees-2027-2028"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-be-uclouvain-epl-excellence-scholarships",
+    "kind": "scholarship",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "be-uclouvain-epl-excellence-scholarship",
+      "be-uclouvain-master-cs-ai-2027"
+    ],
+    "status": "pending",
+    "url": "https://uclouvain.be/fr/facultes/epl/epl-excellence-scholarships-masters-programme"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-be-uclouvain-tuition-fee-amount",
+    "kind": "tuition",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "be-uclouvain-master-cs-ai-2027"
+    ],
+    "status": "pending",
+    "url": "https://uclouvain.be/en/enrolment/registration-fee-amount"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-be-vub-tuition-non-eer-2027-28",
+    "kind": "tuition",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "be-vub-master-cs-2027"
+    ],
+    "status": "pending",
+    "url": "https://vub.be/sites/default/files/2026-10/2026_Studiegeld_tarieven_NEER_2728_ENG.pdf"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-de-kit-informatics-int-programme",
+    "kind": "programme",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "de-kit-master-informatics-int-2027"
+    ],
+    "status": "pending",
+    "url": "https://informatik.kit.edu/english/14346.php"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-de-kit-tuition-international",
+    "kind": "tuition",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "de-kit-master-informatics-int-2027"
+    ],
+    "status": "pending",
+    "url": "https://intl.kit.edu/istudies/12606.php"
   },
   {
     "adapter_hash": "015d851e26526019",
@@ -179,6 +317,96 @@
     "url": "https://www.uni-mannheim.de/en/academics/during-your-studies/organizing-your-studies/fees/tuition-fees-for-international-students/"
   },
   {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-de-tuda-aiml-programme",
+    "kind": "programme",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "de-tuda-master-aiml-2027"
+    ],
+    "status": "pending",
+    "url": "https://tu-darmstadt.de/studieren/studieninteressierte/studienangebot_studiengaenge/studiengang_334592.en.jsp"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-de-tuda-deutschlandstipendium-faq",
+    "kind": "scholarship",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "de-tuda-deutschlandstipendium"
+    ],
+    "status": "pending",
+    "url": "https://www.tu-darmstadt.de/deutschlandstipendium/studierende_dls/faq_studierende/index.en.jsp"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-de-tuda-master-deadlines",
+    "kind": "admission",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "de-tuda-master-aiml-2027"
+    ],
+    "status": "pending",
+    "url": "https://tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/bewerbungsfristen/bachelor_studiengaenge_2/index.en.jsp"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-de-tuda-student-costs",
+    "kind": "tuition",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "de-tuda-master-aiml-2027"
+    ],
+    "status": "pending",
+    "url": "https://tu-darmstadt.de/studentsoftudarmstadt/home/studileben/studienkosten_und_finanzierung.en.jsp"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-de-tuebingen-ml-admission",
+    "kind": "programme",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "de-tuebingen-master-ml-2027"
+    ],
+    "status": "pending",
+    "url": "https://uni-tuebingen.de/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/informatik/studium/studierende/lehre-studienorganisation/studiengaenge/machine-learning/admission-and-application"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-de-tuebingen-ml-programme",
+    "kind": "programme",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "de-tuebingen-master-ml-2027"
+    ],
+    "status": "pending",
+    "url": "https://uni-tuebingen.de/en/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/informatik/studium/studierende/lehre-studienorganisation/studiengaenge/machine-learning"
+  },
+  {
     "adapter_hash": "e54508c1ec4fa9fc",
     "content_hash": "4259abded62ac2c98f269c0a561a6f91ff492909e11b12d9d72dc62878f10419",
     "error": null,
@@ -193,6 +421,21 @@
     ],
     "status": "ok",
     "url": "https://www.cit.tum.de/en/cit/studies/degree-programs/master-informatics/"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-de-tum-rci-programme",
+    "kind": "programme",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "de-tum-master-rci-2027"
+    ],
+    "status": "pending",
+    "url": "https://www.cit.tum.de/en/cit/studies/degree-programs/master-robotics-cognition-intelligence/"
   },
   {
     "adapter_hash": null,
@@ -227,6 +470,66 @@
     "url": "https://www.aalto.fi/en/doctoral-education/how-to-apply-for-doctoral-studies"
   },
   {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-ie-dcu-msc-computing-programme",
+    "kind": "programme",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "ie-dcu-master-computing-ai-2027"
+    ],
+    "status": "pending",
+    "url": "https://dcu.ie/courses/postgraduate/school-computing/msc-computing"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-ie-galway-cs-ai-programme",
+    "kind": "programme",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "ie-galway-master-cs-ai-2027"
+    ],
+    "status": "pending",
+    "url": "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/computer-science-artificial-intelligence.html"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-ie-galway-pg-fees-2027-28",
+    "kind": "tuition",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "ie-galway-master-cs-ai-2027"
+    ],
+    "status": "pending",
+    "url": "https://universityofgalway.ie/courses/fees-and-funding/tab2content"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-ie-hea-goi-ies",
+    "kind": "scholarship",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "ie-goi-ies"
+    ],
+    "status": "pending",
+    "url": "https://hea.ie/policy/internationalisation/goi-ies"
+  },
+  {
     "adapter_hash": "4ce6835493710e93",
     "content_hash": "8947bc22570d6d2014b3d3d1de2e1c38d4e8025407570e4b2e1500ab576b29e6",
     "error": null,
@@ -257,6 +560,36 @@
     ],
     "status": "ok",
     "url": "https://www.ucc.ie/en/ckr40/"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-ie-ucc-ds-ai-programme",
+    "kind": "programme",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "ie-ucc-master-ds-ai-2027"
+    ],
+    "status": "pending",
+    "url": "https://ucc.ie/en/ckr49"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-ie-ucd-advanced-ai-programme",
+    "kind": "programme",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "ie-ucd-master-adv-ai-2027"
+    ],
+    "status": "pending",
+    "url": "https://hub.ucd.ie/usis/!W_HU_MENU.P_PUBLISH?p_tag=COURSE&MAJR=T413&KEYWORD=advancedai"
   },
   {
     "adapter_hash": "ebbd80114fce1a4e",
@@ -291,6 +624,81 @@
     "url": "https://www.ul.ie/fees/course-fees/postgraduate-fees/postgraduate-taught-fees-2026-2027"
   },
   {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-it-lazio-disco-borsa-fuori-sede",
+    "kind": "scholarship",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "it-lazio-disco-borsa-di-studio"
+    ],
+    "status": "pending",
+    "url": "https://laziodisco.it/bandi/bando-diritto-allo-studio-2026-2027/faq-classificazione-e-definizioni-dello-status-sede/"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-it-lazio-disco-international-faq",
+    "kind": "scholarship",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "it-lazio-disco-borsa-di-studio"
+    ],
+    "status": "pending",
+    "url": "https://laziodisco.it/bandi/bando-diritto-allo-studio-2026-2027/faq-studenti-internazionali"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-it-pisa-aide-call-international",
+    "kind": "admission",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "it-pisa-master-aide-2027"
+    ],
+    "status": "pending",
+    "url": "https://computer.ing.unipi.it/en/call-for-international-students"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-it-pisa-aide-programme",
+    "kind": "programme",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "it-pisa-master-aide-2027"
+    ],
+    "status": "pending",
+    "url": "https://www.unipi.it/en/education/courses/master-degree/artificial-intelligence-and-data-engineering-wai-lm-en/"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-it-pisa-tuition-fees",
+    "kind": "tuition",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "it-pisa-master-aide-2027"
+    ],
+    "status": "pending",
+    "url": "https://www.unipi.it/en/education/registration/fees/tuition-fees-for-degree-courses/"
+  },
+  {
     "adapter_hash": "d16423cdfac2b4ab",
     "content_hash": "2b347ebc8d1ba9520d85a5c2eb0da4c9fe6c7363b2bdf8a14d9c7432eb867ad3",
     "error": null,
@@ -323,6 +731,128 @@
     "url": "https://www.polimi.it/en/prospective-students/how-much-does-it-cost/laurea-laurea-magistrale-and-single-cycle-programmes"
   },
   {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-it-polimi-merit-scholarships",
+    "kind": "scholarship",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "it-polimi-merit-scholarship",
+      "it-polimi-master-general-2027"
+    ],
+    "status": "pending",
+    "url": "https://www.polimi.it/en/prospective-students/how-much-does-it-cost/scholarships"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-it-unibo-ai-how-to-enrol",
+    "kind": "admission",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "it-unibo-master-ai-2027"
+    ],
+    "status": "pending",
+    "url": "https://corsi.unibo.it/2cycle/artificial-intelligence/how-to-enrol"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-it-unibo-tuition-fees",
+    "kind": "tuition",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "it-unibo-master-ai-2027"
+    ],
+    "status": "pending",
+    "url": "https://www.unibo.it/en/study/enrolment-fees-and-other-procedures/degree-programmes/tuition-fees-and-exemptions"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-nl-radboud-hcis-admission",
+    "kind": "admission",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "nl-radboud-master-ai-hcis-2027"
+    ],
+    "status": "pending",
+    "url": "https://ru.nl/en/education/masters/human-centered-intelligent-systems/admission-and-application"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-nl-radboud-hcis-tuition",
+    "kind": "tuition",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "nl-radboud-master-ai-hcis-2027"
+    ],
+    "status": "pending",
+    "url": "https://ru.nl/en/education/masters/human-centered-intelligent-systems/tuition"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-nl-radboud-master-deadlines",
+    "kind": "admission",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "nl-radboud-scholarship-programme",
+      "nl-radboud-master-ai-hcis-2027"
+    ],
+    "status": "pending",
+    "url": "https://ru.nl/en/education/application-and-admission/application-procedure-masters/deadlines"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-nl-radboud-scholarships",
+    "kind": "scholarship",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "nl-radboud-scholarship-programme"
+    ],
+    "status": "pending",
+    "url": "https://www.ru.nl/en/education/scholarships"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-nl-rug-ai-programme",
+    "kind": "programme",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "nl-rug-master-ai-2027"
+    ],
+    "status": "pending",
+    "url": "https://rug.nl/masters/artificial-intelligence?lang=en"
+  },
+  {
     "adapter_hash": "3354c66c3aad38ad",
     "content_hash": "2fa9c856053bdc6eeddc3f4ea11c9344811fbd00f3740c0df11a024cf7a81138",
     "error": null,
@@ -339,6 +869,81 @@
     "url": "https://www.rug.nl/masters/computing-science/"
   },
   {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-nl-rug-nl-scholarship",
+    "kind": "scholarship",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "nl-rug-nl-scholarship"
+    ],
+    "status": "pending",
+    "url": "https://www.rug.nl/education/master/international-students/financial-matters/holland-scholarship/?lang=en"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-nl-studyinnl-nl-scholarship",
+    "kind": "scholarship",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "nl-nl-scholarship"
+    ],
+    "status": "pending",
+    "url": "https://studyinnl.org/finances/holland-scholarship"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-nl-tudelft-cs-msc-programme",
+    "kind": "programme",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "nl-tudelft-master-cs-2027"
+    ],
+    "status": "pending",
+    "url": "https://tudelft.nl/en/education/programmes/masters/cs/msc-computer-science"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-nl-tudelft-msc-dates-deadlines",
+    "kind": "admission",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "nl-tudelft-master-cs-2027"
+    ],
+    "status": "pending",
+    "url": "https://tudelft.nl/en/education/admission-and-application/msc-international-diploma/dates-deadlines"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-nl-tudelft-msc-tuition-fees",
+    "kind": "tuition",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "nl-tudelft-master-cs-2027"
+    ],
+    "status": "pending",
+    "url": "https://tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+  },
+  {
     "adapter_hash": "2bc5eb5eaefb8efb",
     "content_hash": "a96c51effa50dea9a9fcfce23c59a62a7c4aab1069470274c4b28c7fa7d5619e",
     "error": null,
@@ -353,6 +958,68 @@
     ],
     "status": "ok",
     "url": "https://www.tudelft.nl/en/education/programmes/phd/phd-admission/fees-and-funding"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-nl-uu-ai-admission-non-dutch",
+    "kind": "admission",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "nl-uu-master-ai-2027"
+    ],
+    "status": "pending",
+    "url": "https://uu.nl/en/masters/artificial-intelligence/application-and-admission/degree-from-a-non-dutch-university"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-nl-uu-ai-programme",
+    "kind": "programme",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "nl-uu-master-ai-2027"
+    ],
+    "status": "pending",
+    "url": "https://uu.nl/en/masters/artificial-intelligence"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-nl-uva-amsterdam-merit-scholarship",
+    "kind": "scholarship",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "nl-uva-amsterdam-merit-scholarship",
+      "nl-uva-master-ai-2027"
+    ],
+    "status": "pending",
+    "url": "https://uva.nl/en/programmes/masters/artificial-intelligence/scholarships/scholarships.html"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-nl-vu-incoming-master-scholarships",
+    "kind": "scholarship",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "nl-vu-fellowship-programme",
+      "nl-vu-master-ai-2027"
+    ],
+    "status": "pending",
+    "url": "https://vu.nl/en/education/more-about/incoming-master-scholarships"
   },
   {
     "adapter_hash": "e7b783b8cabc767e",
@@ -388,6 +1055,21 @@
     "url": "https://www.auckland.ac.nz/en/study/scholarships-and-awards/scholarship-types/scholarships-for-international-students/doctoral-scholarships-for-international-students.html"
   },
   {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-nz-auckland-mai-programme",
+    "kind": "programme",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "nz-auckland-master-ai-2027"
+    ],
+    "status": "pending",
+    "url": "https://auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-artificial-intelligence--mai-.html"
+  },
+  {
     "adapter_hash": "a41be448e8f1002a",
     "content_hash": "75833e73b9b4c940a57bef9c8417ff01c860cb1c9911701ace59cd117e64e0e3",
     "error": null,
@@ -418,6 +1100,21 @@
     ],
     "status": "ok",
     "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-data-science-mdats.html"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-nz-auckland-pg-international-fees",
+    "kind": "tuition",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "nz-auckland-master-ai-2027"
+    ],
+    "status": "pending",
+    "url": "https://auckland.ac.nz/en/study/fees-and-money-matters/tuition-fees/international-student-fees/postgraduate-international-fees.html"
   },
   {
     "adapter_hash": "4b44de38ac96b506",
@@ -532,6 +1229,21 @@
     ],
     "status": "ok",
     "url": "https://www.canterbury.ac.nz/study/academic-study/qualifications/master-of-financial-analysis"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-nz-canterbury-intl-equity-scholarships",
+    "kind": "scholarship",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "nz-canterbury-sea-high-achievers-scholarship"
+    ],
+    "status": "pending",
+    "url": "https://www.canterbury.ac.nz/study/getting-started/scholarships/equity-scholarships/equity-international-scholarships"
   },
   {
     "adapter_hash": "8c236bc113a5fdbd",
@@ -667,6 +1379,21 @@
     ],
     "status": "ok",
     "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-finance-PMFNN/"
+  },
+  {
+    "content_hash": null,
+    "error": null,
+    "etag": null,
+    "id": "src-nz-massey-minfsc-programme",
+    "kind": "programme",
+    "last_checked_at": null,
+    "last_modified": null,
+    "last_success_at": null,
+    "related_ids": [
+      "nz-massey-master-infsc-2027"
+    ],
+    "status": "pending",
+    "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-information-sciences-PMINS/"
   },
   {
     "adapter_hash": "8c39c6fdf129de9c",
