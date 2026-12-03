@@ -1,4 +1,4 @@
-import type { PartialDate, Programme, Scholarship, ScholarshipDeadline, VerificationStatus } from "./types";
+import type { PartialDate, Programme, Scholarship, ScholarshipDeadline, StipendPeriod, VerificationStatus } from "./types";
 
 export const DASH = "—";
 
@@ -83,6 +83,14 @@ export function formatBasis(basis: Programme["tuition_basis"], credits: number |
     unknown: "basis not stated",
   } as const;
   return basis === null ? "basis not stated" : labels[basis];
+}
+
+const PERIOD_LABEL: Record<StipendPeriod, string> = { month: " per month", year: " per year", total: " in total" };
+
+/** A stipend with its basis (per month, per year, in total) when the page states one. */
+export function formatStipend(s: Pick<Scholarship, "stipend_amount" | "stipend_period" | "currency">): string | null {
+  if (s.stipend_amount === null) return null;
+  return `${formatMoney(s.stipend_amount, s.currency)}${s.stipend_period === null ? "" : PERIOD_LABEL[s.stipend_period]}`;
 }
 
 /** A tuition amount as stated, with "up to" when it is a cap and the levels it is documented for. */

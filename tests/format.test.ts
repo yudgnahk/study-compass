@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { feeYearLabel, formatBasis, formatDeadline, formatDurationView, formatRange, formatTuitionAward } from "../src/lib/format";
+import { feeYearLabel, formatBasis, formatDeadline, formatDurationView, formatRange, formatStipend, formatTuitionAward } from "../src/lib/format";
 
 describe("feeYearLabel", () => {
   it("is null when the fee year is unknown or equals the record year", () => {
@@ -51,5 +51,15 @@ describe("scholarship labels", () => {
     expect(formatTuitionAward(base)).toBe("up to NZD 10,000 (Master level)");
     expect(formatTuitionAward({ ...base, amount_is_cap: false, amount_levels: null })).toBe("NZD 10,000");
     expect(formatTuitionAward({ ...base, tuition_amount: null })).toBeNull();
+  });
+});
+
+describe("formatStipend", () => {
+  it("states the basis only when known", () => {
+    const base = { stipend_amount: 300, stipend_period: "month" as const, currency: "EUR" };
+    expect(formatStipend(base)).toBe("EUR 300 per month");
+    expect(formatStipend({ ...base, stipend_period: "total" })).toBe("EUR 300 in total");
+    expect(formatStipend({ ...base, stipend_period: null })).toBe("EUR 300");
+    expect(formatStipend({ ...base, stipend_amount: null })).toBeNull();
   });
 });

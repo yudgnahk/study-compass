@@ -52,6 +52,12 @@ class AwardType(StrEnum):
     unknown = "unknown"
 
 
+class StipendPeriod(StrEnum):
+    month = "month"
+    year = "year"
+    total = "total"
+
+
 class DatePrecision(StrEnum):
     day = "day"
     month = "month"
@@ -238,6 +244,7 @@ class Scholarship(Strict):
     tuition_amount: Amount | None = None
     tuition_percent: float | None = Field(default=None, ge=0, le=PERCENT_MAX)
     stipend_amount: Amount | None = None
+    stipend_period: StipendPeriod | None = None  # what the stipend amount covers; null = the page does not say
     award_period: str | None = None
     renewal_conditions: str | None = None
     stacking_rules: str | None = None

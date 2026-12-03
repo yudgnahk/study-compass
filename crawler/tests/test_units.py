@@ -17,11 +17,16 @@ NOW = datetime(2026, 12, 3, tzinfo=UTC)
     ("NZ$58,258", 58258, "NZD"), ("AUD $60,952", 60952, "AUD"), ("A$60952", 60952, "AUD"),
     ("€ 24900", 24900, "EUR"), ("€23,314", 23314, "EUR"), ("$57,640.00", 57640, None),
     ("1,500 euros per semester", 1500, "EUR"), ("SEK 33,000 per month", 33000, "SEK"),
-    ("NZ$81,989.80", 81989.8, "NZD"),
+    ("NZ$81,989.80", 81989.8, "NZD"), ("MSc € 26.479", 26479, "EUR"), ("EUR 1.234.567", 1234567, "EUR"),
+    ("€ 26.479,50", 26479.5, "EUR"), ("€ 12.5", 12.5, "EUR"),
 ])
 def test_parse_money(text, amount, currency):
     money = parse_money(text)
     assert (money.amount, money.currency) == (amount, currency)
+
+
+def test_dot_thousands_need_a_currency():
+    assert parse_money("section 3.100 applies").amount == 3.1
 
 
 def test_parse_money_none():

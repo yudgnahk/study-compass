@@ -28,7 +28,7 @@ def test_costs_page_gives_a_note_not_a_zero_fee():
 
 def test_parse_deutschlandstipendium():
     facts = parse(stipend, STIPEND)
-    assert facts["scholarship.stipend_amount"].fact.value == {"stipend_amount": 300, "currency": "EUR"}
+    assert facts["scholarship.stipend_amount"].fact.value == {"stipend_amount": 300, "stipend_period": "month", "currency": "EUR"}
     assert facts["scholarship.international_eligible"].fact.value["international_eligible"] is True
     assert "per month" in facts["scholarship.award_period"].fact.value["award_period"]
     assert not {"scholarship.stacking_allowed", "scholarship.eligible_nationalities"} & set(facts)

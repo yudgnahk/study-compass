@@ -111,6 +111,15 @@
       "title": "ScholarshipDeadline",
       "type": "object"
     },
+    "StipendPeriod": {
+      "enum": [
+        "month",
+        "year",
+        "total"
+      ],
+      "title": "StipendPeriod",
+      "type": "string"
+    },
     "VerificationStatus": {
       "enum": [
         "unverified",
@@ -318,6 +327,17 @@
       ],
       "default": null,
       "title": "Stipend Amount"
+    },
+    "stipend_period": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StipendPeriod"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "tuition_amount": {
       "anyOf": [

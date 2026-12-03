@@ -21,7 +21,8 @@ def extract(page):
                          eligibility_text="Students enrolled at TU Darmstadt within the regular study timeframe, "
                                           "in bachelor and master programmes from the first semester"),
         scholarship_fact(page, international, international + 1, "international", international_eligible=True),
-        scholarship_fact(page, amount, amount, money.printed, stipend_amount=money.amount, currency="EUR"),
+        scholarship_fact(page, amount, amount, money.printed, stipend_amount=money.amount,
+                         stipend_period="month", currency="EUR"),
         scholarship_fact(page, amount, amount, "per month", award_period="EUR 300 per month, split between a "
                          "private sponsor and the government; normal length two semesters"),
         scholarship_fact(page, length, length, "extension", renewal_conditions="Renewable each year on monitored "

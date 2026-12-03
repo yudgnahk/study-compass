@@ -60,6 +60,7 @@ const sch = (o: Partial<Scholarship> = {}): Scholarship => ({
   tuition_amount: 10000,
   tuition_percent: null,
   stipend_amount: null,
+  stipend_period: null,
   award_period: null,
   renewal_conditions: null,
   stacking_rules: null,

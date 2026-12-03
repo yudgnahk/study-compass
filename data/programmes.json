@@ -291,7 +291,7 @@
         "academic_year": "2027",
         "excerpt": "Data Science and Artificial Intelligence",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-03T12:40:08Z",
         "source_id": "src-be-uantwerp-master-mind",
         "verification_status": "verified"
       },
@@ -335,7 +335,89 @@
     "tuition_raw": 7800,
     "tuition_status": "verified",
     "university": "University of Antwerp",
-    "verified_at": "2026-12-03T12:31:47Z"
+    "verified_at": "2026-12-03T12:40:08Z"
+  },
+  {
+    "academic_year": "2027",
+    "city": null,
+    "country": "BE",
+    "credits": 120,
+    "currency": null,
+    "degree_level": "master",
+    "duration_months": 24,
+    "duration_months_max": null,
+    "duration_months_min": null,
+    "evidence": [
+      {
+        "academic_year": null,
+        "excerpt": "120 credits",
+        "field_path": "credits",
+        "retrieved_at": "2026-12-03T12:40:08Z",
+        "source_id": "src-be-uclouvain-sinf2m-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "- 2 years",
+        "field_path": "duration_months",
+        "retrieved_at": "2026-12-03T12:40:08Z",
+        "source_id": "src-be-uclouvain-sinf2m-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "Master [120] in Computer Science",
+        "field_path": "name",
+        "retrieved_at": "2026-12-03T12:40:08Z",
+        "source_id": "src-be-uclouvain-sinf2m-programme",
+        "verification_status": "unverified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "who meet one of the criteria listed below, are required to pay an additional contribution (€4,175), which will be added to the full tuition fee.",
+        "field_path": "other_fees.additional-contribution-for-non-eu-students",
+        "retrieved_at": "2026-12-03T12:40:08Z",
+        "source_id": "src-be-uclouvain-tuition-fee-amount",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
+        "excerpt": "- Citizens of a country mentioned in Annexes 1 to 3 of Circular No. 2026-001",
+        "field_path": "tuition_note",
+        "retrieved_at": "2026-12-03T12:40:08Z",
+        "source_id": "src-be-uclouvain-tuition-fee-amount",
+        "verification_status": "verified"
+      }
+    ],
+    "id": "be-uclouvain-master-cs-ai-2027",
+    "intakes": [],
+    "name": "Master [120] in Computer Science",
+    "other_fees": [
+      {
+        "amount": 4175,
+        "currency": "EUR",
+        "label": "Additional contribution for non-EU students"
+      }
+    ],
+    "scholarship_ids": [],
+    "sources": [
+      "src-be-uclouvain-sinf2m-programme",
+      "src-be-uclouvain-tuition-fee-amount"
+    ],
+    "subjects": [
+      "Computer Science",
+      "AI"
+    ],
+    "tuition_academic_year": null,
+    "tuition_basis": null,
+    "tuition_basis_credits": null,
+    "tuition_note": "Non-EU students pay the full tuition fee (EUR 1,194.00, as for EU students) plus the additional contribution (EUR 4,175) unless exempt (for example citizens of countries in Annexes 1 to 3); fees pending government approval",
+    "tuition_range_max": null,
+    "tuition_range_min": null,
+    "tuition_raw": null,
+    "tuition_status": "unverified",
+    "university": "UCLouvain",
+    "verified_at": "2026-12-03T12:40:08Z"
   },
   {
     "academic_year": "2027",
@@ -999,7 +1081,7 @@
         "academic_year": null,
         "excerpt": "ECTS Weighting 90",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-03T12:40:08Z",
         "source_id": "src-ie-galway-cs-ai-programme",
         "verification_status": "unverified"
       },
@@ -1007,7 +1089,7 @@
         "academic_year": null,
         "excerpt": "1 year, full-time",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-03T12:40:08Z",
         "source_id": "src-ie-galway-cs-ai-programme",
         "verification_status": "unverified"
       },
@@ -1015,7 +1097,7 @@
         "academic_year": null,
         "excerpt": "Next Intake September 2027",
         "field_path": "intakes.ie-galway-master-cs-ai-2027-sep.start_date",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-03T12:40:08Z",
         "source_id": "src-ie-galway-cs-ai-programme",
         "verification_status": "unverified"
       },
@@ -1023,16 +1105,32 @@
         "academic_year": null,
         "excerpt": "MSc (Computer Science-Artificial Intelligence)",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-03T12:40:08Z",
         "source_id": "src-ie-galway-cs-ai-programme",
         "verification_status": "unverified"
       },
       {
         "academic_year": null,
+        "excerpt": "Levy Total Fee Total EU Fee Total Non-EU Fee Masters Full Time 1 € 9,150 € - € 29,300 € 150",
+        "field_path": "other_fees.student-levy",
+        "retrieved_at": "2026-12-03T12:40:08Z",
+        "source_id": "src-ie-galway-cs-ai-programme",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": null,
         "excerpt": "International (non-EU) Fee (Total incl levies)",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-03T12:40:08Z",
         "source_id": "src-ie-galway-pg-fees-2027-28",
+        "verification_status": "verified"
+      },
+      {
+        "academic_year": "2027",
+        "excerpt": "Non-EU Tuition Levy Total Fee Total EU Fee Total Non-EU Fee Masters Full Time 1 € 9,150 € - € 29,300",
+        "field_path": "tuition_raw",
+        "retrieved_at": "2026-12-03T12:40:08Z",
+        "source_id": "src-ie-galway-cs-ai-programme",
         "verification_status": "verified"
       },
       {
@@ -1056,7 +1154,13 @@
       }
     ],
     "name": "Computer Science-Artificial Intelligence",
-    "other_fees": [],
+    "other_fees": [
+      {
+        "amount": 150,
+        "currency": "EUR",
+        "label": "Student levy"
+      }
+    ],
     "scholarship_ids": [],
     "sources": [
       "src-ie-galway-cs-ai-programme",
@@ -1069,13 +1173,13 @@
     "tuition_academic_year": "2027",
     "tuition_basis": "per_year",
     "tuition_basis_credits": null,
-    "tuition_note": "Non-EU total fee including levies, as printed in the College of Science and Engineering table.",
+    "tuition_note": "Fee table prints €29,450 per year as the non-EU total including levies; tuition itself is the programme page figure, excluding the levy.",
     "tuition_range_max": null,
     "tuition_range_min": null,
-    "tuition_raw": 29450,
+    "tuition_raw": 29300,
     "tuition_status": "verified",
     "university": "University of Galway",
-    "verified_at": "2026-12-03T12:31:47Z"
+    "verified_at": "2026-12-03T12:40:08Z"
   },
   {
     "academic_year": "2027",
@@ -2107,7 +2211,7 @@
         "academic_year": "2027",
         "excerpt": "Institutional rate 2026/2027 2027/2028 Institutional rate BSc € 19.906 MSc € 25.633 BSc € 20.563 MSc € 26.479",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-03T12:40:08Z",
         "source_id": "src-nl-tudelft-msc-tuition-fees",
         "verification_status": "unverified"
       }

@@ -2,7 +2,7 @@
 import Layout from "../../../layouts/Layout.astro";
 import { loadFx, loadProgrammes, loadScholarships, loadSources } from "../../../lib/data";
 import { computeFinance, DEFAULT_AUDIENCE, isStackable } from "../../../lib/finance";
-import { DASH, LEVEL_LABEL, STATUS_LABEL, feeYearLabel, formatBasis, formatDeadline, formatDurationView, formatMoney, formatPartialDate, formatRange, formatTuitionAward, formatVnd } from "../../../lib/format";
+import { DASH, LEVEL_LABEL, STATUS_LABEL, feeYearLabel, formatBasis, formatDeadline, formatDurationView, formatMoney, formatPartialDate, formatRange, formatStipend, formatTuitionAward, formatVnd } from "../../../lib/format";
 import type { Programme } from "../../../lib/types";
 
 export function getStaticPaths() {
@@ -155,7 +155,7 @@ const nat = (s: (typeof linked)[number]) => {
               {s.award_type.replace(/_/g, " ")}
               {s.tuition_percent !== null && ` · ${s.tuition_percent}%`}
               {s.tuition_amount !== null && ` · ${formatTuitionAward(s)}`}
-              {s.stipend_amount !== null && ` · stipend ${formatMoney(s.stipend_amount, s.currency)}`}
+              {s.stipend_amount !== null && ` · stipend ${formatStipend(s)}`}
               {" · "}{nat(s)}
               {isStackable(s.stacking_allowed) ? " · stackable" : ""}
             </p>

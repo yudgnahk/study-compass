@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { loadProgrammes, loadScholarships } from "../lib/data";
-import { STATUS_LABEL, formatDeadline, formatMoney, formatTuitionAward } from "../lib/format";
+import { STATUS_LABEL, formatDeadline, formatStipend, formatTuitionAward } from "../lib/format";
 
 const list = loadScholarships();
 const names = new Map(loadProgrammes().map((p) => [p.id, p]));
@@ -11,7 +11,7 @@ const award = (s: (typeof list)[number]) => {
   const parts: string[] = [];
   if (s.tuition_percent !== null) parts.push(`${s.tuition_percent}% of tuition`);
   if (s.tuition_amount !== null) parts.push(`${formatTuitionAward(s)} tuition`);
-  if (s.stipend_amount !== null) parts.push(`${formatMoney(s.stipend_amount, s.currency)} stipend (living costs, not counted in net tuition)`);
+  if (s.stipend_amount !== null) parts.push(`${formatStipend(s)} stipend (living costs, not counted in net tuition)`);
   return parts.length ? parts.join(" + ") : "Amount unknown";
 };
 ---

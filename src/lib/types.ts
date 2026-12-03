@@ -10,6 +10,7 @@ export type AwardType =
   | "stipend"
   | "mixed"
   | "unknown";
+export type StipendPeriod = "month" | "year" | "total";
 export type DatePrecision = "day" | "month";
 export type IntakeStatus = "upcoming" | "open" | "closed" | "rolling" | "unknown";
 export type SourceKind = "programme" | "tuition" | "scholarship" | "admission" | "discovery";
@@ -100,6 +101,7 @@ export interface Scholarship {
   tuition_amount: number | null;
   tuition_percent: number | null;
   stipend_amount: number | null;
+  stipend_period: StipendPeriod | null;
   award_period: string | null;
   renewal_conditions: string | null;
   stacking_rules: string | null;

@@ -5,6 +5,7 @@ from adapters import be_uantwerp_high_potential as hpi
 from adapters import be_uantwerp_master_mind as mind
 from adapters import be_uantwerp_tuition as antwerp
 from adapters import be_uclouvain_epl_excellence as epl
+from adapters import be_uclouvain_sinf2m_programme as sinf2m
 from adapters import be_uclouvain_tuition as ucl
 from adapters import be_vub_tuition as vub
 from extract import run_adapter
@@ -13,6 +14,7 @@ from page import to_page
 
 VUB, ANTWERP, MIND, HPI = "be_vub_tuition.txt", "be_uantwerp_tuition.html", "be_uantwerp_master_mind.html", \
     "be_uantwerp_high_potential.html"
+SINF2M = "be_uclouvain_sinf2m_programme.html"
 UCL, EPL, KUL = "be_uclouvain_tuition.html", "be_uclouvain_epl_excellence.html", \
     "be_kuleuven_inspiring_outstanding.html"
 
@@ -60,14 +62,23 @@ def test_high_potential_incentive_keeps_the_reduced_fee_as_text_and_links_no_pro
     assert "eligible_programme_ids" not in got and got["international_eligible"] is True
 
 
-def test_uclouvain_fee_components_stay_apart_and_the_base_is_unverified():
+def test_uclouvain_takes_no_tuition_because_the_page_states_none_for_non_eu_students():
     facts = parse(ucl, UCL)
-    base = facts["tuition_raw"]
-    assert (base.fact.value["tuition_raw"], base.fact.value["tuition_basis"]) == (1194, "per_year")
-    assert base.evidence.academic_year == "2026" and base.evidence.verification_status == "unverified"
+    assert not any(k.startswith("tuition_raw") for k in facts)  # 1,194 is the EU fee, never the non-EU tuition
     fee = facts["other_fees.additional-contribution-for-non-eu-students"].fact.value
     assert fee == {"label": "Additional contribution for non-EU students", "amount": 4175, "currency": "EUR"}
-    assert "unless exempt" in facts["tuition_note"].fact.value
+    note = facts["tuition_note"].fact.value
+    assert "unless exempt" in note and "1,194.00" in note and "4,175" in note
+
+
+def test_uclouvain_programme_page_names_the_record(tmp_path):
+    facts = parse(sinf2m, SINF2M)
+    assert facts["name"].fact.value == "Master [120] in Computer Science"
+    assert (facts["credits"].fact.value, facts["duration_months"].fact.value) == (120, 24)
+    data = make_data_dir(tmp_path, [sinf2m.SOURCE_ID, ucl.SOURCE_ID])
+    crawl_once(data, {sinf2m.SOURCE_ID: html_of(SINF2M), ucl.SOURCE_ID: html_of(UCL)})
+    (record,) = read(data, "programmes")
+    assert record["tuition_raw"] is None and record["other_fees"][0]["amount"] == 4175
 
 
 def test_epl_scholarship_is_a_full_waiver_with_a_gpa_condition_and_no_invented_dates():
@@ -124,10 +135,10 @@ def test_epl_unchanged_and_changed(tmp_path):
     check_unchanged_and_changed(tmp_path, epl, EPL, "(two years)", "(three years)", "award_period")
 
 
-def test_uclouvain_edit_changes_the_extracted_fee():
-    # No programme source names the CS-AI master yet, so the record cannot be merged: check the extraction itself.
-    original = page_of(ucl, UCL)
-    changed = to_page(ucl.SOURCE_ID, original.url, html_of(UCL).replace("1,194.00", "1,200.00"))
-    assert changed.content_hash != original.content_hash
-    fee = {e.evidence.field_path: e for e in run_adapter(ucl, changed, NOW)}["tuition_raw"]
-    assert fee.fact.value["tuition_raw"] == 1200
+def test_uclouvain_contribution_change_is_detected(tmp_path):
+    check_unchanged_and_changed(tmp_path, ucl, UCL, "€4,175", "€4,300", "other_fees",
+                                companions={sinf2m: SINF2M})
+
+
+def test_uclouvain_programme_unchanged_and_changed(tmp_path):
+    check_unchanged_and_changed(tmp_path, sinf2m, SINF2M, "120 credits", "90 credits", "credits")

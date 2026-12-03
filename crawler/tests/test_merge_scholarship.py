@@ -70,3 +70,24 @@ def test_other_attributes_survive_a_deadline_update():
                                                                    currency="NZD")]})
     out = merge_scholarship(IDENTITY, base, {"src-b": [deadline_fact("2027-04", None, "src-b")]})
     assert out.tuition_amount == 5 and out.deadlines[0].precision == "month"
+
+
+def test_deadlines_from_several_sources_union_and_dedupe():
+    first = merge_scholarship(IDENTITY, None, {"src-a": [deadline_fact("2027-04-26", "S2", "src-a")],
+                                               "src-b": [deadline_fact("2027-04-26", "S2", "src-b"),
+                                                         deadline_fact("2026-11-18", "S1", "src-b")]})
+    assert [(d.date, d.intake) for d in first.deadlines] == [("2026-11-18", "S1"), ("2027-04-26", "S2")]
+    assert {(e.source_id, e.field_path) for e in first.evidence} == {
+        ("src-a", "scholarship.deadlines.2027-04-26"), ("src-b", "scholarship.deadlines.2027-04-26"),
+        ("src-b", "scholarship.deadlines.2026-11-18")}
+
+
+def test_one_source_update_keeps_the_other_sources_rows():
+    base = merge_scholarship(IDENTITY, None, {"src-a": [deadline_fact("2027-04-26", "S2", "src-a")],
+                                              "src-b": [deadline_fact("2026-11-18", "S1", "src-b")]})
+    out = merge_scholarship(IDENTITY, base, {"src-a": [deadline_fact("2027-05-03", "S2", "src-a")]})
+    assert [d.date for d in out.deadlines] == ["2026-11-18", "2027-05-03"]
+    shared = merge_scholarship(IDENTITY, None, {"src-a": [deadline_fact("2027-04-26", None, "src-a")],
+                                                "src-b": [deadline_fact("2027-04-26", None, "src-b")]})
+    moved = merge_scholarship(IDENTITY, shared, {"src-a": [deadline_fact("2027-05-03", None, "src-a")]})
+    assert [d.date for d in moved.deadlines] == ["2027-04-26", "2027-05-03"]

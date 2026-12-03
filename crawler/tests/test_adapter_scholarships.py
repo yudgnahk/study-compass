@@ -41,7 +41,7 @@ def award_of(tmp_path, module):
 
 def test_sydney_separates_stipend_from_tuition():
     facts = parse(sydney, CASES[sydney])
-    assert facts["scholarship.stipend_amount"].fact.value == {"stipend_amount": 44293, "currency": "AUD"}
+    assert facts["scholarship.stipend_amount"].fact.value == {"stipend_amount": 44293, "stipend_period": "year", "currency": "AUD"}
     assert facts["scholarship.stipend_amount"].evidence.verification_status == "unverified"  # bare "$"
     assert facts["scholarship.tuition_percent"].fact.value["tuition_percent"] == 100
 
@@ -71,12 +71,14 @@ def test_auckland_record(tmp_path):
     assert award["tuition_percent"] is None  # the page says tuition is paid, not how much
     assert award["award_period"] == "Up to 42 months of full-time study"
     assert award["amount_is_cap"] is True  # "stipend of up to"
+    assert award["stipend_period"] == "year"  # "pa"
 
 
 def test_canterbury_record_has_no_invented_nationality(tmp_path):
     _, award = award_of(tmp_path, canterbury)
     assert (award["stipend_amount"], award["currency"], award["award_type"]) == (32650, "NZD", "mixed")
     assert award["international_eligible"] is None and award["eligible_nationalities"] is None
+    assert award["stipend_period"] is None  # "per 120 points" is not a stated year
     assert award["deadlines"] == []
 
 

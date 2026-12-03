@@ -19,7 +19,8 @@ def extract(page):
         scholarship_fact(page, stipend, stipend + 1, "International", international_eligible=True),
         # A bare "$" means AUD is assumed.
         scholarship_fact(page, amount, amount, money.printed, assumed=money.currency is None,
-                         stipend_amount=money.amount, currency=money.currency or "AUD"),
+                         stipend_amount=money.amount, stipend_period="year",
+                         currency=money.currency or "AUD"),
         scholarship_fact(page, fees, fees, "%", tuition_percent=percent_at(page, fees),
                          award_period="Up to 14 research periods (tuition fee offset)"),
     ]

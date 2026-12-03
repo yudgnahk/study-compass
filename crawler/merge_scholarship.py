@@ -34,15 +34,20 @@ def merge_scholarship(identity: ScholarshipIdentity, existing: Scholarship | Non
     data = existing.model_dump(mode="json") if existing else {}
     data.update(id=identity.id, name=identity.name, university=identity.university, country=identity.country)
     evidence = {(e["source_id"], e["field_path"]): e for e in data.get("evidence", [])}
+    deadlines = {(d["date"], d["intake"]): d for d in data.get("deadlines", [])}
     for source_id, items in sorted(results.items()):
         rows = {(r["date"], r["intake"]): r for item in items for r in item.fact.value.get("deadlines", [])}
-        if rows:  # this source's rows replace its earlier ones, evidence included
+        if rows:  # this source's rows replace its earlier ones; rows other sources vouch for stay
+            own = {k[1][len(DEADLINE_PATH):] for k in evidence if k[0] == source_id and k[1].startswith(DEADLINE_PATH)}
+            shared = {k[1][len(DEADLINE_PATH):] for k in evidence if k[0] != source_id and k[1].startswith(DEADLINE_PATH)}
+            deadlines = {k: v for k, v in deadlines.items() if k[0] not in own - shared}
+            deadlines.update(rows)
             evidence = {k: v for k, v in evidence.items() if not (k[0] == source_id and k[1].startswith(DEADLINE_PATH))}
-            data["deadlines"] = [rows[k] for k in sorted(rows, key=lambda k: (k[0], k[1] or ""))]
         for item in items:
             data.update({k: v for k, v in item.fact.value.items() if k != "deadlines"})
             evidence[(source_id, item.evidence.field_path)] = item.evidence.model_dump(mode="json")
         data["source_ids"] = sorted({*data.get("source_ids", []), source_id})
+    data["deadlines"] = [deadlines[k] for k in sorted(deadlines, key=lambda k: (k[0], k[1] or ""))]
     if not evidence:
         raise ExtractionError("no scholarship facts extracted")
     data["evidence"] = [evidence[k] for k in sorted(evidence, key=lambda k: (k[1], k[0]))]

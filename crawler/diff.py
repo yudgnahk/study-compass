@@ -12,6 +12,7 @@ TRACKED = ("name", "city", "duration_months", "duration_months_min", "duration_m
 TUITION_FIELDS = frozenset(TRACKED[6:])
 RANGE_FIELDS = frozenset({"tuition_range_min", "tuition_range_max"})
 SCHOLARSHIP_TRACKED = ("name", "currency", "award_type", "tuition_amount", "tuition_percent", "stipend_amount",
+                       "stipend_period",
                        "amount_is_cap", "amount_levels", "award_period", "deadlines", "eligible_nationalities",
                        "international_eligible", "eligible_programme_ids", "eligibility_text", "stacking_allowed",
                        "stacking_rules")

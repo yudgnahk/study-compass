@@ -15,7 +15,7 @@ def extract(page):
     deadline = page.index(r"^The deadline for the \d{4}.\d{4} academic year is")
     money = money_at(page, amount)
     return [
-        scholarship_fact(page, amount, amount, money.printed, stipend_amount=money.amount,
+        scholarship_fact(page, amount, amount, money.printed, stipend_amount=money.amount, stipend_period="total",
                          currency=money.currency),
         scholarship_fact(page, once, once, "lifetime",
                          renewal_conditions="Awarded for one academic year only; can be received once in a lifetime"),

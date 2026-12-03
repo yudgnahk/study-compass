@@ -1,5 +1,110 @@
 [
   {
+    "detected_at": "2026-12-03T12:40:08Z",
+    "entity_id": "de-tuda-deutschlandstipendium",
+    "event_type": "award_changed",
+    "field": "stipend_period",
+    "id": "edc8a50d852b1e2d",
+    "new_value": "month",
+    "old_value": null,
+    "source_id": "src-de-tuda-deutschlandstipendium-faq",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T12:40:08Z",
+    "entity_id": "be-uantwerp-master-mind",
+    "event_type": "award_changed",
+    "field": "stipend_period",
+    "id": "ecbe7166d6d98d8e",
+    "new_value": "total",
+    "old_value": null,
+    "source_id": "src-be-uantwerp-master-mind",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T12:40:08Z",
+    "entity_id": "it-polimi-merit-scholarship",
+    "event_type": "award_changed",
+    "field": "stipend_period",
+    "id": "e8155b62ab5fe7f6",
+    "new_value": "year",
+    "old_value": null,
+    "source_id": "src-it-polimi-merit-scholarships",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T12:40:08Z",
+    "entity_id": "nl-nl-scholarship",
+    "event_type": "award_changed",
+    "field": "stipend_period",
+    "id": "ca4d4f4a6eebe0f3",
+    "new_value": "total",
+    "old_value": null,
+    "source_id": "src-nl-rug-nl-scholarship",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T12:40:08Z",
+    "entity_id": "nz-auckland-doctoral-scholarship",
+    "event_type": "award_changed",
+    "field": "stipend_period",
+    "id": "c02a674ad411846d",
+    "new_value": "year",
+    "old_value": null,
+    "source_id": "src-nz-auckland-doctoral-scholarship-intl",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T12:40:08Z",
+    "entity_id": "ie-galway-master-cs-ai-2027",
+    "event_type": "tuition_changed",
+    "field": "other_fees",
+    "id": "bee9ceda51620cbf",
+    "new_value": [
+      {
+        "amount": 150,
+        "currency": "EUR",
+        "label": "Student levy"
+      }
+    ],
+    "old_value": [],
+    "source_id": "src-ie-galway-cs-ai-programme",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T12:40:08Z",
+    "entity_id": "au-sydney-rtp-international",
+    "event_type": "award_changed",
+    "field": "stipend_period",
+    "id": "972e952121c43f07",
+    "new_value": "year",
+    "old_value": null,
+    "source_id": "src-au-sydney-rtp-international",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-03T12:40:08Z",
+    "entity_id": "ie-galway-master-cs-ai-2027",
+    "event_type": "tuition_changed",
+    "field": "tuition_raw",
+    "id": "5c6372a95340c756",
+    "new_value": 29300,
+    "old_value": 29450,
+    "source_id": "src-ie-galway-cs-ai-programme",
+    "verification_status": "verified"
+  },
+  {
+    "detected_at": "2026-12-03T12:40:08Z",
+    "entity_id": "be-uclouvain-master-cs-ai-2027",
+    "event_type": "new_programme",
+    "field": "programme",
+    "id": "27f5c968dbd3f8f0",
+    "new_value": "Master [120] in Computer Science",
+    "old_value": null,
+    "source_id": "src-be-uclouvain-sinf2m-programme",
+    "verification_status": "unverified"
+  },
+  {
     "detected_at": "2026-12-03T12:31:47Z",
     "entity_id": "nl-rug-master-ai-2027",
     "event_type": "new_programme",

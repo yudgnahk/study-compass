@@ -55,6 +55,7 @@ def test_nl_scholarship_is_one_record_fed_by_two_sources(tmp_path):
     (award,) = read(data, "scholarships")
     assert award["source_ids"] == sorted([rug.SOURCE_ID, studyinnl.SOURCE_ID])
     assert (award["stipend_amount"], award["currency"], award["award_type"]) == (5000, "EUR", "stipend")
+    assert award["stipend_period"] == "total"  # received once, in the first year
     assert award["international_eligible"] is True
     assert [d["date"] for d in award["deadlines"]] == ["2027-02-01"]
     assert award["eligible_programme_ids"] == []  # neither page names a programme

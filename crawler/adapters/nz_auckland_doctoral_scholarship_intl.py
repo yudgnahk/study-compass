@@ -20,7 +20,7 @@ def extract(page):
         scholarship_fact(page, award, award, "plus tuition", award_type="mixed"),
         # A bare "$" means NZD is assumed; the page says the stipend is "up to" this amount.
         scholarship_fact(page, award, award, money.printed, assumed=money.currency is None,
-                         stipend_amount=money.amount, currency=money.currency or "NZD", amount_is_cap=True,
+                         stipend_amount=money.amount, stipend_period="year", currency=money.currency or "NZD", amount_is_cap=True,
                          award_period="Up to 42 months of full-time study"),
         scholarship_fact(page, eligible, eligible, "doctoral programme", eligible_programme_ids=[PROGRAMME_ID],
                          eligibility_text="Any student offered a place in a doctoral programme is considered"),

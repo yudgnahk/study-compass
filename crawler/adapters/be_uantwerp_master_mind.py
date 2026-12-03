@@ -23,7 +23,7 @@ def extract(page):
     return [
         name_fact(page, programme, PROGRAMME, academic_year_of(page.lines[list_head])),
         scholarship_fact(page, programme - 3, programme + 3, "Artificial", eligible_programme_ids=[IDENTITY.id]),
-        scholarship_fact(page, grant, grant + 1, money.printed, stipend_amount=money.amount, currency="EUR",
+        scholarship_fact(page, grant, grant + 1, money.printed, stipend_amount=money.amount, stipend_period="total", currency="EUR",
                          award_type="mixed", amount_levels=["master"],
                          award_period="One-time grant; non-EEA students also pay only the EEA tuition rate "
                                       "(EUR 1,181.40 for 60 credits in 2026-27) for the duration of studies"),

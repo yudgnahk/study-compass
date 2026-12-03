@@ -25,6 +25,9 @@ DURATION_RANGE_RE = re.compile(
 YEAR_RE = re.compile(r"\b(20\d{2})\b")
 
 
+DOT_THOUSANDS_RE = re.compile(r"\d{1,3}(?:\.\d{3})+(?:,\d{2})?(?![\d.,])")
+
+
 @dataclass(frozen=True)
 class Money:
     amount: float
@@ -33,11 +36,14 @@ class Money:
 
 
 def parse_money(text: str) -> Money | None:
-    """First amount in `text`; thousands use commas, decimals use a dot."""
+    """First amount in `text`; thousands use commas, decimals a dot. Next to a currency, '€ 26.479' is dot-thousands."""
     m = MONEY_RE.search(text)
     if not m:
         return None
     currency = (m["code"] or "").upper() or SYMBOLS.get(m["sym"] or "") or ("EUR" if m["post"] else None)
+    dotted = DOT_THOUSANDS_RE.match(text, m.start("num")) if (m["code"] or m["sym"] or m["post"]) else None
+    if dotted:
+        return Money(float(dotted[0].replace(".", "").replace(",", ".")), currency, dotted[0])
     return Money(float(m["num"].replace(",", "")), currency, m["num"])
 
 

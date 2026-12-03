@@ -24,7 +24,7 @@ def extract(page):
     return [
         scholarship_fact(page, benefits, benefits, "allowance", award_type="mixed", currency="EUR",
                          stipend_amount=float(allowance[1].replace(",", "")), amount_is_cap=True,
-                         amount_levels=["master"],
+                         stipend_period="year", amount_levels=["master"],
                          award_period="Full tuition-fee waiver for all awards; some add a gross allowance of up "
                                       "to EUR 10,000 a year; students pay an administrative fee of about EUR 170"),
         scholarship_fact(page, who, who + 4, "international", international_eligible=True,
