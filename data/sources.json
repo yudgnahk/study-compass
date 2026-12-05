@@ -8,9 +8,9 @@
     "fetch_mode": "http",
     "id": "src-au-adelaide-maiml-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "au-adelaide-master-aiml-2027"
     ],
@@ -26,9 +26,9 @@
     "fetch_mode": "http",
     "id": "src-au-adelaide-research-scholarships",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "au-adelaide-aurs-rtps",
       "au-adelaide-phd-general-2027"
@@ -45,9 +45,9 @@
     "fetch_mode": "http",
     "id": "src-au-anu-mmlcv-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "au-anu-master-mlcv-2027"
     ],
@@ -63,9 +63,9 @@
     "fetch_mode": "http",
     "id": "src-au-sydney-rtp-international",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "au-sydney-phd-general-2027",
       "au-sydney-rtp-international"
@@ -82,9 +82,9 @@
     "fetch_mode": "http",
     "id": "src-au-unsw-mit-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "au-unsw-master-it-2026"
     ],
@@ -100,9 +100,9 @@
     "fetch_mode": "browser",
     "id": "src-au-uq-mds-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "au-uq-master-ds-2027"
     ],
@@ -118,9 +118,9 @@
     "fetch_mode": "http",
     "id": "src-be-kuleuven-inspiring-outstanding-2027-28",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": "Thu, 15 Oct 2026 08:37:41 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "be-kuleuven-inspiring-outstanding-scholarship"
     ],
@@ -136,9 +136,9 @@
     "fetch_mode": "http",
     "id": "src-be-kuleuven-mai-application",
     "kind": "admission",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": "Wed, 04 Nov 2026 14:02:58 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "be-kuleuven-master-ai-2027"
     ],
@@ -154,9 +154,9 @@
     "fetch_mode": "http",
     "id": "src-be-kuleuven-mai-fee-waiver",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": "Thu, 26 Nov 2026 11:02:45 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "be-kuleuven-mai-fee-waiver",
       "be-kuleuven-master-ai-2027"
@@ -173,9 +173,9 @@
     "fetch_mode": "http",
     "id": "src-be-uantwerp-high-potential-incentives",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "be-uantwerp-high-potential-incentive",
       "be-uantwerp-master-ds-ai-2027"
@@ -192,9 +192,9 @@
     "fetch_mode": "http",
     "id": "src-be-uantwerp-master-mind",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "be-uantwerp-master-mind",
       "be-uantwerp-master-ds-ai-2027"
@@ -211,9 +211,9 @@
     "fetch_mode": "http",
     "id": "src-be-uantwerp-tuition-2027-28",
     "kind": "tuition",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "be-uantwerp-master-ds-ai-2027"
     ],
@@ -223,15 +223,15 @@
   {
     "adapter_hash": "df16d61dce3e938b",
     "browser_ua": "honest",
-    "content_hash": "a2e995a4d4854127448410bc318fddf3764e1f6683bbcefaee9bc1a17569091f",
+    "content_hash": "2f933137a909bebbd844feb4952ca5e046af2578e7957ae96489faa8c5dc64de",
     "error": null,
     "etag": null,
     "fetch_mode": "http",
     "id": "src-be-uclouvain-epl-excellence-scholarships",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "be-uclouvain-epl-excellence-scholarship",
       "be-uclouvain-master-cs-ai-2027"
@@ -248,9 +248,9 @@
     "fetch_mode": "http",
     "id": "src-be-uclouvain-sinf2m-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "be-uclouvain-master-cs-ai-2027"
     ],
@@ -266,9 +266,9 @@
     "fetch_mode": "http",
     "id": "src-be-uclouvain-tuition-fee-amount",
     "kind": "tuition",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "be-uclouvain-master-cs-ai-2027"
     ],
@@ -284,9 +284,9 @@
     "fetch_mode": "http",
     "id": "src-be-vub-tuition-non-eer-2027-28",
     "kind": "tuition",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": "Tue, 20 Oct 2026 12:35:04 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "be-vub-master-cs-2027"
     ],
@@ -302,9 +302,9 @@
     "fetch_mode": "http",
     "id": "src-de-kit-informatics-int-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "de-kit-master-informatics-int-2027"
     ],
@@ -320,9 +320,9 @@
     "fetch_mode": "http",
     "id": "src-de-kit-tuition-international",
     "kind": "tuition",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "de-kit-master-informatics-int-2027"
     ],
@@ -338,9 +338,9 @@
     "fetch_mode": "http",
     "id": "src-de-mannheim-application-deadlines",
     "kind": "admission",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "de-mannheim-master-ds-2027"
     ],
@@ -356,9 +356,9 @@
     "fetch_mode": "http",
     "id": "src-de-mannheim-mmds-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "de-mannheim-master-ds-2027"
     ],
@@ -374,9 +374,9 @@
     "fetch_mode": "http",
     "id": "src-de-mannheim-tuition-international",
     "kind": "tuition",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "de-mannheim-master-ds-2027"
     ],
@@ -392,9 +392,9 @@
     "fetch_mode": "browser",
     "id": "src-de-saarland-dsai-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "de-saarland-master-dsai-2027"
     ],
@@ -410,9 +410,9 @@
     "fetch_mode": "browser",
     "id": "src-de-saarland-fees",
     "kind": "tuition",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "de-saarland-master-dsai-2027"
     ],
@@ -428,9 +428,9 @@
     "fetch_mode": "http",
     "id": "src-de-tuda-aiml-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "de-tuda-master-aiml-2027"
     ],
@@ -446,9 +446,9 @@
     "fetch_mode": "http",
     "id": "src-de-tuda-deutschlandstipendium-faq",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "de-tuda-deutschlandstipendium"
     ],
@@ -464,9 +464,9 @@
     "fetch_mode": "http",
     "id": "src-de-tuda-master-deadlines",
     "kind": "admission",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "de-tuda-master-aiml-2027"
     ],
@@ -482,9 +482,9 @@
     "fetch_mode": "http",
     "id": "src-de-tuda-student-costs",
     "kind": "tuition",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "de-tuda-master-aiml-2027"
     ],
@@ -500,9 +500,9 @@
     "fetch_mode": "http",
     "id": "src-de-tuebingen-ml-admission",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "de-tuebingen-master-ml-2027"
     ],
@@ -518,9 +518,9 @@
     "fetch_mode": "http",
     "id": "src-de-tuebingen-ml-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "de-tuebingen-master-ml-2027"
     ],
@@ -536,9 +536,9 @@
     "fetch_mode": "http",
     "id": "src-de-tum-informatics-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "de-tum-master-informatics-2027"
     ],
@@ -554,9 +554,9 @@
     "fetch_mode": "http",
     "id": "src-de-tum-rci-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "de-tum-master-rci-2027"
     ],
@@ -586,13 +586,13 @@
     "browser_ua": "honest",
     "content_hash": "022246adf842aefaafae696f594e0c5de7876cb210d9d43c34ad431a816d5e0a",
     "error": null,
-    "etag": "W/\"1796378135\"",
+    "etag": "W/\"1796395646\"",
     "fetch_mode": "http",
     "id": "src-fi-aalto-doctoral-how-to-apply",
     "kind": "admission",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 09:55:35 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Fri, 04 Dec 2026 14:47:26 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "fi-aalto-phd-general-2027"
     ],
@@ -602,15 +602,15 @@
   {
     "adapter_hash": "1098631eede0c470",
     "browser_ua": "honest",
-    "content_hash": "eaa03eeec7545cee5541071bffc0d66dbdfb311e028874e1666b9041d863d18f",
+    "content_hash": "93b1d093384ae5f4ff0aeb3e1b25e1a8b57701f02d4414e99e39ec9f5852e28a",
     "error": null,
-    "etag": "\"1796387698-gzip\"",
+    "etag": "\"1796454032-gzip\"",
     "fetch_mode": "http",
     "id": "src-ie-dcu-msc-computing-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 12:34:58 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Sat, 05 Dec 2026 07:00:32 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "ie-dcu-master-computing-ai-2027"
     ],
@@ -626,9 +626,9 @@
     "fetch_mode": "http",
     "id": "src-ie-galway-cs-ai-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "ie-galway-master-cs-ai-2027"
     ],
@@ -644,9 +644,9 @@
     "fetch_mode": "http",
     "id": "src-ie-galway-pg-fees-2027-28",
     "kind": "tuition",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "ie-galway-master-cs-ai-2027"
     ],
@@ -662,9 +662,9 @@
     "fetch_mode": "http",
     "id": "src-ie-hea-goi-ies",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "ie-goi-ies"
     ],
@@ -674,15 +674,15 @@
   {
     "adapter_hash": "4d4e3cbc20c9c3fb",
     "browser_ua": "default",
-    "content_hash": "d933839c85372198e2597b7e349ddf5a2c314c5cc4e35ef0145e4dfc7835d83e",
+    "content_hash": "35e3979880ec27147c1e79830db91f49e928da2fda1bf39b1c90a8cee713a959",
     "error": null,
     "etag": null,
     "fetch_mode": "browser",
     "id": "src-ie-tcd-cs-intelligent-systems-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "ie-tcd-master-cs-intelligent-systems-2027"
     ],
@@ -698,9 +698,9 @@
     "fetch_mode": "http",
     "id": "src-ie-ucc-business-analytics-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": "Fri, 27 Nov 2026 18:06:31 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "ie-ucc-master-business-analytics-2027"
     ],
@@ -716,9 +716,9 @@
     "fetch_mode": "http",
     "id": "src-ie-ucc-computing-science-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": "Fri, 27 Nov 2026 18:06:30 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "ie-ucc-master-cs-2027"
     ],
@@ -734,9 +734,9 @@
     "fetch_mode": "http",
     "id": "src-ie-ucc-ds-ai-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": "Fri, 04 Dec 2026 11:04:24 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "ie-ucc-master-ds-ai-2027"
     ],
@@ -752,9 +752,9 @@
     "fetch_mode": "http",
     "id": "src-ie-ucd-advanced-ai-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "ie-ucd-master-adv-ai-2027"
     ],
@@ -770,9 +770,9 @@
     "fetch_mode": "http",
     "id": "src-ie-ucd-business-analytics-ai-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "ie-ucd-master-ba-ai-2027"
     ],
@@ -784,13 +784,13 @@
     "browser_ua": "honest",
     "content_hash": "b11b6d8c1bd7251b791d6e009fba12ce5034cfda7e262835f6e82c81a6e7c512",
     "error": null,
-    "etag": "\"1796390972\"",
+    "etag": "\"1796398655\"",
     "fetch_mode": "http",
     "id": "src-ie-ul-pg-taught-fees-2026-27",
     "kind": "tuition",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 13:29:32 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Fri, 04 Dec 2026 15:37:35 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "ie-ul-master-finance-2026"
     ],
@@ -802,13 +802,13 @@
     "browser_ua": "honest",
     "content_hash": "371cff089ca4491f039f2fdf50bacf890a6549f96569909faa272f5a6552e45e",
     "error": null,
-    "etag": "\"76cc-661cd44df7ee5\"",
+    "etag": "\"fa59d7ec63f5f6253d0862d648084bff\"",
     "fetch_mode": "http",
     "id": "src-it-lazio-disco-borsa-fuori-sede",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 11:35:11 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Sat, 05 Dec 2026 07:59:39 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "it-lazio-disco-borsa-di-studio"
     ],
@@ -820,13 +820,13 @@
     "browser_ua": "honest",
     "content_hash": "32b83ba8881f0bfd4c03310e962b01f8978fd2ef7334c4f9c5aeb31b5e6c7a76",
     "error": null,
-    "etag": "\"7474-661cd7350a1dd\"",
+    "etag": "\"7475-661de0d25da16\"",
     "fetch_mode": "http",
     "id": "src-it-lazio-disco-international-faq",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 11:48:11 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Sat, 05 Dec 2026 07:36:31 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "it-lazio-disco-borsa-di-studio"
     ],
@@ -838,13 +838,13 @@
     "browser_ua": "honest",
     "content_hash": "1d9279b6f690b0023a508cf578662f3d3dde3ecedb0c6b5528c7c5282370c2af",
     "error": null,
-    "etag": "\"6054-661cd64508687\"",
+    "etag": "\"6063-661dd892c376b\"",
     "fetch_mode": "http",
     "id": "src-it-pisa-aide-call-international",
     "kind": "admission",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 11:43:59 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Sat, 05 Dec 2026 06:59:37 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "it-pisa-master-aide-2027"
     ],
@@ -860,9 +860,9 @@
     "fetch_mode": "http",
     "id": "src-it-pisa-aide-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "it-pisa-master-aide-2027"
     ],
@@ -878,9 +878,9 @@
     "fetch_mode": "http",
     "id": "src-it-pisa-tuition-fees",
     "kind": "tuition",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "it-pisa-master-aide-2027"
     ],
@@ -896,9 +896,9 @@
     "fetch_mode": "http",
     "id": "src-it-polimi-lm-deadlines",
     "kind": "admission",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "it-polimi-master-general-2027"
     ],
@@ -914,9 +914,9 @@
     "fetch_mode": "http",
     "id": "src-it-polimi-lm-fees",
     "kind": "tuition",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "it-polimi-master-general-2027"
     ],
@@ -932,9 +932,9 @@
     "fetch_mode": "http",
     "id": "src-it-polimi-merit-scholarships",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "it-polimi-merit-scholarship",
       "it-polimi-master-general-2027"
@@ -951,9 +951,9 @@
     "fetch_mode": "http",
     "id": "src-it-unibo-ai-how-to-enrol",
     "kind": "admission",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "it-unibo-master-ai-2027"
     ],
@@ -969,9 +969,9 @@
     "fetch_mode": "http",
     "id": "src-it-unibo-tuition-fees",
     "kind": "tuition",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "it-unibo-master-ai-2027"
     ],
@@ -987,9 +987,9 @@
     "fetch_mode": "http",
     "id": "src-nl-radboud-hcis-admission",
     "kind": "admission",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 10:37:42 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Fri, 04 Dec 2026 14:59:08 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nl-radboud-master-ai-hcis-2027"
     ],
@@ -1005,9 +1005,9 @@
     "fetch_mode": "http",
     "id": "src-nl-radboud-hcis-tuition",
     "kind": "tuition",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 13:29:49 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Fri, 04 Dec 2026 16:51:09 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nl-radboud-master-ai-hcis-2027"
     ],
@@ -1042,9 +1042,9 @@
     "fetch_mode": "http",
     "id": "src-nl-radboud-scholarships",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 10:30:25 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Fri, 04 Dec 2026 13:51:08 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nl-radboud-scholarship-programme"
     ],
@@ -1060,9 +1060,9 @@
     "fetch_mode": "http",
     "id": "src-nl-rug-ai-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": "Fri, 04 Dec 2026 13:29:47 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nl-rug-master-ai-2027"
     ],
@@ -1074,13 +1074,13 @@
     "browser_ua": "honest",
     "content_hash": "066026cac5916bc72f85a07cbc1be97d89c5fc57b2ebd5ea4be0f638de97ca5c",
     "error": null,
-    "etag": "W/\"2370|5215|5218|14409977|23567669|25912052|25912053|25941756|26694231|26694234|26694237|26694407@guest\"",
+    "etag": "W/\"2370|5215|5218|14409977|23567669|25912052|25912053|25941756|27044343|27048531|27048532|27048566@guest\"",
     "fetch_mode": "http",
     "id": "src-nl-rug-cs-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 13:29:49 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Sat, 05 Dec 2026 07:59:52 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nl-rug-master-cs-2027"
     ],
@@ -1096,9 +1096,9 @@
     "fetch_mode": "http",
     "id": "src-nl-rug-nl-scholarship",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": "Fri, 04 Dec 2026 13:29:51 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nl-nl-scholarship"
     ],
@@ -1110,13 +1110,13 @@
     "browser_ua": "honest",
     "content_hash": "8365ebd0a24ddf9c955f028fea601324a3b5856c8742e4fd7d1c8adabd90ae35",
     "error": null,
-    "etag": "\"1796364069\"",
+    "etag": "\"1796451113\"",
     "fetch_mode": "http",
     "id": "src-nl-studyinnl-nl-scholarship",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 06:01:09 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Sat, 05 Dec 2026 06:11:53 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nl-nl-scholarship"
     ],
@@ -1132,9 +1132,9 @@
     "fetch_mode": "http",
     "id": "src-nl-tudelft-cs-msc-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nl-tudelft-master-cs-2027"
     ],
@@ -1168,9 +1168,9 @@
     "fetch_mode": "http",
     "id": "src-nl-tudelft-msc-tuition-fees",
     "kind": "tuition",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nl-tudelft-master-cs-2027"
     ],
@@ -1186,9 +1186,9 @@
     "fetch_mode": "http",
     "id": "src-nl-tudelft-phd-fees-funding",
     "kind": "tuition",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nl-tudelft-phd-general-2027"
     ],
@@ -1218,13 +1218,13 @@
     "browser_ua": "honest",
     "content_hash": "9c35ace9affe61977bcbd00ae81784ba94a6a7f36197b50d3f5d123b129778cc",
     "error": null,
-    "etag": "\"1796384055-gzip\"",
+    "etag": "\"1796402581-gzip\"",
     "fetch_mode": "http",
     "id": "src-nl-uu-ai-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 11:34:15 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Fri, 04 Dec 2026 16:43:01 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nl-uu-master-ai-2027"
     ],
@@ -1240,9 +1240,9 @@
     "fetch_mode": "http",
     "id": "src-nl-uva-amsterdam-merit-scholarship",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nl-uva-amsterdam-merit-scholarship",
       "nl-uva-master-ai-2027"
@@ -1259,9 +1259,9 @@
     "fetch_mode": "http",
     "id": "src-nl-vu-incoming-master-scholarships",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nl-vu-fellowship-programme",
       "nl-vu-master-ai-2027"
@@ -1274,13 +1274,13 @@
     "browser_ua": "honest",
     "content_hash": "3659c7bc429c2b839762f0b7e51659841d220028a72b79e5963a8bc637d2a16a",
     "error": null,
-    "etag": "W/\"31d50-661cedf5526ac-gzip\"",
+    "etag": "\"31d50-661ddc80883af-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-auckland-doctoral-fees",
     "kind": "tuition",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 13:29:58 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Sat, 05 Dec 2026 07:17:11 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-auckland-phd-general-2027"
     ],
@@ -1292,13 +1292,13 @@
     "browser_ua": "honest",
     "content_hash": "0fc1643cc4f8a181d8e696aaf8f1844bb57d9c1cbfce3efcd345e7b7323dae3f",
     "error": null,
-    "etag": "\"33004-661ceaa453a6b-gzip\"",
+    "etag": "\"33004-661dde9feb083-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-auckland-doctoral-scholarship-intl",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 13:15:08 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Sat, 05 Dec 2026 07:26:41 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-auckland-doctoral-scholarship",
       "nz-auckland-phd-general-2027"
@@ -1311,13 +1311,13 @@
     "browser_ua": "honest",
     "content_hash": "441144453da6b491a3b7c391302cc74956df27ef6b9fd7954d7f99fe38081335",
     "error": null,
-    "etag": "\"320f4-661ce86ee4ea7-gzip\"",
+    "etag": "\"320f4-661dde00d743f-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-auckland-ises-scholarship",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 13:05:15 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Sat, 05 Dec 2026 07:23:54 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-auckland-international-student-excellence-scholarship"
     ],
@@ -1329,13 +1329,13 @@
     "browser_ua": "honest",
     "content_hash": "7b6e2dde18a685c478504c4bf84d22538476d956fd4fea68522f8e8d9dcce73f",
     "error": null,
-    "etag": "\"39abd-661cecb259e50-gzip\"",
+    "etag": "\"39abd-661dd8d55b2db-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-auckland-mai-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 13:24:19 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Sat, 05 Dec 2026 07:00:47 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-auckland-master-ai-2027"
     ],
@@ -1347,13 +1347,13 @@
     "browser_ua": "honest",
     "content_hash": "842250b839c452c3f723d30b33d9acc23e8b3cad25f556f47aeeddfb49456224",
     "error": null,
-    "etag": "\"423f6-661ceaae9a0c7-gzip\"",
+    "etag": "\"423f6-661ddbedb04a5-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-auckland-mbusan-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 13:15:18 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Sat, 05 Dec 2026 07:14:37 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-auckland-master-ba-2027"
     ],
@@ -1365,13 +1365,13 @@
     "browser_ua": "honest",
     "content_hash": "19c23813e4e2dc50e6be0194f75fcc2b564077a47fe16998a2d7bb683bae3d3c",
     "error": null,
-    "etag": "\"3aab3-661ce77bf26f9-gzip\"",
+    "etag": "\"3aab3-661ddd649471a-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-auckland-mds-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 13:01:00 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Sat, 05 Dec 2026 07:21:11 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-auckland-master-ds-2027"
     ],
@@ -1383,13 +1383,13 @@
     "browser_ua": "honest",
     "content_hash": "578ed6cfebb1da9fdcb7b7130e3d952cdb383acac243d9c18c1a335b66d2a06d",
     "error": null,
-    "etag": "W/\"3184c-661cedfaa018c-gzip\"",
+    "etag": "\"3184c-661ddec91f966-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-auckland-pg-international-fees",
     "kind": "tuition",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 13:30:03 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Sat, 05 Dec 2026 07:27:24 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-auckland-master-ai-2027"
     ],
@@ -1401,13 +1401,13 @@
     "browser_ua": "honest",
     "content_hash": "766408212d11b819289970f39f905dfe419c87037537e09ef0e9bc9a66ccc64e",
     "error": null,
-    "etag": "W/\"482a1-661cedf62e9b5-gzip\"",
+    "etag": "W/\"482a1-661de613021cd-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-canterbury-applied-finance-economics-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 13:29:59 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Sat, 05 Dec 2026 08:00:01 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-canterbury-master-applied-finance-economics-2027"
     ],
@@ -1423,9 +1423,9 @@
     "fetch_mode": "http",
     "id": "src-nz-canterbury-business-deans-award-regs",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": "Thu, 03 Apr 2025 21:14:32 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-canterbury-business-deans-award"
     ],
@@ -1437,13 +1437,13 @@
     "browser_ua": "honest",
     "content_hash": "0996051d9d3cfa9b84f1bd863b8e504b1ec85ce84ae1f2b0d43170dd37ef2714",
     "error": null,
-    "etag": "W/\"42b97-661c8c6b72e3a-gzip\"",
+    "etag": "W/\"42b97-661de616ac194-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-canterbury-business-from-vietnam",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 06:13:35 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Sat, 05 Dec 2026 08:00:05 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-canterbury-business-deans-award",
       "nz-canterbury-sea-high-achievers"
@@ -1456,13 +1456,13 @@
     "browser_ua": "honest",
     "content_hash": "e4587f0199197f32c8ac7518dd21548b165db43102955369165fbba95e6ea685",
     "error": null,
-    "etag": "\"3c21c-661ce81187a38-gzip\"",
+    "etag": "\"3c21c-661de585d9b8b-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-canterbury-business-management-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 13:03:37 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Sat, 05 Dec 2026 07:57:33 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-canterbury-master-business-management-2027"
     ],
@@ -1474,13 +1474,13 @@
     "browser_ua": "honest",
     "content_hash": "daa481cba815a76112c888c77f7fa1f257c6c879868f3ccb408ce06b97a3f412",
     "error": null,
-    "etag": "W/\"3bbb5-661cedfe1d66a-gzip\"",
+    "etag": "W/\"3bbb5-661de61d1ad2c-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-canterbury-commerce-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 13:30:07 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Sat, 05 Dec 2026 08:00:12 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-canterbury-master-commerce-2027"
     ],
@@ -1492,13 +1492,13 @@
     "browser_ua": "honest",
     "content_hash": "c5ca3a310d9efa91a4bef45754b91e497c51afe88c2ab034b48d9401d89ef987",
     "error": null,
-    "etag": "\"41f9e-661cb1e2eeff8-gzip\"",
+    "etag": "W/\"41f9e-661de620918a4-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-canterbury-doctoral-scholarships",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 09:01:12 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Sat, 05 Dec 2026 08:00:15 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-canterbury-doctoral-scholarship",
       "nz-canterbury-phd-general-2027"
@@ -1511,13 +1511,13 @@
     "browser_ua": "honest",
     "content_hash": "0fe51483addcdec35c32d85efd2a39793fae854ea12ebf0b852d66b37b1206f1",
     "error": null,
-    "etag": "W/\"3cd93-661cee037c2dd-gzip\"",
+    "etag": "W/\"3cd93-661de018309ed-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-canterbury-financial-analysis-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 13:30:13 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Sat, 05 Dec 2026 07:33:16 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-canterbury-master-financial-analysis-2027"
     ],
@@ -1529,13 +1529,13 @@
     "browser_ua": "honest",
     "content_hash": "3b5d5c7507c2df2d7543cd3ab119f8e38d1b73c7a641d2239d6875bc77f50dac",
     "error": null,
-    "etag": "W/\"3ea5d-661cee06b524b-gzip\"",
+    "etag": "W/\"3ea5d-661dd8f9ebc9f-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-canterbury-intl-equity-scholarships",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 13:30:16 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Sat, 05 Dec 2026 07:01:25 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-canterbury-sea-high-achievers"
     ],
@@ -1547,13 +1547,13 @@
     "browser_ua": "honest",
     "content_hash": "f44de96274e1c0a7679e6c984567cb5a4831fa1e83cfa5aa56c8338392b1002b",
     "error": null,
-    "etag": "\"3cc81-661cac9e8717a-gzip\"",
+    "etag": "\"3c75b-661dd0af8d2a8-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-canterbury-mai-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 08:37:39 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Sat, 05 Dec 2026 06:24:20 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-canterbury-master-ai-2027"
     ],
@@ -1565,13 +1565,13 @@
     "browser_ua": "honest",
     "content_hash": "fd521c8d712e94a0391155a5aac67986da13450c9e148000f2b7c04da5287ef5",
     "error": null,
-    "etag": "\"3b3d4-661ce803a8c65-gzip\"",
+    "etag": "\"3b3d4-661dd278579c6-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-canterbury-marketing-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 13:03:22 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Sat, 05 Dec 2026 06:32:18 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-canterbury-master-marketing-2027"
     ],
@@ -1583,13 +1583,13 @@
     "browser_ua": "honest",
     "content_hash": "140931c5588412ee49ce33bf62b5ebccd318934dc8c18291fbe058d9734bc923",
     "error": null,
-    "etag": "W/\"6c66e-661ccb0db3611-gzip\"",
+    "etag": "W/\"6c66e-661de62ed5631-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-canterbury-pg-intl-fee-estimates",
     "kind": "tuition",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 10:53:48 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Sat, 05 Dec 2026 08:00:30 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-canterbury-master-ai-2027",
       "nz-canterbury-master-applied-finance-economics-2027",
@@ -1606,13 +1606,13 @@
     "browser_ua": "honest",
     "content_hash": "f68f4d9bfcd95d952633ccc5371c5dd6ff8371afd49c1cde580b51b273548f4c",
     "error": null,
-    "etag": "W/\"3c89f-661cee10b30bb-gzip\"",
+    "etag": "W/\"3c89f-661de63238159-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-canterbury-phd-intl-fees",
     "kind": "tuition",
-    "last_checked_at": "2026-12-04T13:29:02Z",
-    "last_modified": "Fri, 04 Dec 2026 13:30:27 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
+    "last_modified": "Sat, 05 Dec 2026 08:00:34 GMT",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-canterbury-phd-general-2027"
     ],
@@ -1628,9 +1628,9 @@
     "fetch_mode": "http",
     "id": "src-nz-canterbury-sea-high-achievers-regs",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": "Wed, 03 Jun 2026 23:52:03 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-canterbury-sea-high-achievers"
     ],
@@ -1646,9 +1646,9 @@
     "fetch_mode": "http",
     "id": "src-nz-manaaki-eligibility-criteria",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": "Fri, 27 Nov 2026 03:20:18 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-manaaki-scholarship"
     ],
@@ -1664,9 +1664,9 @@
     "fetch_mode": "http",
     "id": "src-nz-manaaki-eligible-countries",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": "Fri, 27 Nov 2026 03:20:18 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-manaaki-scholarship"
     ],
@@ -1682,9 +1682,9 @@
     "fetch_mode": "http",
     "id": "src-nz-manaaki-scholar-benefits",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": "Fri, 27 Nov 2026 03:20:18 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-manaaki-scholarship"
     ],
@@ -1700,9 +1700,9 @@
     "fetch_mode": "http",
     "id": "src-nz-manaaki-selection",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": "Fri, 27 Nov 2026 03:20:18 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-manaaki-scholarship"
     ],
@@ -1718,9 +1718,9 @@
     "fetch_mode": "http",
     "id": "src-nz-manaaki-tertiary-dates",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": "Fri, 27 Nov 2026 03:20:18 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-manaaki-scholarship"
     ],
@@ -1736,9 +1736,9 @@
     "fetch_mode": "http",
     "id": "src-nz-massey-admission-due-dates",
     "kind": "admission",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-massey-master-finance-2027",
       "nz-massey-master-management-2027"
@@ -1755,9 +1755,9 @@
     "fetch_mode": "http",
     "id": "src-nz-massey-intl-tuition-fees",
     "kind": "tuition",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-massey-master-finance-2027",
       "nz-massey-master-management-2027"
@@ -1770,13 +1770,13 @@
     "browser_ua": "honest",
     "content_hash": "b74bc852e67fdebb80d0cc934c1afaf12d17bdc095b8f4feb36ade9e7215705a",
     "error": null,
-    "etag": "W/\"75e8b0524da87c74a49e8a6f71a096bb\"",
+    "etag": "W/\"a51ebb66ec456a284a6cca5498ae5f47\"",
     "fetch_mode": "http",
     "id": "src-nz-massey-mfin-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-massey-master-finance-2027"
     ],
@@ -1788,13 +1788,13 @@
     "browser_ua": "honest",
     "content_hash": "a4ef3cac2af3f2efc4ae1db504158035dc5d0ab7d690ab812207e66bf1c65c78",
     "error": null,
-    "etag": "W/\"44ae8dd98f605e21bbc50225a54e9629\"",
+    "etag": "W/\"0e516691d24ec09d776850422607c1e1\"",
     "fetch_mode": "http",
     "id": "src-nz-massey-minfsc-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-massey-master-infsc-2027"
     ],
@@ -1806,13 +1806,13 @@
     "browser_ua": "honest",
     "content_hash": "b8a0d3cfe4ca16bfaf4e12af4e747da6e92d5205da38ab75fcfd26adf5e625d6",
     "error": null,
-    "etag": "W/\"22c3b861ff71bf1a391ff419f53d88b1\"",
+    "etag": "W/\"f80ebb6dd35ed2415511e5833d8ecbe7\"",
     "fetch_mode": "http",
     "id": "src-nz-massey-mmgt-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-massey-master-management-2027"
     ],
@@ -1828,9 +1828,9 @@
     "fetch_mode": "http",
     "id": "src-nz-massey-pg-intl-study-grants",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-massey-pg-international-study-grant"
     ],
@@ -1840,15 +1840,15 @@
   {
     "adapter_hash": "d7b6156ee5c87a0e",
     "browser_ua": "honest",
-    "content_hash": "95d00a86968c76c49482327063870c69c7afa907ab3158f63162d7ef1ed7b9db",
+    "content_hash": "bfb97434fac2c090df53bbd723584260a2775128565c38223097f1043aa36c6a",
     "error": null,
     "etag": null,
     "fetch_mode": "browser",
     "id": "src-nz-otago-business-intl-fees",
     "kind": "tuition",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-otago-master-mbus-accounting-finance-2027",
       "nz-otago-master-mbus-business-analytics-2027",
@@ -1869,9 +1869,9 @@
     "fetch_mode": "browser",
     "id": "src-nz-otago-global-masters-scholarship",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-otago-global-masters-scholarship",
       "nz-otago-master-mbus-accounting-finance-2027",
@@ -1888,12 +1888,12 @@
     "adapter_hash": "965c01568cf6e592",
     "browser_ua": "honest",
     "content_hash": "9202f6cc8e84737572f8540cb1c1a95dc00ed5555dca47f7c9eb4ff073cc6919",
-    "error": null,
+    "error": "extraction rejected: nz-otago-master-mbus-accounting-finance-2027: anchor not found: '^Pick your subject$'; nz-otago-master-mbus-business-analytics-2027: anchor not found: '^Pick your subject$'; nz-ot",
     "etag": null,
     "fetch_mode": "browser",
     "id": "src-nz-otago-mbus-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
     "last_success_at": "2026-12-04T13:29:02Z",
     "related_ids": [
@@ -1904,7 +1904,7 @@
       "nz-otago-master-mbus-leadership-management-2027",
       "nz-otago-master-mbus-marketing-2027"
     ],
-    "status": "ok",
+    "status": "failed",
     "url": "https://www.otago.ac.nz/courses/qualifications/master-of-business"
   },
   {
@@ -1916,9 +1916,9 @@
     "fetch_mode": "http",
     "id": "src-nz-unitec-international-fees",
     "kind": "tuition",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-unitec-master-applied-business-2027"
     ],
@@ -1934,9 +1934,9 @@
     "fetch_mode": "http",
     "id": "src-nz-unitec-international-study-grant",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-unitec-international-study-grant",
       "nz-unitec-master-applied-business-2027"
@@ -1953,9 +1953,9 @@
     "fetch_mode": "http",
     "id": "src-nz-unitec-mab-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-unitec-master-applied-business-2027"
     ],
@@ -1971,9 +1971,9 @@
     "fetch_mode": "browser",
     "id": "src-nz-vuw-international-fees",
     "kind": "tuition",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-vuw-master-commerce-2027"
     ],
@@ -1983,15 +1983,15 @@
   {
     "adapter_hash": "ad4aacdfd651951f",
     "browser_ua": "honest",
-    "content_hash": "6ec04baec41cfd33c8324c247d98406ecf55f297a9379d8eeeb8fba8078d4ef4",
+    "content_hash": "d4ec1533f4792db8c23df23a19f9f769a7780de47b95c7f1666c093ff8dec832",
     "error": null,
     "etag": null,
     "fetch_mode": "browser",
     "id": "src-nz-vuw-mai-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-vuw-master-ai-2027"
     ],
@@ -2007,9 +2007,9 @@
     "fetch_mode": "browser",
     "id": "src-nz-vuw-mcom-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-vuw-master-commerce-2027"
     ],
@@ -2025,9 +2025,9 @@
     "fetch_mode": "browser",
     "id": "src-nz-vuw-mgb-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-vuw-master-global-business-2027"
     ],
@@ -2043,9 +2043,9 @@
     "fetch_mode": "browser",
     "id": "src-nz-vuw-pg-international-scholarship",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-vuw-pg-international-scholarship",
       "nz-vuw-master-commerce-2027",
@@ -2060,13 +2060,13 @@
     "browser_ua": "honest",
     "content_hash": "c4fc761e6290890125099c647626f4f55111dac8174266984a8aa505774dd737",
     "error": null,
-    "etag": "\"f6f850415e04c5644ecee99ebef40679-gzip\"",
+    "etag": "\"05a9196cc3d0148817e2b1af908849a3-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-waikato-intl-tuition-fees",
     "kind": "tuition",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-waikato-master-applied-finance-2027",
       "nz-waikato-master-business-management-2027",
@@ -2083,13 +2083,13 @@
     "browser_ua": "honest",
     "content_hash": "701a3903b2c942c66082d6240fe099ad9c316b078454d5a6f982cc268d1ae842",
     "error": null,
-    "etag": "\"b9e3bc641ef452414e17152822c09fd3-gzip\"",
+    "etag": "\"0bdd81ca219fc784c9ac6666eb4180ca-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-waikato-maf-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-waikato-master-applied-finance-2027"
     ],
@@ -2101,13 +2101,13 @@
     "browser_ua": "honest",
     "content_hash": "d7e2f87f476621bb821366544a022fc3770aa6e48bf85f564085fd369859be53",
     "error": null,
-    "etag": "\"d8dc679283e05a4d1403a9a0a76b2111-gzip\"",
+    "etag": "\"91cfe17334387121ac4ab09c1f756153-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-waikato-mbm-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-waikato-master-business-management-2027"
     ],
@@ -2119,13 +2119,13 @@
     "browser_ua": "honest",
     "content_hash": "ef55f56fe2788747b0b45c36be03e7ad026cdddeea87fb50ffe18e446da537f6",
     "error": null,
-    "etag": "\"abf670f3a58c1b69ace7dc5f212e2f40-gzip\"",
+    "etag": "\"7a495ad396974cc2f6ebf8bbf6acdbf6-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-waikato-mbus-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-waikato-master-business-2027"
     ],
@@ -2137,13 +2137,13 @@
     "browser_ua": "honest",
     "content_hash": "28e7d074f6735aceebc0a798edf6b822d52fe5509b196a368143c63f3e07b175",
     "error": null,
-    "etag": "\"fec888e4d51b206d497494033c8d6f14-gzip\"",
+    "etag": "\"aaac38a25ffac8c7ab5c7e29e6a014c1-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-waikato-mdigibus-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-waikato-master-digital-business-2027"
     ],
@@ -2155,13 +2155,13 @@
     "browser_ua": "honest",
     "content_hash": "db99db774086e5a0c27f19301125ffc674171b378dff389d8bb8b45178dcc871",
     "error": null,
-    "etag": "\"6aa30a103bb8520c30aead91e8df6fb4-gzip\"",
+    "etag": "\"b8c0ed0155791262876bb126227ebbd1-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-waikato-mmgt-programme",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-waikato-master-management-marketing-2027",
       "nz-waikato-master-management-fintech-2027"
@@ -2178,9 +2178,9 @@
     "fetch_mode": "http",
     "id": "src-nz-waikato-vcies-sea-regulations",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": "Wed, 14 Oct 2026 21:24:52 GMT",
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-waikato-vcies-sea"
     ],
@@ -2192,13 +2192,13 @@
     "browser_ua": "honest",
     "content_hash": "8b6ca55e9d15d342d9d6fb08593b223c5485c7491cdc7c384f589772f67432f7",
     "error": null,
-    "etag": "\"9a1740f2178ddc5993cc18dffcc0192c-gzip\"",
+    "etag": "\"892e14b43ff3c309a389aca5e3389e8a-gzip\"",
     "fetch_mode": "http",
     "id": "src-nz-waikato-vcies-sea-scholarship",
     "kind": "scholarship",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "nz-waikato-vcies-sea"
     ],
@@ -2210,13 +2210,13 @@
     "browser_ua": "honest",
     "content_hash": "658740a3fae25cf19e4c017adad2bb873091eca7ca396ee7502486da49f281b2",
     "error": null,
-    "etag": "\"cbbbefa4649f7cc08f884aa4d27f379c\"",
+    "etag": "\"3f8a192d2cd74fd164f7b5730577406a\"",
     "fetch_mode": "http",
     "id": "src-se-kth-phd-introduction",
     "kind": "programme",
-    "last_checked_at": "2026-12-04T13:29:02Z",
+    "last_checked_at": "2026-12-05T07:59:10Z",
     "last_modified": null,
-    "last_success_at": "2026-12-04T13:29:02Z",
+    "last_success_at": "2026-12-05T07:59:10Z",
     "related_ids": [
       "se-kth-phd-general-2027"
     ],

@@ -1131,7 +1131,7 @@
         "academic_year": null,
         "excerpt": "Duration FT-1 Year, PT-2 Years",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1139,7 +1139,7 @@
         "academic_year": null,
         "excerpt": "Closing date for NON EU applicants is 01st July 2027",
         "field_path": "intakes.ie-dcu-master-computing-ai-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1147,7 +1147,7 @@
         "academic_year": null,
         "excerpt": "MSc in Computing",
         "field_path": "name",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1155,7 +1155,7 @@
         "academic_year": null,
         "excerpt": "Non-EU Tuition fee. All programme fees are per annum and subject to an annual increase. Full time EU Status Fee €8,100 Non EU Fee. €25,000",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       }
@@ -1322,7 +1322,7 @@
         "academic_year": null,
         "excerpt": "The full M.Sc. programme, comprising 90 ECTS credits, takes one full calendar year to complete and leads to the qualification of M.Sc. in Computer Science",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
         "verification_status": "unverified"
       },
@@ -1330,7 +1330,7 @@
         "academic_year": null,
         "excerpt": "1 year full-time",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
         "verification_status": "unverified"
       },
@@ -1338,7 +1338,7 @@
         "academic_year": "2027",
         "excerpt": "Closing Date 30 June 2027",
         "field_path": "intakes.ie-tcd-master-cs-intelligent-systems-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
         "verification_status": "verified"
       },
@@ -1346,7 +1346,7 @@
         "academic_year": "2027",
         "excerpt": "Next Intake September 2027",
         "field_path": "intakes.ie-tcd-master-cs-intelligent-systems-2027-sep.start_date",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
         "verification_status": "verified"
       },
@@ -1354,7 +1354,7 @@
         "academic_year": null,
         "excerpt": "Computer Science - Intelligent Systems (M.Sc./P.Grad.Dip)",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
         "verification_status": "unverified"
       },
@@ -1362,7 +1362,7 @@
         "academic_year": null,
         "excerpt": "Course Fees For a full list of postgraduate fees, click here .",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
         "verification_status": "verified"
       }
@@ -1397,7 +1397,7 @@
     "tuition_raw": null,
     "tuition_status": "unverified",
     "university": "Trinity College Dublin",
-    "verified_at": "2026-12-03T14:07:01Z"
+    "verified_at": "2026-12-05T07:59:10Z"
   },
   {
     "academic_year": "2027",
@@ -3724,7 +3724,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -3748,7 +3748,7 @@
         "academic_year": "2027",
         "excerpt": "Accounting and Finance $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -3793,7 +3793,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -3817,7 +3817,7 @@
         "academic_year": "2027",
         "excerpt": "Business Analytics $68,145",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -3861,7 +3861,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -3885,7 +3885,7 @@
         "academic_year": "2027",
         "excerpt": "Finance $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -3929,7 +3929,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -3953,7 +3953,7 @@
         "academic_year": "2027",
         "excerpt": "International Business $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -3997,7 +3997,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -4021,7 +4021,7 @@
         "academic_year": "2027",
         "excerpt": "Leadership and Management $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -4065,7 +4065,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -4089,7 +4089,7 @@
         "academic_year": "2027",
         "excerpt": "Marketing $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -4208,15 +4208,15 @@
         "academic_year": null,
         "excerpt": "Points 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-nz-vuw-mai-programme",
         "verification_status": "unverified"
       },
       {
         "academic_year": null,
-        "excerpt": "1 year",
+        "excerpt": "1 Year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-nz-vuw-mai-programme",
         "verification_status": "unverified"
       },
@@ -4224,7 +4224,7 @@
         "academic_year": null,
         "excerpt": "Master of Artificial Intelligence | Future students | Te Herenga Waka—Victoria University of Wellington",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-nz-vuw-mai-programme",
         "verification_status": "unverified"
       },
@@ -4232,7 +4232,7 @@
         "academic_year": null,
         "excerpt": "At a glance Get accepted into this qualification",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-nz-vuw-mai-programme",
         "verification_status": "verified"
       }
@@ -4258,7 +4258,7 @@
     "tuition_raw": null,
     "tuition_status": "unverified",
     "university": "Victoria University of Wellington",
-    "verified_at": "2026-12-03T14:07:01Z"
+    "verified_at": "2026-12-05T07:59:10Z"
   },
   {
     "academic_year": "2027",

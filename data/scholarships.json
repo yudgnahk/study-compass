@@ -498,7 +498,7 @@
         "academic_year": null,
         "excerpt": "The EPL Excellence Scholarships cover the full UCLouvain tuition fee for the duration of the Master’s programme (two years), provided that the student’s academic performance",
         "field_path": "scholarship.award_type",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-be-uclouvain-epl-excellence-scholarships",
         "verification_status": "verified"
       },
@@ -506,7 +506,7 @@
         "academic_year": null,
         "excerpt": "Master’s degree at the Université catholique de Louvain (UCLouvain). The scholarships are open to international applicants admitted to a Master’s programme at the École polytechnique",
         "field_path": "scholarship.international_eligible",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-be-uclouvain-epl-excellence-scholarships",
         "verification_status": "verified"
       },
@@ -514,7 +514,7 @@
         "academic_year": null,
         "excerpt": "years), provided that the student’s academic performance during the first Master year is satisfactory (i.e. all courses are credited, with a minimum GPA of 13/20).",
         "field_path": "scholarship.renewal_conditions",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-05T07:59:10Z",
         "source_id": "src-be-uclouvain-epl-excellence-scholarships",
         "verification_status": "verified"
       }
