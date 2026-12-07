@@ -1,5 +1,16 @@
 [
   {
+    "detected_at": "2026-12-07T08:29:56Z",
+    "entity_id": "nz-auckland-doctoral-scholarship",
+    "event_type": "award_changed",
+    "field": "stipend_amount",
+    "id": "8805ad735b55574e",
+    "new_value": 36887,
+    "old_value": 35468,
+    "source_id": "src-nz-auckland-doctoral-scholarship-intl",
+    "verification_status": "unverified"
+  },
+  {
     "detected_at": "2026-12-03T14:07:01Z",
     "entity_id": "de-saarland-master-dsai-2027",
     "event_type": "new_programme",

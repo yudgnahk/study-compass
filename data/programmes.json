@@ -1131,7 +1131,7 @@
         "academic_year": null,
         "excerpt": "Duration FT-1 Year, PT-2 Years",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-06T07:45:42Z",
+        "retrieved_at": "2026-12-07T08:29:56Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1139,7 +1139,7 @@
         "academic_year": null,
         "excerpt": "Closing date for NON EU applicants is 01st July 2027",
         "field_path": "intakes.ie-dcu-master-computing-ai-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-06T07:45:42Z",
+        "retrieved_at": "2026-12-07T08:29:56Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1147,7 +1147,7 @@
         "academic_year": null,
         "excerpt": "MSc in Computing",
         "field_path": "name",
-        "retrieved_at": "2026-12-06T07:45:42Z",
+        "retrieved_at": "2026-12-07T08:29:56Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1155,7 +1155,7 @@
         "academic_year": null,
         "excerpt": "Non-EU Tuition fee. All programme fees are per annum and subject to an annual increase. Full time EU Status Fee €8,100 Non EU Fee. €25,000",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-06T07:45:42Z",
+        "retrieved_at": "2026-12-07T08:29:56Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       }
@@ -2405,7 +2405,7 @@
         "academic_year": null,
         "excerpt": "120 EC, 24 Months",
         "field_path": "credits",
-        "retrieved_at": "2026-12-06T07:45:42Z",
+        "retrieved_at": "2026-12-07T08:29:56Z",
         "source_id": "src-nl-tudelft-cs-msc-programme",
         "verification_status": "unverified"
       },
@@ -2413,7 +2413,7 @@
         "academic_year": null,
         "excerpt": "120 EC, 24 Months",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-06T07:45:42Z",
+        "retrieved_at": "2026-12-07T08:29:56Z",
         "source_id": "src-nl-tudelft-cs-msc-programme",
         "verification_status": "unverified"
       },
@@ -2421,7 +2421,7 @@
         "academic_year": null,
         "excerpt": "Master of Computer Science",
         "field_path": "name",
-        "retrieved_at": "2026-12-06T07:45:42Z",
+        "retrieved_at": "2026-12-07T08:29:56Z",
         "source_id": "src-nl-tudelft-cs-msc-programme",
         "verification_status": "unverified"
       },
@@ -2940,9 +2940,9 @@
     "evidence": [
       {
         "academic_year": null,
-        "excerpt": "The Master of Artificial Intelligence is made up of 180 points, involving a mixture of compulsory and elective taught courses (120 points) and a 60-point",
+        "excerpt": "The Master of Artificial Intelligence is made up of 180 points, comprising 120 points of taught courses and a 60-point AI project.",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-07T08:29:56Z",
         "source_id": "src-nz-canterbury-mai-programme",
         "verification_status": "unverified"
       },
@@ -2950,7 +2950,7 @@
         "academic_year": null,
         "excerpt": "18 months full-time, up to 3 years part-time",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-07T08:29:56Z",
         "source_id": "src-nz-canterbury-mai-programme",
         "verification_status": "unverified"
       },
@@ -2958,7 +2958,7 @@
         "academic_year": null,
         "excerpt": "Master of Artificial Intelligence | Master's degree in AI | UC",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-07T08:29:56Z",
         "source_id": "src-nz-canterbury-mai-programme",
         "verification_status": "unverified"
       },
@@ -4584,7 +4584,7 @@
         "academic_year": null,
         "excerpt": "180 points, 12 months full-time study over three trimesters. Part-time study also available for domestic students.",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-07T08:29:56Z",
         "source_id": "src-nz-waikato-mbm-programme",
         "verification_status": "unverified"
       },
@@ -4592,7 +4592,7 @@
         "academic_year": null,
         "excerpt": "180 points, 12 months full-time study over three trimesters. Part-time study also available for domestic students.",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-07T08:29:56Z",
         "source_id": "src-nz-waikato-mbm-programme",
         "verification_status": "unverified"
       },
@@ -4600,7 +4600,7 @@
         "academic_year": null,
         "excerpt": "Master of Business and Management | University of Waikato",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-07T08:29:56Z",
         "source_id": "src-nz-waikato-mbm-programme",
         "verification_status": "unverified"
       },

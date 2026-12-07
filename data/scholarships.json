@@ -1186,9 +1186,9 @@
     "evidence": [
       {
         "academic_year": null,
-        "excerpt": "In 2026, the Scholarship provides a tax-free stipend of up to $35,468 pa, with an annual CPI adjustment to the stipend value, for up to",
+        "excerpt": "In 2027, the Scholarship provides a tax-free stipend of up to $36,887 pa, with an annual CPI adjustment to the stipend value, for up to",
         "field_path": "scholarship.award_type",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-07T08:29:56Z",
         "source_id": "src-nz-auckland-doctoral-scholarship-intl",
         "verification_status": "verified"
       },
@@ -1196,7 +1196,7 @@
         "academic_year": null,
         "excerpt": "Any student who is to be offered a place in a doctoral programme will be eligible for scholarship consideration prior to receiving their offer of",
         "field_path": "scholarship.eligible_programme_ids",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-07T08:29:56Z",
         "source_id": "src-nz-auckland-doctoral-scholarship-intl",
         "verification_status": "verified"
       },
@@ -1204,7 +1204,7 @@
         "academic_year": null,
         "excerpt": "Doctoral scholarships for international students",
         "field_path": "scholarship.international_eligible",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-07T08:29:56Z",
         "source_id": "src-nz-auckland-doctoral-scholarship-intl",
         "verification_status": "verified"
       },
@@ -1212,15 +1212,15 @@
         "academic_year": null,
         "excerpt": "Any student who is to be offered a place in a doctoral programme will be eligible for scholarship consideration prior to receiving their offer of",
         "field_path": "scholarship.scope_university",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-07T08:29:56Z",
         "source_id": "src-nz-auckland-doctoral-scholarship-intl",
         "verification_status": "verified"
       },
       {
         "academic_year": null,
-        "excerpt": "In 2026, the Scholarship provides a tax-free stipend of up to $35,468 pa, with an annual CPI adjustment to the stipend value, for up to",
+        "excerpt": "In 2027, the Scholarship provides a tax-free stipend of up to $36,887 pa, with an annual CPI adjustment to the stipend value, for up to",
         "field_path": "scholarship.stipend_amount",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-07T08:29:56Z",
         "source_id": "src-nz-auckland-doctoral-scholarship-intl",
         "verification_status": "unverified"
       }
@@ -1239,7 +1239,7 @@
     ],
     "stacking_allowed": null,
     "stacking_rules": null,
-    "stipend_amount": 35468,
+    "stipend_amount": 36887,
     "stipend_period": "year",
     "tuition_amount": null,
     "tuition_percent": null,
