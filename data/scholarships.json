@@ -498,7 +498,7 @@
         "academic_year": null,
         "excerpt": "The EPL Excellence Scholarships cover the full UCLouvain tuition fee for the duration of the Master’s programme (two years), provided that the student’s academic performance",
         "field_path": "scholarship.award_type",
-        "retrieved_at": "2026-12-05T07:59:10Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-be-uclouvain-epl-excellence-scholarships",
         "verification_status": "verified"
       },
@@ -506,7 +506,7 @@
         "academic_year": null,
         "excerpt": "Master’s degree at the Université catholique de Louvain (UCLouvain). The scholarships are open to international applicants admitted to a Master’s programme at the École polytechnique",
         "field_path": "scholarship.international_eligible",
-        "retrieved_at": "2026-12-05T07:59:10Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-be-uclouvain-epl-excellence-scholarships",
         "verification_status": "verified"
       },
@@ -514,7 +514,7 @@
         "academic_year": null,
         "excerpt": "years), provided that the student’s academic performance during the first Master year is satisfactory (i.e. all courses are credited, with a minimum GPA of 13/20).",
         "field_path": "scholarship.renewal_conditions",
-        "retrieved_at": "2026-12-05T07:59:10Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-be-uclouvain-epl-excellence-scholarships",
         "verification_status": "verified"
       }
@@ -788,7 +788,7 @@
         "academic_year": null,
         "excerpt": "administrative fee of about €170. All scholarships include a full tuition-fee waiver, some of them will provide also an additional gross allowance up to 10,000€/year.",
         "field_path": "scholarship.award_type",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-it-polimi-merit-scholarships",
         "verification_status": "verified"
       },
@@ -796,7 +796,7 @@
         "academic_year": null,
         "excerpt": "and private partners, every year Politecnico di Milano offers a number of merit-based scholarships to the most talented international candidates admitted to a Master of",
         "field_path": "scholarship.competitive",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-it-polimi-merit-scholarships",
         "verification_status": "verified"
       },
@@ -804,7 +804,7 @@
         "academic_year": null,
         "excerpt": "A valid certificate of English language proficiency must be submitted within March 4th, 2027 to be considered for a scholarship.",
         "field_path": "scholarship.deadlines.2027-03-04",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-it-polimi-merit-scholarships",
         "verification_status": "verified"
       },
@@ -812,7 +812,7 @@
         "academic_year": null,
         "excerpt": "Only international students who have submitted their admission application to the first year of a Master of Science program taught in English during the Early",
         "field_path": "scholarship.international_eligible",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-it-polimi-merit-scholarships",
         "verification_status": "verified"
       },
@@ -820,7 +820,7 @@
         "academic_year": null,
         "excerpt": "international candidates admitted to a Master of Science programme",
         "field_path": "scholarship.scope_university",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-it-polimi-merit-scholarships",
         "verification_status": "verified"
       }
@@ -1188,7 +1188,7 @@
         "academic_year": null,
         "excerpt": "In 2027, the Scholarship provides a tax-free stipend of up to $36,887 pa, with an annual CPI adjustment to the stipend value, for up to",
         "field_path": "scholarship.award_type",
-        "retrieved_at": "2026-12-07T08:29:56Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-doctoral-scholarship-intl",
         "verification_status": "verified"
       },
@@ -1196,7 +1196,7 @@
         "academic_year": null,
         "excerpt": "Any student who is to be offered a place in a doctoral programme will be eligible for scholarship consideration prior to receiving their offer of",
         "field_path": "scholarship.eligible_programme_ids",
-        "retrieved_at": "2026-12-07T08:29:56Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-doctoral-scholarship-intl",
         "verification_status": "verified"
       },
@@ -1204,7 +1204,7 @@
         "academic_year": null,
         "excerpt": "Doctoral scholarships for international students",
         "field_path": "scholarship.international_eligible",
-        "retrieved_at": "2026-12-07T08:29:56Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-doctoral-scholarship-intl",
         "verification_status": "verified"
       },
@@ -1212,7 +1212,7 @@
         "academic_year": null,
         "excerpt": "Any student who is to be offered a place in a doctoral programme will be eligible for scholarship consideration prior to receiving their offer of",
         "field_path": "scholarship.scope_university",
-        "retrieved_at": "2026-12-07T08:29:56Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-doctoral-scholarship-intl",
         "verification_status": "verified"
       },
@@ -1220,7 +1220,7 @@
         "academic_year": null,
         "excerpt": "In 2027, the Scholarship provides a tax-free stipend of up to $36,887 pa, with an annual CPI adjustment to the stipend value, for up to",
         "field_path": "scholarship.stipend_amount",
-        "retrieved_at": "2026-12-07T08:29:56Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-doctoral-scholarship-intl",
         "verification_status": "unverified"
       }
@@ -1271,7 +1271,7 @@
         "academic_year": null,
         "excerpt": "Tenure: One year",
         "field_path": "scholarship.award_period",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-ises-scholarship",
         "verification_status": "verified"
       },
@@ -1279,7 +1279,7 @@
         "academic_year": null,
         "excerpt": "Closing date: Supplementary application forms must be submitted online by 4 November 2026 to be considered",
         "field_path": "scholarship.deadlines.2026-11-04",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-ises-scholarship",
         "verification_status": "verified"
       },
@@ -1287,7 +1287,7 @@
         "academic_year": null,
         "excerpt": "Eligible new international Master's students who receive a conditional or unconditional programme offer for Semester One or Quarter Two 2027 by 20 October 2026 will",
         "field_path": "scholarship.international_eligible",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-ises-scholarship",
         "verification_status": "verified"
       },
@@ -1295,7 +1295,7 @@
         "academic_year": null,
         "excerpt": "Applicable study: Masters degree at Waipapa Taumata Rau | University of Auckland (University)",
         "field_path": "scholarship.scope_university",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-ises-scholarship",
         "verification_status": "verified"
       },
@@ -1303,7 +1303,7 @@
         "academic_year": null,
         "excerpt": "Value: 25% of the value of one year of tuition fees",
         "field_path": "scholarship.tuition_percent",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-ises-scholarship",
         "verification_status": "verified"
       }
@@ -2000,7 +2000,7 @@
         "academic_year": null,
         "excerpt": "The scholarship applies for one year of study only, for a student’s first enrolment in that programme.",
         "field_path": "scholarship.award_period",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-vuw-pg-international-scholarship",
         "verification_status": "verified"
       },
@@ -2008,7 +2008,7 @@
         "academic_year": null,
         "excerpt": "International students who are paying full international fees; and",
         "field_path": "scholarship.international_eligible",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-vuw-pg-international-scholarship",
         "verification_status": "verified"
       },
@@ -2016,7 +2016,7 @@
         "academic_year": null,
         "excerpt": "Intending to attain a Master’s degree at Victoria University of Wellington of 120, 180 or 240 points, or a Postgraduate Diploma of 120 points; and",
         "field_path": "scholarship.scope_university",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-vuw-pg-international-scholarship",
         "verification_status": "verified"
       },
@@ -2024,7 +2024,7 @@
         "academic_year": null,
         "excerpt": "This scholarship may be held in conjunction with other scholarships, as long as this is permitted within the regulations of the other scholarship(s).",
         "field_path": "scholarship.stacking_rules",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-vuw-pg-international-scholarship",
         "verification_status": "verified"
       },
@@ -2032,7 +2032,7 @@
         "academic_year": null,
         "excerpt": "The value of the scholarship is NZ$10,000.",
         "field_path": "scholarship.tuition_amount",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-vuw-pg-international-scholarship",
         "verification_status": "verified"
       }

@@ -1,5 +1,16 @@
 [
   {
+    "detected_at": "2026-12-08T11:00:24Z",
+    "entity_id": "be-vub-master-cs-2027",
+    "event_type": "removed",
+    "field": "programme",
+    "id": "5f3e7e955cb8b82e",
+    "new_value": null,
+    "old_value": "MSc in Applied Sciences and Engineering: Computer Science",
+    "source_id": "src-be-vub-tuition-non-eer-2027-28",
+    "verification_status": "needs_review"
+  },
+  {
     "detected_at": "2026-12-07T08:29:56Z",
     "entity_id": "nz-auckland-doctoral-scholarship",
     "event_type": "award_changed",

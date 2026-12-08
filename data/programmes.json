@@ -426,7 +426,7 @@
         "academic_year": null,
         "excerpt": "who meet one of the criteria listed below, are required to pay an additional contribution (€4,175), which will be added to the full tuition fee.",
         "field_path": "other_fees.additional-contribution-for-non-eu-students",
-        "retrieved_at": "2026-12-03T12:40:08Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-be-uclouvain-tuition-fee-amount",
         "verification_status": "verified"
       },
@@ -434,7 +434,7 @@
         "academic_year": null,
         "excerpt": "- Citizens of a country mentioned in Annexes 1 to 3 of Circular No. 2026-001",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-03T12:40:08Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-be-uclouvain-tuition-fee-amount",
         "verification_status": "verified"
       }
@@ -467,7 +467,7 @@
     "tuition_raw": null,
     "tuition_status": "unverified",
     "university": "UCLouvain",
-    "verified_at": "2026-12-03T12:40:08Z"
+    "verified_at": "2026-12-08T11:00:24Z"
   },
   {
     "academic_year": "2027",
@@ -523,7 +523,7 @@
     "tuition_range_max": null,
     "tuition_range_min": null,
     "tuition_raw": 6300,
-    "tuition_status": "verified",
+    "tuition_status": "needs_review",
     "university": "Vrije Universiteit Brussel",
     "verified_at": "2026-12-03T12:31:47Z"
   },
@@ -947,7 +947,7 @@
         "academic_year": null,
         "excerpt": "Credits: 120 ECTS",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-de-tum-informatics-programme",
         "verification_status": "unverified"
       },
@@ -955,7 +955,7 @@
         "academic_year": null,
         "excerpt": "Standard Duration of Studies : 4 semesters",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-de-tum-informatics-programme",
         "verification_status": "unverified"
       },
@@ -963,7 +963,7 @@
         "academic_year": null,
         "excerpt": "Master Informatics Interdisciplinary Project Curriculum",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-de-tum-informatics-programme",
         "verification_status": "unverified"
       }
@@ -1005,7 +1005,7 @@
         "academic_year": null,
         "excerpt": "Credits: 120 ECTS",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-de-tum-rci-programme",
         "verification_status": "unverified"
       },
@@ -1013,7 +1013,7 @@
         "academic_year": null,
         "excerpt": "Regelstudienzeit : 4 Semester",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-de-tum-rci-programme",
         "verification_status": "unverified"
       },
@@ -1021,7 +1021,7 @@
         "academic_year": null,
         "excerpt": "Robotics, Cognition, Intelligence Master of Science (M.Sc.)",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-de-tum-rci-programme",
         "verification_status": "unverified"
       }
@@ -1131,7 +1131,7 @@
         "academic_year": null,
         "excerpt": "Duration FT-1 Year, PT-2 Years",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-07T08:29:56Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1139,7 +1139,7 @@
         "academic_year": null,
         "excerpt": "Closing date for NON EU applicants is 01st July 2027",
         "field_path": "intakes.ie-dcu-master-computing-ai-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-07T08:29:56Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1147,7 +1147,7 @@
         "academic_year": null,
         "excerpt": "MSc in Computing",
         "field_path": "name",
-        "retrieved_at": "2026-12-07T08:29:56Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1155,7 +1155,7 @@
         "academic_year": null,
         "excerpt": "Non-EU Tuition fee. All programme fees are per annum and subject to an annual increase. Full time EU Status Fee €8,100 Non EU Fee. €25,000",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-07T08:29:56Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       }
@@ -1998,7 +1998,7 @@
         "academic_year": "2027",
         "excerpt": "September 2027 intake (1st semester) - General call",
         "field_path": "intakes.it-polimi-master-general-2027-sep.start_date",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-it-polimi-lm-deadlines",
         "verification_status": "verified"
       },
@@ -2006,7 +2006,7 @@
         "academic_year": null,
         "excerpt": "Admission to laurea magistrale",
         "field_path": "name",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-it-polimi-lm-deadlines",
         "verification_status": "unverified"
       },
@@ -2014,7 +2014,7 @@
         "academic_year": null,
         "excerpt": "Laurea, Laurea Magistrale and Single-cycle programmes - polimi",
         "field_path": "name",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-it-polimi-lm-fees",
         "verification_status": "unverified"
       },
@@ -2022,7 +2022,7 @@
         "academic_year": null,
         "excerpt": "in Master’s degree programmes with a first-level qualification obtained abroad, who have not been awarded a scholarship by Politecnico di Milano or by other institutions.",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-it-polimi-lm-fees",
         "verification_status": "verified"
       },
@@ -2030,7 +2030,7 @@
         "academic_year": "2026",
         "excerpt": "; for a higher-value ISEE, the amount gradually increases up to a maximum of € 3,943.04",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-it-polimi-lm-fees",
         "verification_status": "verified"
       }
@@ -2065,7 +2065,7 @@
     "tuition_raw": 3943.04,
     "tuition_status": "verified",
     "university": "Politecnico di Milano",
-    "verified_at": "2026-12-04T13:29:02Z"
+    "verified_at": "2026-12-08T11:00:24Z"
   },
   {
     "academic_year": "2027",
@@ -2314,7 +2314,7 @@
         "academic_year": null,
         "excerpt": "24 months (120 EC)",
         "field_path": "credits",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nl-rug-cs-programme",
         "verification_status": "unverified"
       },
@@ -2322,7 +2322,7 @@
         "academic_year": null,
         "excerpt": "24 months (120 EC)",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nl-rug-cs-programme",
         "verification_status": "unverified"
       },
@@ -2330,7 +2330,7 @@
         "academic_year": "2027",
         "excerpt": "non-EU/EEA students 01 May 2027 01 September 2027",
         "field_path": "intakes.nl-rug-master-cs-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nl-rug-cs-programme",
         "verification_status": "verified"
       },
@@ -2338,7 +2338,7 @@
         "academic_year": "2027",
         "excerpt": "non-EU/EEA students 01 May 2027 01 September 2027",
         "field_path": "intakes.nl-rug-master-cs-2027-sep.start_date",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nl-rug-cs-programme",
         "verification_status": "verified"
       },
@@ -2346,7 +2346,7 @@
         "academic_year": null,
         "excerpt": "MSc in Computing Science",
         "field_path": "name",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nl-rug-cs-programme",
         "verification_status": "unverified"
       },
@@ -2354,7 +2354,7 @@
         "academic_year": "2027",
         "excerpt": "non-EU/EEA 2027-2028 € 24900 full-time",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nl-rug-cs-programme",
         "verification_status": "unverified"
       }
@@ -2388,7 +2388,7 @@
     "tuition_raw": 24900,
     "tuition_status": "unverified",
     "university": "University of Groningen",
-    "verified_at": "2026-12-04T13:29:02Z"
+    "verified_at": "2026-12-08T11:00:24Z"
   },
   {
     "academic_year": "2027",
@@ -2580,7 +2580,7 @@
         "academic_year": "2027",
         "excerpt": "Semester One 2027 8 December 2026",
         "field_path": "intakes.nz-auckland-master-ai-2027-sem1.application_deadline",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-mai-programme",
         "verification_status": "verified"
       },
@@ -2588,7 +2588,7 @@
         "academic_year": "2027",
         "excerpt": "2027 Semester One – 1 March",
         "field_path": "intakes.nz-auckland-master-ai-2027-sem1.start_date",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-mai-programme",
         "verification_status": "verified"
       },
@@ -2596,7 +2596,7 @@
         "academic_year": null,
         "excerpt": "Master of Artificial Intelligence (MAI) – University of Auckland",
         "field_path": "name",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-mai-programme",
         "verification_status": "unverified"
       },
@@ -2604,7 +2604,7 @@
         "academic_year": null,
         "excerpt": "2027 in addition to the tuition fees, there is a Student Services Fee of $9.65 per point, estimated at $1,158.00 for full-time study (120 points).",
         "field_path": "other_fees.student-services-fee-120-points-full-time",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-pg-international-fees",
         "verification_status": "verified"
       },
@@ -2612,7 +2612,7 @@
         "academic_year": null,
         "excerpt": "programmes : Postgraduate Certificate in Artificial Intelligence, Postgraduate Diploma in Artificial Intelligence, Master of Artificial Intelligence, Master of Bioscience Enterprise, Postgraduate Diploma in Bioscience Enterprise,",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-pg-international-fees",
         "verification_status": "verified"
       },
@@ -2620,7 +2620,7 @@
         "academic_year": "2027",
         "excerpt": "NZ$57,292 – $57,293",
         "field_path": "tuition_range_min",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-mai-programme",
         "verification_status": "verified"
       }
@@ -2661,7 +2661,7 @@
     "tuition_raw": null,
     "tuition_status": "verified",
     "university": "University of Auckland",
-    "verified_at": "2026-12-04T13:29:02Z"
+    "verified_at": "2026-12-08T11:00:24Z"
   },
   {
     "academic_year": "2027",
@@ -2678,7 +2678,7 @@
         "academic_year": null,
         "excerpt": "180 points: Taught masters",
         "field_path": "credits",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-mbusan-programme",
         "verification_status": "unverified"
       },
@@ -2686,7 +2686,7 @@
         "academic_year": null,
         "excerpt": "Full-time: 15 months",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-mbusan-programme",
         "verification_status": "unverified"
       },
@@ -2694,7 +2694,7 @@
         "academic_year": "2027",
         "excerpt": "Quarter Two 2027 Domestic 1 March 2027 International 1 February 2027",
         "field_path": "intakes.nz-auckland-master-ba-2027-q2.application_deadline",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-mbusan-programme",
         "verification_status": "verified"
       },
@@ -2702,7 +2702,7 @@
         "academic_year": "2027",
         "excerpt": "2027 Quarter Two – 12 April",
         "field_path": "intakes.nz-auckland-master-ba-2027-q2.start_date",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-mbusan-programme",
         "verification_status": "verified"
       },
@@ -2710,7 +2710,7 @@
         "academic_year": "2027",
         "excerpt": "Quarter Four 2027 Domestic 1 August 2027 International 1 July 2027",
         "field_path": "intakes.nz-auckland-master-ba-2027-q4.application_deadline",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-mbusan-programme",
         "verification_status": "verified"
       },
@@ -2718,7 +2718,7 @@
         "academic_year": "2027",
         "excerpt": "2027 Quarter Four – 27 September",
         "field_path": "intakes.nz-auckland-master-ba-2027-q4.start_date",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-mbusan-programme",
         "verification_status": "verified"
       },
@@ -2726,7 +2726,7 @@
         "academic_year": null,
         "excerpt": "Master of Business Analytics – University of Auckland",
         "field_path": "name",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-mbusan-programme",
         "verification_status": "unverified"
       },
@@ -2734,7 +2734,7 @@
         "academic_year": "2027",
         "excerpt": "2027 fees The estimated programme fees for the full 180-point programme are: Domestic students: NZ$35,599.28 International students: NZ$81,989.80",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-mbusan-programme",
         "verification_status": "verified"
       }
@@ -2776,7 +2776,7 @@
     "tuition_raw": 81989.8,
     "tuition_status": "verified",
     "university": "University of Auckland",
-    "verified_at": "2026-12-04T13:29:02Z"
+    "verified_at": "2026-12-08T11:00:24Z"
   },
   {
     "academic_year": "2027",
@@ -2793,7 +2793,7 @@
         "academic_year": "2027",
         "excerpt": "Semester One 2027 8 December 2026",
         "field_path": "intakes.nz-auckland-master-ds-2027-sem1.application_deadline",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-mds-programme",
         "verification_status": "verified"
       },
@@ -2801,7 +2801,7 @@
         "academic_year": "2027",
         "excerpt": "2027 Semester One – 1 March",
         "field_path": "intakes.nz-auckland-master-ds-2027-sem1.start_date",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-mds-programme",
         "verification_status": "verified"
       },
@@ -2809,7 +2809,7 @@
         "academic_year": "2027",
         "excerpt": "Semester Two 2027 4 July 2027",
         "field_path": "intakes.nz-auckland-master-ds-2027-sem2.application_deadline",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-mds-programme",
         "verification_status": "verified"
       },
@@ -2817,7 +2817,7 @@
         "academic_year": "2027",
         "excerpt": "2027 Semester Two – 19 July",
         "field_path": "intakes.nz-auckland-master-ds-2027-sem2.start_date",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-mds-programme",
         "verification_status": "verified"
       },
@@ -2825,7 +2825,7 @@
         "academic_year": null,
         "excerpt": "Master of Data Science – University of Auckland",
         "field_path": "name",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-mds-programme",
         "verification_status": "unverified"
       },
@@ -2833,7 +2833,7 @@
         "academic_year": "2027",
         "excerpt": "2027 fees Domestic students NZ$12,237.60 * International students NZ$58,258",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-mds-programme",
         "verification_status": "verified"
       }
@@ -2875,7 +2875,7 @@
     "tuition_raw": 58258,
     "tuition_status": "verified",
     "university": "University of Auckland",
-    "verified_at": "2026-12-04T13:29:02Z"
+    "verified_at": "2026-12-08T11:00:24Z"
   },
   {
     "academic_year": "2027",
@@ -2892,7 +2892,7 @@
         "academic_year": "2027",
         "excerpt": "Doctor of Philosophy (PhD) NZ$9,378.00*",
         "field_path": "name",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-doctoral-fees",
         "verification_status": "verified"
       },
@@ -2900,7 +2900,7 @@
         "academic_year": "2027",
         "excerpt": "international PhD student, you will pay the same annual tuition fee as New Zealand PhD students. The 2027 PhD tuition fee is NZ$9,378.00 per annum.",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-auckland-doctoral-fees",
         "verification_status": "verified"
       }
@@ -2925,7 +2925,7 @@
     "tuition_raw": 9378,
     "tuition_status": "verified",
     "university": "University of Auckland",
-    "verified_at": "2026-12-04T13:29:02Z"
+    "verified_at": "2026-12-08T11:00:24Z"
   },
   {
     "academic_year": "2027",
@@ -3732,7 +3732,7 @@
         "academic_year": null,
         "excerpt": "1 year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -3740,7 +3740,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) in: Select subject Accounting and Finance",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -3801,7 +3801,7 @@
         "academic_year": null,
         "excerpt": "1 year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -3809,7 +3809,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) in: Select subject Accounting and Finance Business Analytics",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -3869,7 +3869,7 @@
         "academic_year": null,
         "excerpt": "1 year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -3877,7 +3877,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) in: Select subject Accounting and Finance Business Analytics Economics Economics and Econometrics Entrepreneurship and Innovation Finance",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -3937,7 +3937,7 @@
         "academic_year": null,
         "excerpt": "1 year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -3945,7 +3945,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) in: Select subject Accounting and Finance Business Analytics Economics Economics and Econometrics Entrepreneurship and Innovation Finance Human Resource Management International Business",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -4005,7 +4005,7 @@
         "academic_year": null,
         "excerpt": "1 year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -4013,7 +4013,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) in: Select subject Accounting and Finance Business Analytics Economics Economics and Econometrics Entrepreneurship and Innovation Finance Human Resource Management International Business",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -4073,7 +4073,7 @@
         "academic_year": null,
         "excerpt": "1 year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -4081,7 +4081,7 @@
         "academic_year": null,
         "excerpt": "in: Select subject Accounting and Finance Business Analytics Economics Economics and Econometrics Entrepreneurship and Innovation Finance Human Resource Management International Business Leadership and Management Marketing",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -4208,7 +4208,7 @@
         "academic_year": null,
         "excerpt": "Points 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-06T07:45:42Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-vuw-mai-programme",
         "verification_status": "unverified"
       },
@@ -4216,7 +4216,7 @@
         "academic_year": null,
         "excerpt": "1 year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-06T07:45:42Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-vuw-mai-programme",
         "verification_status": "unverified"
       },
@@ -4224,15 +4224,15 @@
         "academic_year": null,
         "excerpt": "Master of Artificial Intelligence | Future students | Te Herenga Waka—Victoria University of Wellington",
         "field_path": "name",
-        "retrieved_at": "2026-12-06T07:45:42Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-vuw-mai-programme",
         "verification_status": "unverified"
       },
       {
         "academic_year": null,
-        "excerpt": "At a glance Get accepted into this qualification",
+        "excerpt": "At a glance International applications are not available",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-06T07:45:42Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-vuw-mai-programme",
         "verification_status": "verified"
       }
@@ -4258,7 +4258,7 @@
     "tuition_raw": null,
     "tuition_status": "unverified",
     "university": "Victoria University of Wellington",
-    "verified_at": "2026-12-06T07:45:42Z"
+    "verified_at": "2026-12-08T11:00:24Z"
   },
   {
     "academic_year": "2027",
@@ -4392,7 +4392,7 @@
         "academic_year": null,
         "excerpt": "Points 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-vuw-mgb-programme",
         "verification_status": "unverified"
       },
@@ -4400,7 +4400,7 @@
         "academic_year": null,
         "excerpt": "1 Year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-vuw-mgb-programme",
         "verification_status": "unverified"
       },
@@ -4408,15 +4408,15 @@
         "academic_year": null,
         "excerpt": "Master of Global Business | Future students | Te Herenga Waka—Victoria University of Wellington",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-vuw-mgb-programme",
         "verification_status": "unverified"
       },
       {
         "academic_year": null,
-        "excerpt": "At a glance Get accepted into this qualification",
+        "excerpt": "At a glance International applications are not available",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-08T11:00:24Z",
         "source_id": "src-nz-vuw-mgb-programme",
         "verification_status": "verified"
       }
@@ -4441,7 +4441,7 @@
     "tuition_raw": null,
     "tuition_status": "unverified",
     "university": "Victoria University of Wellington",
-    "verified_at": "2026-12-03T14:07:01Z"
+    "verified_at": "2026-12-08T11:00:24Z"
   },
   {
     "academic_year": "2027",
