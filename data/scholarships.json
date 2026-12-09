@@ -706,7 +706,7 @@
         "academic_year": null,
         "excerpt": "entro il termine perentorio del 10 dicembre 2026",
         "field_path": "scholarship.deadlines.2026-12-10",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-it-lazio-disco-international-faq",
         "verification_status": "unverified"
       },
@@ -714,7 +714,7 @@
         "academic_year": null,
         "excerpt": "Se hai già un permesso valido: Devi caricarlo entro il 10 febbraio 2027 per la borsa di studio , ed entro il",
         "field_path": "scholarship.deadlines.2027-02-10",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-it-lazio-disco-international-faq",
         "verification_status": "unverified"
       },
@@ -722,7 +722,7 @@
         "academic_year": null,
         "excerpt": "è l’Indicatore della Situazione Economica Equivalente Parificato. Sostituisce l’ISEE per il diritto allo studio se il tuo nucelo familiare risiede o ha redditi in un",
         "field_path": "scholarship.eligibility_text",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-it-lazio-disco-international-faq",
         "verification_status": "verified"
       },
@@ -730,7 +730,7 @@
         "academic_year": null,
         "excerpt": "Se sei un cittadino extra-UE, devi caricare i documenti nella sezione “Profilo” della tua Area Riservata:",
         "field_path": "scholarship.international_eligible",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-it-lazio-disco-international-faq",
         "verification_status": "verified"
       },
@@ -738,7 +738,7 @@
         "academic_year": null,
         "excerpt": "della borsa di studio monetaria. Ad esempio, per la fascia ISEE standard (100%): Lo studente fuori sede ha diritto a una borsa di € 6.571,11",
         "field_path": "scholarship.stipend_amount",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-it-lazio-disco-borsa-fuori-sede",
         "verification_status": "verified"
       }
@@ -788,7 +788,7 @@
         "academic_year": null,
         "excerpt": "administrative fee of about €170. All scholarships include a full tuition-fee waiver, some of them will provide also an additional gross allowance up to 10,000€/year.",
         "field_path": "scholarship.award_type",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-it-polimi-merit-scholarships",
         "verification_status": "verified"
       },
@@ -796,7 +796,7 @@
         "academic_year": null,
         "excerpt": "and private partners, every year Politecnico di Milano offers a number of merit-based scholarships to the most talented international candidates admitted to a Master of",
         "field_path": "scholarship.competitive",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-it-polimi-merit-scholarships",
         "verification_status": "verified"
       },
@@ -804,7 +804,7 @@
         "academic_year": null,
         "excerpt": "A valid certificate of English language proficiency must be submitted within March 4th, 2027 to be considered for a scholarship.",
         "field_path": "scholarship.deadlines.2027-03-04",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-it-polimi-merit-scholarships",
         "verification_status": "verified"
       },
@@ -812,7 +812,7 @@
         "academic_year": null,
         "excerpt": "Only international students who have submitted their admission application to the first year of a Master of Science program taught in English during the Early",
         "field_path": "scholarship.international_eligible",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-it-polimi-merit-scholarships",
         "verification_status": "verified"
       },
@@ -820,7 +820,7 @@
         "academic_year": null,
         "excerpt": "international candidates admitted to a Master of Science programme",
         "field_path": "scholarship.scope_university",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-it-polimi-merit-scholarships",
         "verification_status": "verified"
       }
@@ -951,7 +951,7 @@
         "academic_year": null,
         "excerpt": "The Radboud Scholarship Programme offers talented, highly motivated, non-EU/EEA students with outstanding study results the opportunity to be awarded a partial scholarship for an English-taught",
         "field_path": "scholarship.eligibility_text",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nl-radboud-scholarships",
         "verification_status": "verified"
       },
@@ -959,7 +959,7 @@
         "academic_year": null,
         "excerpt": "The Radboud Scholarship Programme offers talented, highly motivated, non-EU/EEA students with outstanding study results the opportunity to be awarded a partial scholarship for an English-taught",
         "field_path": "scholarship.international_eligible",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nl-radboud-scholarships",
         "verification_status": "verified"
       }
@@ -1663,7 +1663,7 @@
         "academic_year": null,
         "excerpt": "The selection process is very competitive The Manaaki New Zealand Scholarship process is very competitive. Every year we receive over 15,000 applications.",
         "field_path": "scholarship.competitive",
-        "retrieved_at": "2026-12-03T13:52:16Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-manaaki-selection",
         "verification_status": "verified"
       },
@@ -1671,7 +1671,7 @@
         "academic_year": null,
         "excerpt": "The application portal for the 2027 Manaaki New Zealand Scholarships tertiary intake will open on 1 March 2027 and close on 31 March 2027.",
         "field_path": "scholarship.deadlines.2027-03-31",
-        "retrieved_at": "2026-12-03T13:52:16Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-manaaki-tertiary-dates",
         "verification_status": "verified"
       },
@@ -1679,7 +1679,7 @@
         "academic_year": null,
         "excerpt": "One year of full-time work experience (i.e. 30 hours or more per week), OR Two years of part-time work experience (i.e. up to 29 hours",
         "field_path": "scholarship.eligibility_text",
-        "retrieved_at": "2026-12-03T13:52:16Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-manaaki-eligibility-criteria",
         "verification_status": "verified"
       },
@@ -1687,7 +1687,7 @@
         "academic_year": null,
         "excerpt": "Eligible Asian Countries Cambodia, Indonesia, Lao PDR, Malaysia, Nepal, Philippines, Thailand, Timor-Leste, Viet Nam",
         "field_path": "scholarship.international_eligible",
-        "retrieved_at": "2026-12-03T13:52:16Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-manaaki-eligible-countries",
         "verification_status": "verified"
       },
@@ -1695,7 +1695,7 @@
         "academic_year": null,
         "excerpt": "Full tuition fees. Living allowance. This will help with basic living expenses. If you commence your scholarship study programme in your home country, your stipend",
         "field_path": "scholarship.tuition_percent",
-        "retrieved_at": "2026-12-03T13:52:16Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-manaaki-scholar-benefits",
         "verification_status": "unverified"
       }
@@ -2000,7 +2000,7 @@
         "academic_year": null,
         "excerpt": "The scholarship applies for one year of study only, for a student’s first enrolment in that programme.",
         "field_path": "scholarship.award_period",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-vuw-pg-international-scholarship",
         "verification_status": "verified"
       },
@@ -2008,7 +2008,7 @@
         "academic_year": null,
         "excerpt": "International students who are paying full international fees; and",
         "field_path": "scholarship.international_eligible",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-vuw-pg-international-scholarship",
         "verification_status": "verified"
       },
@@ -2016,7 +2016,7 @@
         "academic_year": null,
         "excerpt": "Intending to attain a Master’s degree at Victoria University of Wellington of 120, 180 or 240 points, or a Postgraduate Diploma of 120 points; and",
         "field_path": "scholarship.scope_university",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-vuw-pg-international-scholarship",
         "verification_status": "verified"
       },
@@ -2024,7 +2024,7 @@
         "academic_year": null,
         "excerpt": "This scholarship may be held in conjunction with other scholarships, as long as this is permitted within the regulations of the other scholarship(s).",
         "field_path": "scholarship.stacking_rules",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-vuw-pg-international-scholarship",
         "verification_status": "verified"
       },
@@ -2032,7 +2032,7 @@
         "academic_year": null,
         "excerpt": "The value of the scholarship is NZ$10,000.",
         "field_path": "scholarship.tuition_amount",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-vuw-pg-international-scholarship",
         "verification_status": "verified"
       }

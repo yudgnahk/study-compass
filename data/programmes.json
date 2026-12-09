@@ -14,7 +14,7 @@
         "academic_year": null,
         "excerpt": "2 year(s) full-time",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-au-adelaide-maiml-programme",
         "verification_status": "unverified"
       },
@@ -22,7 +22,7 @@
         "academic_year": null,
         "excerpt": "February, July",
         "field_path": "intakes.au-adelaide-master-aiml-2027-feb.start_date",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-au-adelaide-maiml-programme",
         "verification_status": "unverified"
       },
@@ -30,7 +30,7 @@
         "academic_year": null,
         "excerpt": "February, July",
         "field_path": "intakes.au-adelaide-master-aiml-2027-jul.start_date",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-au-adelaide-maiml-programme",
         "verification_status": "unverified"
       },
@@ -38,7 +38,7 @@
         "academic_year": null,
         "excerpt": "Study Master of Artificial Intelligence and Machine Learning at Adelaide University - Information for International students | Adelaide University",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-au-adelaide-maiml-programme",
         "verification_status": "unverified"
       },
@@ -46,7 +46,7 @@
         "academic_year": "2027",
         "excerpt": "Fees are subject to change annually. Fees are based on the total number of units studied in this program on a full-time annual basis. $57,100",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-au-adelaide-maiml-programme",
         "verification_status": "unverified"
       }
@@ -426,7 +426,7 @@
         "academic_year": null,
         "excerpt": "who meet one of the criteria listed below, are required to pay an additional contribution (€4,175), which will be added to the full tuition fee.",
         "field_path": "other_fees.additional-contribution-for-non-eu-students",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-be-uclouvain-tuition-fee-amount",
         "verification_status": "verified"
       },
@@ -434,7 +434,7 @@
         "academic_year": null,
         "excerpt": "- Citizens of a country mentioned in Annexes 1 to 3 of Circular No. 2026-001",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-be-uclouvain-tuition-fee-amount",
         "verification_status": "verified"
       }
@@ -467,7 +467,7 @@
     "tuition_raw": null,
     "tuition_status": "unverified",
     "university": "UCLouvain",
-    "verified_at": "2026-12-08T11:00:24Z"
+    "verified_at": "2026-12-09T11:39:07Z"
   },
   {
     "academic_year": "2027",
@@ -1131,7 +1131,7 @@
         "academic_year": null,
         "excerpt": "Duration FT-1 Year, PT-2 Years",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1139,7 +1139,7 @@
         "academic_year": null,
         "excerpt": "Closing date for NON EU applicants is 01st July 2027",
         "field_path": "intakes.ie-dcu-master-computing-ai-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1147,7 +1147,7 @@
         "academic_year": null,
         "excerpt": "MSc in Computing",
         "field_path": "name",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1155,7 +1155,7 @@
         "academic_year": null,
         "excerpt": "Non-EU Tuition fee. All programme fees are per annum and subject to an annual increase. Full time EU Status Fee €8,100 Non EU Fee. €25,000",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       }
@@ -1322,7 +1322,7 @@
         "academic_year": null,
         "excerpt": "The full M.Sc. programme, comprising 90 ECTS credits, takes one full calendar year to complete and leads to the qualification of M.Sc. in Computer Science",
         "field_path": "credits",
-        "retrieved_at": "2026-12-05T07:59:10Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
         "verification_status": "unverified"
       },
@@ -1330,7 +1330,7 @@
         "academic_year": null,
         "excerpt": "1 year full-time",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-05T07:59:10Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
         "verification_status": "unverified"
       },
@@ -1338,7 +1338,7 @@
         "academic_year": "2027",
         "excerpt": "Closing Date 30 June 2027",
         "field_path": "intakes.ie-tcd-master-cs-intelligent-systems-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-05T07:59:10Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
         "verification_status": "verified"
       },
@@ -1346,7 +1346,7 @@
         "academic_year": "2027",
         "excerpt": "Next Intake September 2027",
         "field_path": "intakes.ie-tcd-master-cs-intelligent-systems-2027-sep.start_date",
-        "retrieved_at": "2026-12-05T07:59:10Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
         "verification_status": "verified"
       },
@@ -1354,7 +1354,7 @@
         "academic_year": null,
         "excerpt": "Computer Science - Intelligent Systems (M.Sc./P.Grad.Dip)",
         "field_path": "name",
-        "retrieved_at": "2026-12-05T07:59:10Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
         "verification_status": "unverified"
       },
@@ -1362,7 +1362,7 @@
         "academic_year": null,
         "excerpt": "Course Fees For a full list of postgraduate fees, click here .",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-05T07:59:10Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
         "verification_status": "verified"
       }
@@ -1397,7 +1397,7 @@
     "tuition_raw": null,
     "tuition_status": "unverified",
     "university": "Trinity College Dublin",
-    "verified_at": "2026-12-05T07:59:10Z"
+    "verified_at": "2026-12-09T11:39:07Z"
   },
   {
     "academic_year": "2027",
@@ -1998,7 +1998,7 @@
         "academic_year": "2027",
         "excerpt": "September 2027 intake (1st semester) - General call",
         "field_path": "intakes.it-polimi-master-general-2027-sep.start_date",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-it-polimi-lm-deadlines",
         "verification_status": "verified"
       },
@@ -2006,7 +2006,7 @@
         "academic_year": null,
         "excerpt": "Admission to laurea magistrale",
         "field_path": "name",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-it-polimi-lm-deadlines",
         "verification_status": "unverified"
       },
@@ -2014,7 +2014,7 @@
         "academic_year": null,
         "excerpt": "Laurea, Laurea Magistrale and Single-cycle programmes - polimi",
         "field_path": "name",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-it-polimi-lm-fees",
         "verification_status": "unverified"
       },
@@ -2022,7 +2022,7 @@
         "academic_year": null,
         "excerpt": "in Master’s degree programmes with a first-level qualification obtained abroad, who have not been awarded a scholarship by Politecnico di Milano or by other institutions.",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-it-polimi-lm-fees",
         "verification_status": "verified"
       },
@@ -2030,7 +2030,7 @@
         "academic_year": "2026",
         "excerpt": "; for a higher-value ISEE, the amount gradually increases up to a maximum of € 3,943.04",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-it-polimi-lm-fees",
         "verification_status": "verified"
       }
@@ -2065,7 +2065,7 @@
     "tuition_raw": 3943.04,
     "tuition_status": "verified",
     "university": "Politecnico di Milano",
-    "verified_at": "2026-12-08T11:00:24Z"
+    "verified_at": "2026-12-09T11:39:07Z"
   },
   {
     "academic_year": "2027",
@@ -2147,7 +2147,7 @@
         "academic_year": null,
         "excerpt": "Please select your previous education to view the application periods. Application period September intake Applications open from 01 October 2026 Application deadline 01 April 2027",
         "field_path": "intakes.nl-radboud-master-ai-hcis-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nl-radboud-hcis-admission",
         "verification_status": "unverified"
       },
@@ -2155,7 +2155,7 @@
         "academic_year": null,
         "excerpt": "Human Centered Intelligent Systems",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nl-radboud-hcis-admission",
         "verification_status": "unverified"
       },
@@ -2163,7 +2163,7 @@
         "academic_year": null,
         "excerpt": "€19,555.00* * The institutional tuition fees are still subject to change.",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nl-radboud-hcis-tuition",
         "verification_status": "verified"
       },
@@ -2171,7 +2171,7 @@
         "academic_year": "2027",
         "excerpt": "Academic year 2027 - 2028 Statutory tuition fee €2,771.00 Institutional tuition fee EEA €14,399.00* Institutional tuition fee non-EEA €19,555.00*",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nl-radboud-hcis-tuition",
         "verification_status": "unverified"
       }
@@ -2206,7 +2206,7 @@
     "tuition_raw": 19555,
     "tuition_status": "unverified",
     "university": "Radboud University",
-    "verified_at": "2026-12-03T12:31:47Z"
+    "verified_at": "2026-12-09T11:39:07Z"
   },
   {
     "academic_year": "2027",
@@ -2429,7 +2429,7 @@
         "academic_year": "2027",
         "excerpt": "Institutional rate 2026/2027 2027/2028 Institutional rate BSc € 19.906 MSc € 25.633 BSc € 20.563 MSc € 26.479",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T12:40:08Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nl-tudelft-msc-tuition-fees",
         "verification_status": "unverified"
       }
@@ -2942,7 +2942,7 @@
         "academic_year": null,
         "excerpt": "The Master of Artificial Intelligence is made up of 180 points, comprising 120 points of taught courses and a 60-point AI project.",
         "field_path": "credits",
-        "retrieved_at": "2026-12-07T08:29:56Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-canterbury-mai-programme",
         "verification_status": "unverified"
       },
@@ -2950,7 +2950,7 @@
         "academic_year": null,
         "excerpt": "18 months full-time, up to 3 years part-time",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-07T08:29:56Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-canterbury-mai-programme",
         "verification_status": "unverified"
       },
@@ -2958,7 +2958,7 @@
         "academic_year": null,
         "excerpt": "Master of Artificial Intelligence | Master's degree in AI | UC",
         "field_path": "name",
-        "retrieved_at": "2026-12-07T08:29:56Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-canterbury-mai-programme",
         "verification_status": "unverified"
       },
@@ -3010,7 +3010,7 @@
         "academic_year": null,
         "excerpt": "2027 Special Programme Fee: $59,400 (180 points)",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-canterbury-applied-finance-economics-programme",
         "verification_status": "unverified"
       },
@@ -3018,7 +3018,7 @@
         "academic_year": null,
         "excerpt": "12–18 months full-time, up to 4 years part-time",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-canterbury-applied-finance-economics-programme",
         "verification_status": "unverified"
       },
@@ -3026,7 +3026,7 @@
         "academic_year": null,
         "excerpt": "Master of Applied Finance and Economics | UC",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-canterbury-applied-finance-economics-programme",
         "verification_status": "unverified"
       },
@@ -3078,7 +3078,7 @@
         "academic_year": null,
         "excerpt": "2027 Special Programme Fee: $59,400 (180 points)",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-canterbury-business-management-programme",
         "verification_status": "unverified"
       },
@@ -3086,7 +3086,7 @@
         "academic_year": null,
         "excerpt": "1.5 years full-time, up to 4 years part-time",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-canterbury-business-management-programme",
         "verification_status": "unverified"
       },
@@ -3094,7 +3094,7 @@
         "academic_year": null,
         "excerpt": "Master of Business Management | MBM | UC",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-canterbury-business-management-programme",
         "verification_status": "unverified"
       },
@@ -3145,7 +3145,7 @@
         "academic_year": null,
         "excerpt": "2027 Special Programme Fee: $59,400 (180 points)",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-canterbury-commerce-programme",
         "verification_status": "unverified"
       },
@@ -3153,7 +3153,7 @@
         "academic_year": null,
         "excerpt": "12–18 months full-time, up to 4 years part-time",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-canterbury-commerce-programme",
         "verification_status": "unverified"
       },
@@ -3161,7 +3161,7 @@
         "academic_year": null,
         "excerpt": "Master of Commerce | MCom | UC",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-canterbury-commerce-programme",
         "verification_status": "unverified"
       },
@@ -3213,7 +3213,7 @@
         "academic_year": null,
         "excerpt": "2027 Special Programme Fee: $59,400 (180 points)",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-canterbury-financial-analysis-programme",
         "verification_status": "unverified"
       },
@@ -3221,7 +3221,7 @@
         "academic_year": null,
         "excerpt": "18 months full-time, up to 4 years part-time",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-canterbury-financial-analysis-programme",
         "verification_status": "unverified"
       },
@@ -3229,7 +3229,7 @@
         "academic_year": null,
         "excerpt": "Master of Financial Analysis | UC",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-canterbury-financial-analysis-programme",
         "verification_status": "unverified"
       },
@@ -3280,7 +3280,7 @@
         "academic_year": null,
         "excerpt": "2027 Special Programme Fee: $59,400 (180 points)",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-canterbury-marketing-programme",
         "verification_status": "unverified"
       },
@@ -3288,7 +3288,7 @@
         "academic_year": null,
         "excerpt": "18 months full-time, up to 4 years part-time",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-canterbury-marketing-programme",
         "verification_status": "unverified"
       },
@@ -3296,7 +3296,7 @@
         "academic_year": null,
         "excerpt": "Master of Marketing | NZ Master's Degree Programme | UC",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-canterbury-marketing-programme",
         "verification_status": "unverified"
       },
@@ -4208,7 +4208,7 @@
         "academic_year": null,
         "excerpt": "Points 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-vuw-mai-programme",
         "verification_status": "unverified"
       },
@@ -4216,7 +4216,7 @@
         "academic_year": null,
         "excerpt": "1 year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-vuw-mai-programme",
         "verification_status": "unverified"
       },
@@ -4224,15 +4224,15 @@
         "academic_year": null,
         "excerpt": "Master of Artificial Intelligence | Future students | Te Herenga Waka—Victoria University of Wellington",
         "field_path": "name",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-vuw-mai-programme",
         "verification_status": "unverified"
       },
       {
         "academic_year": null,
-        "excerpt": "At a glance International applications are not available",
+        "excerpt": "At a glance Get accepted into this qualification",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-vuw-mai-programme",
         "verification_status": "verified"
       }
@@ -4258,7 +4258,7 @@
     "tuition_raw": null,
     "tuition_status": "unverified",
     "university": "Victoria University of Wellington",
-    "verified_at": "2026-12-08T11:00:24Z"
+    "verified_at": "2026-12-09T11:39:07Z"
   },
   {
     "academic_year": "2027",
@@ -4392,7 +4392,7 @@
         "academic_year": null,
         "excerpt": "Points 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-vuw-mgb-programme",
         "verification_status": "unverified"
       },
@@ -4400,7 +4400,7 @@
         "academic_year": null,
         "excerpt": "1 Year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-vuw-mgb-programme",
         "verification_status": "unverified"
       },
@@ -4408,15 +4408,15 @@
         "academic_year": null,
         "excerpt": "Master of Global Business | Future students | Te Herenga Waka—Victoria University of Wellington",
         "field_path": "name",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-vuw-mgb-programme",
         "verification_status": "unverified"
       },
       {
         "academic_year": null,
-        "excerpt": "At a glance International applications are not available",
+        "excerpt": "At a glance Get accepted into this qualification",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-09T11:39:07Z",
         "source_id": "src-nz-vuw-mgb-programme",
         "verification_status": "verified"
       }
@@ -4441,7 +4441,7 @@
     "tuition_raw": null,
     "tuition_status": "unverified",
     "university": "Victoria University of Wellington",
-    "verified_at": "2026-12-08T11:00:24Z"
+    "verified_at": "2026-12-09T11:39:07Z"
   },
   {
     "academic_year": "2027",
