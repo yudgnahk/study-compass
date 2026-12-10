@@ -114,7 +114,7 @@ Cloudflare config (verify account/zone access before deployment):
   "routes": [{ "pattern": "study.codience.tech", "custom_domain": true }]
 }
 ```
-Build `npm ci && npm run build`; deploy `npx wrangler deploy`. Pin dependencies and commit lockfile. Secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID; optional LLM_API_KEY. Scope token to required Worker/zone permissions. Never expose secrets in public JSON or logs. Domain ownership/permission and current free-tier limits must be checked before launch.
+Build `pnpm install --frozen-lockfile && pnpm run build`; deploy `pnpm exec wrangler deploy`. Pin dependencies and commit pnpm-lock.yaml. Secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID; optional LLM_API_KEY. Scope token to required Worker/zone permissions. Never expose secrets in public JSON or logs. Domain ownership/permission and current free-tier limits must be checked before launch.
 
 ## 11. Acceptance criteria
 - Existing research imported with source provenance and unverified labels; duplicates reviewed; no invented amounts.

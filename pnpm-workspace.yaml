@@ -1,0 +1,5 @@
+# Allow dependency build scripts (pnpm 12 blocks them by default).
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true

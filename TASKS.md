@@ -4,7 +4,7 @@ Goal: ship SPEC.md MVP. This file is the single checklist; agents update only th
 
 ## Decisions
 - D1 (2026-12-03): No V4 seed. All data is crawled from scratch from official pages; §11/§12 "import V4" is N/A.
-- D2: Python 3.12 via uv; Node 22 + npm, pinned deps, lockfile committed.
+- D2: Python 3.12 via uv; Node 22 + pnpm, pinned deps, lockfile committed.
 - D3: No LLM extraction, no shadcn/ui (Tailwind only).
 - D4: FX = fixed SPEC snapshot (EUR 31000, NZD 15500, USD 26000 VND); other currencies convert to null.
 - D5: No real Telegram send (deferred). Superseded for GitHub/deploy by D8/D9.
@@ -14,7 +14,7 @@ Goal: ship SPEC.md MVP. This file is the single checklist; agents update only th
 - D9 (2026-12-03): Deploy to Cloudflare approved: account `b6568720b132d6eeefd1dc869fec9ce1` (owns active zone `codience.tech`), domain `study.codience.tech`. Telegram deferred (notify.py dry-run only).
 
 ## Phase 1 — Scaffold, schemas, fixtures
-- [x] Astro + React + TS + Tailwind scaffold builds (`npm run build`)
+- [x] Astro + React + TS + Tailwind scaffold builds (`pnpm run build`)
 - [x] `wrangler.jsonc` per SPEC §10 (not deployed)
 - [x] Crawler skeleton (`crawler/`, uv, py3.12), Pydantic models for §5 entities
 - [x] JSON Schemas generated from models; `validate.py` + tests

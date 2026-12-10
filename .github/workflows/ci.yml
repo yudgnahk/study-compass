@@ -24,8 +24,8 @@ jobs:
         working-directory: crawler
         run: uv run python validate.py
       - name: Site tests
-        run: npm test
+        run: pnpm test
       - name: Type check
-        run: npm run check
+        run: pnpm run check
       - name: Build
-        run: npm run build
+        run: pnpm run build

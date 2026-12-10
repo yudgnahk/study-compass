@@ -35,5 +35,6 @@
     "@tailwindcss/vite": {
       "vite": "7.3.8"
     }
-  }
+  },
+  "packageManager": "pnpm@12.26.0"
 }
