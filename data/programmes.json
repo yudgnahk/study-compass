@@ -542,7 +542,7 @@
         "academic_year": null,
         "excerpt": "Computer Science M.Sc. (INT)",
         "field_path": "name",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-de-kit-informatics-int-programme",
         "verification_status": "unverified"
       },
@@ -593,7 +593,7 @@
         "academic_year": null,
         "excerpt": "ECTS credits : approx. 120",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-de-mannheim-mmds-programme",
         "verification_status": "unverified"
       },
@@ -601,7 +601,7 @@
         "academic_year": null,
         "excerpt": "Standard period of study : 4 semesters (2 years)",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-de-mannheim-mmds-programme",
         "verification_status": "unverified"
       },
@@ -609,7 +609,7 @@
         "academic_year": null,
         "excerpt": "Mannheim Master in Data Science (taught in English) 1 April – 15 May 15 October – 15 November",
         "field_path": "intakes.de-mannheim-master-ds-2027-fall.application_deadline",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-de-mannheim-application-deadlines",
         "verification_status": "unverified"
       },
@@ -617,7 +617,7 @@
         "academic_year": null,
         "excerpt": "Mannheim Master in Data Science (taught in English) 1 April – 15 May 15 October – 15 November",
         "field_path": "intakes.de-mannheim-master-ds-2027-spring.application_deadline",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-de-mannheim-application-deadlines",
         "verification_status": "unverified"
       },
@@ -625,7 +625,7 @@
         "academic_year": null,
         "excerpt": "Mannheim Master in Data Science (taught in English) 1 April – 15 May 15 October – 15 November",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-de-mannheim-application-deadlines",
         "verification_status": "unverified"
       },
@@ -633,7 +633,7 @@
         "academic_year": null,
         "excerpt": "Mannheim Master in Data Science | University of Mannheim",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-de-mannheim-mmds-programme",
         "verification_status": "unverified"
       },
@@ -641,7 +641,7 @@
         "academic_year": null,
         "excerpt": "education institution in Baden-Württemberg are obliged to pay tuition fees for international students in the amount of 1,500 euros per semester, in addition to the",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-de-mannheim-tuition-international",
         "verification_status": "unverified"
       }
@@ -1131,7 +1131,7 @@
         "academic_year": null,
         "excerpt": "Duration FT-1 Year, PT-2 Years",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1139,7 +1139,7 @@
         "academic_year": null,
         "excerpt": "Closing date for NON EU applicants is 01st July 2027",
         "field_path": "intakes.ie-dcu-master-computing-ai-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1147,7 +1147,7 @@
         "academic_year": null,
         "excerpt": "MSc in Computing",
         "field_path": "name",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1155,7 +1155,7 @@
         "academic_year": null,
         "excerpt": "Non-EU Tuition fee. All programme fees are per annum and subject to an annual increase. Full time EU Status Fee €8,100 Non EU Fee. €25,000",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       }
@@ -1247,7 +1247,7 @@
         "academic_year": null,
         "excerpt": "International (non-EU) Fee (Total incl levies)",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-ie-galway-pg-fees-2027-28",
         "verification_status": "verified"
       },
@@ -1305,7 +1305,7 @@
     "tuition_raw": 29300,
     "tuition_status": "verified",
     "university": "University of Galway",
-    "verified_at": "2026-12-10T14:35:03Z"
+    "verified_at": "2026-12-11T15:23:29Z"
   },
   {
     "academic_year": "2027",
@@ -2147,7 +2147,7 @@
         "academic_year": null,
         "excerpt": "Please select your previous education to view the application periods. Application period September intake Applications open from 01 October 2026 Application deadline 01 April 2027",
         "field_path": "intakes.nl-radboud-master-ai-hcis-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nl-radboud-hcis-admission",
         "verification_status": "unverified"
       },
@@ -2155,7 +2155,7 @@
         "academic_year": null,
         "excerpt": "Human Centered Intelligent Systems",
         "field_path": "name",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nl-radboud-hcis-admission",
         "verification_status": "unverified"
       },
@@ -2163,7 +2163,7 @@
         "academic_year": null,
         "excerpt": "€19,555.00* * The institutional tuition fees are still subject to change.",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nl-radboud-hcis-tuition",
         "verification_status": "verified"
       },
@@ -2171,7 +2171,7 @@
         "academic_year": "2027",
         "excerpt": "Academic year 2027 - 2028 Statutory tuition fee €2,771.00 Institutional tuition fee EEA €14,399.00* Institutional tuition fee non-EEA €19,555.00*",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nl-radboud-hcis-tuition",
         "verification_status": "unverified"
       }
@@ -2206,7 +2206,7 @@
     "tuition_raw": 19555,
     "tuition_status": "unverified",
     "university": "Radboud University",
-    "verified_at": "2026-12-10T14:35:03Z"
+    "verified_at": "2026-12-11T15:23:29Z"
   },
   {
     "academic_year": "2027",
@@ -2223,7 +2223,7 @@
         "academic_year": null,
         "excerpt": "24 months (120 EC)",
         "field_path": "credits",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nl-rug-ai-programme",
         "verification_status": "unverified"
       },
@@ -2231,7 +2231,7 @@
         "academic_year": null,
         "excerpt": "24 months (120 EC)",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nl-rug-ai-programme",
         "verification_status": "unverified"
       },
@@ -2239,7 +2239,7 @@
         "academic_year": "2027",
         "excerpt": "non-EU/EEA students 01 May 2027 01 September 2027",
         "field_path": "intakes.nl-rug-master-ai-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nl-rug-ai-programme",
         "verification_status": "verified"
       },
@@ -2247,7 +2247,7 @@
         "academic_year": "2027",
         "excerpt": "non-EU/EEA students 01 May 2027 01 September 2027",
         "field_path": "intakes.nl-rug-master-ai-2027-sep.start_date",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nl-rug-ai-programme",
         "verification_status": "verified"
       },
@@ -2255,7 +2255,7 @@
         "academic_year": null,
         "excerpt": "MSc in Artificial Intelligence",
         "field_path": "name",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nl-rug-ai-programme",
         "verification_status": "unverified"
       },
@@ -2263,7 +2263,7 @@
         "academic_year": "2027",
         "excerpt": "non-EU/EEA 2027-2028 € 24900 full-time",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nl-rug-ai-programme",
         "verification_status": "unverified"
       }
@@ -2297,7 +2297,7 @@
     "tuition_raw": 24900,
     "tuition_status": "unverified",
     "university": "University of Groningen",
-    "verified_at": "2026-12-04T13:29:02Z"
+    "verified_at": "2026-12-11T15:23:29Z"
   },
   {
     "academic_year": "2027",
@@ -2314,7 +2314,7 @@
         "academic_year": null,
         "excerpt": "24 months (120 EC)",
         "field_path": "credits",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nl-rug-cs-programme",
         "verification_status": "unverified"
       },
@@ -2322,7 +2322,7 @@
         "academic_year": null,
         "excerpt": "24 months (120 EC)",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nl-rug-cs-programme",
         "verification_status": "unverified"
       },
@@ -2330,7 +2330,7 @@
         "academic_year": "2027",
         "excerpt": "non-EU/EEA students 01 May 2027 01 September 2027",
         "field_path": "intakes.nl-rug-master-cs-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nl-rug-cs-programme",
         "verification_status": "verified"
       },
@@ -2338,7 +2338,7 @@
         "academic_year": "2027",
         "excerpt": "non-EU/EEA students 01 May 2027 01 September 2027",
         "field_path": "intakes.nl-rug-master-cs-2027-sep.start_date",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nl-rug-cs-programme",
         "verification_status": "verified"
       },
@@ -2346,7 +2346,7 @@
         "academic_year": null,
         "excerpt": "MSc in Computing Science",
         "field_path": "name",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nl-rug-cs-programme",
         "verification_status": "unverified"
       },
@@ -2354,7 +2354,7 @@
         "academic_year": "2027",
         "excerpt": "non-EU/EEA 2027-2028 € 24900 full-time",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nl-rug-cs-programme",
         "verification_status": "unverified"
       }
@@ -2388,7 +2388,7 @@
     "tuition_raw": 24900,
     "tuition_status": "unverified",
     "university": "University of Groningen",
-    "verified_at": "2026-12-10T14:35:03Z"
+    "verified_at": "2026-12-11T15:23:29Z"
   },
   {
     "academic_year": "2027",
@@ -2405,7 +2405,7 @@
         "academic_year": null,
         "excerpt": "120 EC, 24 Months",
         "field_path": "credits",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nl-tudelft-cs-msc-programme",
         "verification_status": "unverified"
       },
@@ -2413,7 +2413,7 @@
         "academic_year": null,
         "excerpt": "120 EC, 24 Months",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nl-tudelft-cs-msc-programme",
         "verification_status": "unverified"
       },
@@ -2421,7 +2421,7 @@
         "academic_year": null,
         "excerpt": "Master of Computer Science",
         "field_path": "name",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nl-tudelft-cs-msc-programme",
         "verification_status": "unverified"
       },
@@ -2429,7 +2429,7 @@
         "academic_year": "2027",
         "excerpt": "Institutional rate 2026/2027 2027/2028 Institutional rate BSc € 19.906 MSc € 25.633 BSc € 20.563 MSc € 26.479",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nl-tudelft-msc-tuition-fees",
         "verification_status": "unverified"
       }
@@ -2472,7 +2472,7 @@
         "academic_year": null,
         "excerpt": "PhD Programme Learn more about the PhD Programme at TU Delft.",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nl-tudelft-phd-fees-funding",
         "verification_status": "unverified"
       },
@@ -2480,7 +2480,7 @@
         "academic_year": null,
         "excerpt": "to the cost of supporting and training you as a PhD candidate, and use general campus facilities: 11,000 euros per PhD programme at TU Delft.",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nl-tudelft-phd-fees-funding",
         "verification_status": "unverified"
       }
@@ -3078,7 +3078,7 @@
         "academic_year": null,
         "excerpt": "2027 Special Programme Fee: $59,400 (180 points)",
         "field_path": "credits",
-        "retrieved_at": "2026-12-09T11:39:07Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nz-canterbury-business-management-programme",
         "verification_status": "unverified"
       },
@@ -3086,7 +3086,7 @@
         "academic_year": null,
         "excerpt": "1.5 years full-time, up to 4 years part-time",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-09T11:39:07Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nz-canterbury-business-management-programme",
         "verification_status": "unverified"
       },
@@ -3094,7 +3094,7 @@
         "academic_year": null,
         "excerpt": "Master of Business Management | MBM | UC",
         "field_path": "name",
-        "retrieved_at": "2026-12-09T11:39:07Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nz-canterbury-business-management-programme",
         "verification_status": "unverified"
       },
@@ -3145,7 +3145,7 @@
         "academic_year": null,
         "excerpt": "2027 Special Programme Fee: $59,400 (180 points)",
         "field_path": "credits",
-        "retrieved_at": "2026-12-09T11:39:07Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nz-canterbury-commerce-programme",
         "verification_status": "unverified"
       },
@@ -3153,7 +3153,7 @@
         "academic_year": null,
         "excerpt": "12–18 months full-time, up to 4 years part-time",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-09T11:39:07Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nz-canterbury-commerce-programme",
         "verification_status": "unverified"
       },
@@ -3161,7 +3161,7 @@
         "academic_year": null,
         "excerpt": "Master of Commerce | MCom | UC",
         "field_path": "name",
-        "retrieved_at": "2026-12-09T11:39:07Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nz-canterbury-commerce-programme",
         "verification_status": "unverified"
       },
@@ -3724,7 +3724,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-05T07:59:10Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -3748,7 +3748,7 @@
         "academic_year": "2027",
         "excerpt": "Accounting and Finance $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-05T07:59:10Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -3793,7 +3793,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-05T07:59:10Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -3817,7 +3817,7 @@
         "academic_year": "2027",
         "excerpt": "Business Analytics $68,145",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-05T07:59:10Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -3861,7 +3861,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-05T07:59:10Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -3885,7 +3885,7 @@
         "academic_year": "2027",
         "excerpt": "Finance $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-05T07:59:10Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -3929,7 +3929,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-05T07:59:10Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -3953,7 +3953,7 @@
         "academic_year": "2027",
         "excerpt": "International Business $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-05T07:59:10Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -3997,7 +3997,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-05T07:59:10Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -4021,7 +4021,7 @@
         "academic_year": "2027",
         "excerpt": "Leadership and Management $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-05T07:59:10Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -4065,7 +4065,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-05T07:59:10Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -4089,7 +4089,7 @@
         "academic_year": "2027",
         "excerpt": "Marketing $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-05T07:59:10Z",
+        "retrieved_at": "2026-12-11T15:23:29Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
