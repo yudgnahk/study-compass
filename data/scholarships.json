@@ -1778,7 +1778,7 @@
     "tuition_amount": 10000,
     "tuition_percent": null,
     "university": "Massey University",
-    "verification_status": "verified"
+    "verification_status": "stale"
   },
   {
     "amount_is_cap": true,
