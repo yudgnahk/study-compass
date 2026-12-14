@@ -1,5 +1,27 @@
 [
   {
+    "detected_at": "2026-12-14T14:25:40Z",
+    "entity_id": "be-kuleuven-master-ai-2027",
+    "event_type": "tuition_changed",
+    "field": "tuition_raw",
+    "id": "bc152d564aa22cb6",
+    "new_value": 11889.4,
+    "old_value": 9493.92,
+    "source_id": "src-be-kuleuven-mai-application",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-14T14:25:40Z",
+    "entity_id": "au-unsw-master-it-2026",
+    "event_type": "tuition_changed",
+    "field": "tuition_raw",
+    "id": "a72fd03a81142ecf",
+    "new_value": 136500,
+    "old_value": 130500,
+    "source_id": "src-au-unsw-mit-programme",
+    "verification_status": "unverified"
+  },
+  {
     "detected_at": "2026-12-08T11:00:24Z",
     "entity_id": "be-vub-master-cs-2027",
     "event_type": "removed",

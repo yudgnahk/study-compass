@@ -273,9 +273,9 @@
     "evidence": [
       {
         "academic_year": null,
-        "excerpt": "For the 2026-2027 academic year, tuition fees will be reduced to €5,613.12 per year. The updated amount for the 2027-2028 academic year will be published",
+        "excerpt": "For the 2026-2027 academic year, tuition fees will be reduced to €5,613.12 per year. For the academic year 2027-2028, the reduced fee will be €",
         "field_path": "scholarship.award_period",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-14T14:25:40Z",
         "source_id": "src-be-kuleuven-mai-fee-waiver",
         "verification_status": "verified"
       },
@@ -283,7 +283,7 @@
         "academic_year": null,
         "excerpt": "fee waivers will be granted to students who have not been active professionally and who apply for the Master of Artificial Intelligence no later than",
         "field_path": "scholarship.eligibility_text",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-14T14:25:40Z",
         "source_id": "src-be-kuleuven-mai-fee-waiver",
         "verification_status": "verified"
       },
@@ -291,7 +291,7 @@
         "academic_year": null,
         "excerpt": "Eligible programme(s) Advanced Master of Artificial Intelligence",
         "field_path": "scholarship.eligible_programme_ids",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-14T14:25:40Z",
         "source_id": "src-be-kuleuven-mai-fee-waiver",
         "verification_status": "verified"
       },
@@ -299,7 +299,7 @@
         "academic_year": null,
         "excerpt": "Eligible nationalities All nationalities are eligible.",
         "field_path": "scholarship.international_eligible",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-14T14:25:40Z",
         "source_id": "src-be-kuleuven-mai-fee-waiver",
         "verification_status": "verified"
       },
@@ -307,7 +307,7 @@
         "academic_year": null,
         "excerpt": "Duration Max. one academic year",
         "field_path": "scholarship.renewal_conditions",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-14T14:25:40Z",
         "source_id": "src-be-kuleuven-mai-fee-waiver",
         "verification_status": "verified"
       }
