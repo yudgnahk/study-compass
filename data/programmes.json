@@ -106,7 +106,7 @@
         "academic_year": "2027",
         "excerpt": "2 year full-time",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-au-anu-mmlcv-programme",
         "verification_status": "verified"
       },
@@ -114,7 +114,7 @@
         "academic_year": "2027",
         "excerpt": "Master of Machine Learning and Computer Vision - ANU",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-au-anu-mmlcv-programme",
         "verification_status": "verified"
       },
@@ -122,7 +122,7 @@
         "academic_year": "2027",
         "excerpt": "Annual indicative fee for international students $57,640.00",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-au-anu-mmlcv-programme",
         "verification_status": "unverified"
       }
@@ -148,7 +148,7 @@
     "tuition_raw": 57640,
     "tuition_status": "unverified",
     "university": "Australian National University",
-    "verified_at": "2026-12-03T12:16:01Z"
+    "verified_at": "2026-12-15T19:39:41Z"
   },
   {
     "academic_year": "2026",
@@ -702,7 +702,7 @@
         "academic_year": null,
         "excerpt": "The master's programme comprises 120 CP:",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-de-saarland-dsai-programme",
         "verification_status": "unverified"
       },
@@ -710,7 +710,7 @@
         "academic_year": null,
         "excerpt": "Standard period of study 4 semesters",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-de-saarland-dsai-programme",
         "verification_status": "unverified"
       },
@@ -718,7 +718,7 @@
         "academic_year": null,
         "excerpt": "Data Science and Artificial Intelligence (M.Sc.) | Universität des Saarlandes",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-de-saarland-dsai-programme",
         "verification_status": "unverified"
       },
@@ -726,7 +726,7 @@
         "academic_year": null,
         "excerpt": "Tuition fees Not applicable Semester fee See",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-de-saarland-dsai-programme",
         "verification_status": "verified"
       },
@@ -734,7 +734,7 @@
         "academic_year": null,
         "excerpt": "If you are studying for a first degree or you are on a consecutive Master's degree programme, there are no tuition fees, but you will",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-de-saarland-fees",
         "verification_status": "verified"
       }
@@ -761,7 +761,7 @@
     "tuition_raw": 0,
     "tuition_status": "verified",
     "university": "Saarland University",
-    "verified_at": "2026-12-03T14:07:01Z"
+    "verified_at": "2026-12-15T19:39:41Z"
   },
   {
     "academic_year": "2027",
@@ -947,7 +947,7 @@
         "academic_year": null,
         "excerpt": "Credits: 120 ECTS",
         "field_path": "credits",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-de-tum-informatics-programme",
         "verification_status": "unverified"
       },
@@ -955,7 +955,7 @@
         "academic_year": null,
         "excerpt": "Standard Duration of Studies : 4 semesters",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-de-tum-informatics-programme",
         "verification_status": "unverified"
       },
@@ -963,7 +963,7 @@
         "academic_year": null,
         "excerpt": "Master Informatics Interdisciplinary Project Curriculum",
         "field_path": "name",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-de-tum-informatics-programme",
         "verification_status": "unverified"
       }
@@ -1131,7 +1131,7 @@
         "academic_year": null,
         "excerpt": "Duration FT-1 Year, PT-2 Years",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1139,7 +1139,7 @@
         "academic_year": null,
         "excerpt": "Closing date for NON EU applicants is 01st July 2027",
         "field_path": "intakes.ie-dcu-master-computing-ai-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1147,7 +1147,7 @@
         "academic_year": null,
         "excerpt": "MSc in Computing",
         "field_path": "name",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1155,7 +1155,7 @@
         "academic_year": null,
         "excerpt": "Non-EU Tuition fee. All programme fees are per annum and subject to an annual increase. Full time EU Status Fee €8,100 Non EU Fee. €25,000",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       }
@@ -1207,7 +1207,7 @@
         "academic_year": null,
         "excerpt": "ECTS Weighting 90",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T12:40:08Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-ie-galway-cs-ai-programme",
         "verification_status": "unverified"
       },
@@ -1215,7 +1215,7 @@
         "academic_year": null,
         "excerpt": "1 year, full-time",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T12:40:08Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-ie-galway-cs-ai-programme",
         "verification_status": "unverified"
       },
@@ -1223,7 +1223,7 @@
         "academic_year": null,
         "excerpt": "Next Intake September 2027",
         "field_path": "intakes.ie-galway-master-cs-ai-2027-sep.start_date",
-        "retrieved_at": "2026-12-03T12:40:08Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-ie-galway-cs-ai-programme",
         "verification_status": "unverified"
       },
@@ -1231,7 +1231,7 @@
         "academic_year": null,
         "excerpt": "MSc (Computer Science-Artificial Intelligence)",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:40:08Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-ie-galway-cs-ai-programme",
         "verification_status": "unverified"
       },
@@ -1239,7 +1239,7 @@
         "academic_year": null,
         "excerpt": "Levy Total Fee Total EU Fee Total Non-EU Fee Masters Full Time 1 € 9,150 € - € 29,300 € 150",
         "field_path": "other_fees.student-levy",
-        "retrieved_at": "2026-12-03T12:40:08Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-ie-galway-cs-ai-programme",
         "verification_status": "verified"
       },
@@ -1247,7 +1247,7 @@
         "academic_year": null,
         "excerpt": "International (non-EU) Fee (Total incl levies)",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-11T15:23:29Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-ie-galway-pg-fees-2027-28",
         "verification_status": "verified"
       },
@@ -1255,7 +1255,7 @@
         "academic_year": "2027",
         "excerpt": "Non-EU Tuition Levy Total Fee Total EU Fee Total Non-EU Fee Masters Full Time 1 € 9,150 € - € 29,300",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T12:40:08Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-ie-galway-cs-ai-programme",
         "verification_status": "verified"
       },
@@ -1305,7 +1305,7 @@
     "tuition_raw": 29300,
     "tuition_status": "verified",
     "university": "University of Galway",
-    "verified_at": "2026-12-11T15:23:29Z"
+    "verified_at": "2026-12-15T19:39:41Z"
   },
   {
     "academic_year": "2027",
@@ -1322,7 +1322,7 @@
         "academic_year": null,
         "excerpt": "The full M.Sc. programme, comprising 90 ECTS credits, takes one full calendar year to complete and leads to the qualification of M.Sc. in Computer Science",
         "field_path": "credits",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
         "verification_status": "unverified"
       },
@@ -1330,7 +1330,7 @@
         "academic_year": null,
         "excerpt": "1 year full-time",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
         "verification_status": "unverified"
       },
@@ -1338,7 +1338,7 @@
         "academic_year": "2027",
         "excerpt": "Closing Date 30 June 2027",
         "field_path": "intakes.ie-tcd-master-cs-intelligent-systems-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
         "verification_status": "verified"
       },
@@ -1346,7 +1346,7 @@
         "academic_year": "2027",
         "excerpt": "Next Intake September 2027",
         "field_path": "intakes.ie-tcd-master-cs-intelligent-systems-2027-sep.start_date",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
         "verification_status": "verified"
       },
@@ -1354,7 +1354,7 @@
         "academic_year": null,
         "excerpt": "Computer Science - Intelligent Systems (M.Sc./P.Grad.Dip)",
         "field_path": "name",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
         "verification_status": "unverified"
       },
@@ -1362,7 +1362,7 @@
         "academic_year": null,
         "excerpt": "Course Fees For a full list of postgraduate fees, click here .",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-ie-tcd-cs-intelligent-systems-programme",
         "verification_status": "verified"
       }
@@ -1397,7 +1397,7 @@
     "tuition_raw": null,
     "tuition_status": "unverified",
     "university": "Trinity College Dublin",
-    "verified_at": "2026-12-14T14:25:40Z"
+    "verified_at": "2026-12-15T19:39:41Z"
   },
   {
     "academic_year": "2027",
@@ -2090,7 +2090,7 @@
         "academic_year": null,
         "excerpt": "a fixed instalment of €157.04",
         "field_path": "other_fees.fixed-instalment-always-due",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-it-unibo-tuition-fees",
         "verification_status": "verified"
       },
@@ -2098,7 +2098,7 @@
         "academic_year": null,
         "excerpt": "programme you want to enrol on) for an amount equal to the maximum all-inclusive contribution set for the programme you are enrolling on, plus the",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-it-unibo-tuition-fees",
         "verification_status": "verified"
       }
@@ -2130,7 +2130,7 @@
     "tuition_raw": null,
     "tuition_status": "unverified",
     "university": "University of Bologna",
-    "verified_at": "2026-12-03T12:31:47Z"
+    "verified_at": "2026-12-15T19:39:41Z"
   },
   {
     "academic_year": "2027",
@@ -2405,7 +2405,7 @@
         "academic_year": null,
         "excerpt": "120 EC, 24 Months",
         "field_path": "credits",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-nl-tudelft-cs-msc-programme",
         "verification_status": "unverified"
       },
@@ -2413,7 +2413,7 @@
         "academic_year": null,
         "excerpt": "120 EC, 24 Months",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-nl-tudelft-cs-msc-programme",
         "verification_status": "unverified"
       },
@@ -2421,7 +2421,7 @@
         "academic_year": null,
         "excerpt": "Master of Computer Science",
         "field_path": "name",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-nl-tudelft-cs-msc-programme",
         "verification_status": "unverified"
       },
@@ -2942,7 +2942,7 @@
         "academic_year": null,
         "excerpt": "The Master of Artificial Intelligence is made up of 180 points, comprising 120 points of taught courses and a 60-point AI project.",
         "field_path": "credits",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-nz-canterbury-mai-programme",
         "verification_status": "unverified"
       },
@@ -2950,7 +2950,7 @@
         "academic_year": null,
         "excerpt": "18 months full-time, up to 4 years part-time",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-nz-canterbury-mai-programme",
         "verification_status": "unverified"
       },
@@ -2958,7 +2958,7 @@
         "academic_year": null,
         "excerpt": "Master of Artificial Intelligence | Master's degree in AI | UC",
         "field_path": "name",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-nz-canterbury-mai-programme",
         "verification_status": "unverified"
       },
@@ -4133,7 +4133,7 @@
         "academic_year": null,
         "excerpt": "Credits 180 (1.5 EFTS)",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-nz-unitec-mab-programme",
         "verification_status": "unverified"
       },
@@ -4141,7 +4141,7 @@
         "academic_year": null,
         "excerpt": "Full-time for 18 months. Part-time options available.",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-nz-unitec-mab-programme",
         "verification_status": "unverified"
       },
@@ -4149,7 +4149,7 @@
         "academic_year": null,
         "excerpt": "Master of Applied Business – Unitec",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-nz-unitec-mab-programme",
         "verification_status": "unverified"
       },
@@ -4157,7 +4157,7 @@
         "academic_year": null,
         "excerpt": "$31,327.20 (NZD) (approximate fees for 120 credits). Save up to $3,000 (NZD) with the Unitec International Study Grant 2027.",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-nz-unitec-mab-programme",
         "verification_status": "verified"
       },
@@ -4191,7 +4191,7 @@
     "tuition_raw": 31327.2,
     "tuition_status": "unverified",
     "university": "Unitec",
-    "verified_at": "2026-12-03T12:16:01Z"
+    "verified_at": "2026-12-15T19:39:41Z"
   },
   {
     "academic_year": "2027",
@@ -4208,7 +4208,7 @@
         "academic_year": null,
         "excerpt": "Points 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-nz-vuw-mai-programme",
         "verification_status": "unverified"
       },
@@ -4216,7 +4216,7 @@
         "academic_year": null,
         "excerpt": "1 year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-nz-vuw-mai-programme",
         "verification_status": "unverified"
       },
@@ -4224,7 +4224,7 @@
         "academic_year": null,
         "excerpt": "Master of Artificial Intelligence | Future students | Te Herenga Waka—Victoria University of Wellington",
         "field_path": "name",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-nz-vuw-mai-programme",
         "verification_status": "unverified"
       },
@@ -4232,7 +4232,7 @@
         "academic_year": null,
         "excerpt": "At a glance Get accepted into this qualification",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-nz-vuw-mai-programme",
         "verification_status": "verified"
       }
@@ -4258,7 +4258,7 @@
     "tuition_raw": null,
     "tuition_status": "unverified",
     "university": "Victoria University of Wellington",
-    "verified_at": "2026-12-14T14:25:40Z"
+    "verified_at": "2026-12-15T19:39:41Z"
   },
   {
     "academic_year": "2027",
@@ -4392,7 +4392,7 @@
         "academic_year": null,
         "excerpt": "Points 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-nz-vuw-mgb-programme",
         "verification_status": "unverified"
       },
@@ -4400,7 +4400,7 @@
         "academic_year": null,
         "excerpt": "1 Year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-nz-vuw-mgb-programme",
         "verification_status": "unverified"
       },
@@ -4408,7 +4408,7 @@
         "academic_year": null,
         "excerpt": "Master of Global Business | Future students | Te Herenga Waka—Victoria University of Wellington",
         "field_path": "name",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-nz-vuw-mgb-programme",
         "verification_status": "unverified"
       },
@@ -4416,7 +4416,7 @@
         "academic_year": null,
         "excerpt": "At a glance Get accepted into this qualification",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-10T14:35:03Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-nz-vuw-mgb-programme",
         "verification_status": "verified"
       }
@@ -4441,7 +4441,7 @@
     "tuition_raw": null,
     "tuition_status": "unverified",
     "university": "Victoria University of Wellington",
-    "verified_at": "2026-12-10T14:35:03Z"
+    "verified_at": "2026-12-15T19:39:41Z"
   },
   {
     "academic_year": "2027",

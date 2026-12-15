@@ -1271,7 +1271,7 @@
         "academic_year": null,
         "excerpt": "Tenure: One year",
         "field_path": "scholarship.award_period",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-nz-auckland-ises-scholarship",
         "verification_status": "verified"
       },
@@ -1279,7 +1279,7 @@
         "academic_year": null,
         "excerpt": "Closing date: Supplementary application forms must be submitted online by 4 November 2026 to be considered",
         "field_path": "scholarship.deadlines.2026-11-04",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-nz-auckland-ises-scholarship",
         "verification_status": "verified"
       },
@@ -1287,7 +1287,7 @@
         "academic_year": null,
         "excerpt": "Eligible new international Master's students who receive a conditional or unconditional programme offer for Semester One or Quarter Two 2027 by 20 October 2026 will",
         "field_path": "scholarship.international_eligible",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-nz-auckland-ises-scholarship",
         "verification_status": "verified"
       },
@@ -1295,7 +1295,7 @@
         "academic_year": null,
         "excerpt": "Applicable study: Masters degree at Waipapa Taumata Rau | University of Auckland (University)",
         "field_path": "scholarship.scope_university",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-nz-auckland-ises-scholarship",
         "verification_status": "verified"
       },
@@ -1303,7 +1303,7 @@
         "academic_year": null,
         "excerpt": "Value: 25% of the value of one year of tuition fees",
         "field_path": "scholarship.tuition_percent",
-        "retrieved_at": "2026-12-08T11:00:24Z",
+        "retrieved_at": "2026-12-15T19:39:41Z",
         "source_id": "src-nz-auckland-ises-scholarship",
         "verification_status": "verified"
       }
