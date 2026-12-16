@@ -165,7 +165,7 @@
         "academic_year": null,
         "excerpt": "2 Year(s)",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-au-unsw-mit-programme",
         "verification_status": "unverified"
       },
@@ -173,15 +173,15 @@
         "academic_year": null,
         "excerpt": "Master of Information Technology",
         "field_path": "name",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-au-unsw-mit-programme",
         "verification_status": "unverified"
       },
       {
-        "academic_year": "2026",
-        "excerpt": "2026 Indicative full fee to complete degree $136,500*",
+        "academic_year": "2027",
+        "excerpt": "2027 Indicative full fee to complete degree $136,500*",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-au-unsw-mit-programme",
         "verification_status": "unverified"
       }
@@ -197,7 +197,7 @@
     "subjects": [
       "Information Technology"
     ],
-    "tuition_academic_year": "2026",
+    "tuition_academic_year": "2027",
     "tuition_basis": "full_programme",
     "tuition_basis_credits": null,
     "tuition_note": null,
@@ -542,7 +542,7 @@
         "academic_year": null,
         "excerpt": "Computer Science M.Sc. (INT)",
         "field_path": "name",
-        "retrieved_at": "2026-12-11T15:23:29Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-de-kit-informatics-int-programme",
         "verification_status": "unverified"
       },
@@ -784,9 +784,9 @@
       },
       {
         "academic_year": null,
-        "excerpt": "Artificial Intelligence and Machine Learning (in English) M.Sc. 01.12.26 – 15.01.27*",
+        "excerpt": "Artificial Intelligence and Machine Learning (in English) M.Sc. 01.12.26 – 22.01.27*",
         "field_path": "intakes.de-tuda-master-aiml-2027-spring.application_deadline",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-de-tuda-master-deadlines",
         "verification_status": "unverified"
       },
@@ -810,7 +810,7 @@
     "id": "de-tuda-master-aiml-2027",
     "intakes": [
       {
-        "application_deadline": "2027-01-15",
+        "application_deadline": "2027-01-22",
         "deadline_timezone": null,
         "id": "de-tuda-master-aiml-2027-spring",
         "source_id": "src-de-tuda-master-deadlines",
@@ -1064,7 +1064,7 @@
         "academic_year": null,
         "excerpt": "Aalto Doctoral Programme in Science (SCI) continuous within a month (excluding July)",
         "field_path": "intakes.fi-aalto-phd-general-2027-rolling.status",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-fi-aalto-doctoral-how-to-apply",
         "verification_status": "unverified"
       },
@@ -1072,7 +1072,7 @@
         "academic_year": null,
         "excerpt": "Aalto Doctoral Programme in Science (SCI)",
         "field_path": "name",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-fi-aalto-doctoral-how-to-apply",
         "verification_status": "unverified"
       },
@@ -1080,7 +1080,7 @@
         "academic_year": null,
         "excerpt": "Aalto University doctoral studies are free of tuition fees. Aalto University does not charge fees for enrollment to the University. Doctoral students are welcome to",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-fi-aalto-doctoral-how-to-apply",
         "verification_status": "verified"
       }
@@ -1114,7 +1114,7 @@
     "tuition_raw": 0,
     "tuition_status": "verified",
     "university": "Aalto University",
-    "verified_at": "2026-12-04T13:29:02Z"
+    "verified_at": "2026-12-16T11:48:05Z"
   },
   {
     "academic_year": "2027",
@@ -1131,7 +1131,7 @@
         "academic_year": null,
         "excerpt": "Duration FT-1 Year, PT-2 Years",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-15T19:39:41Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1139,7 +1139,7 @@
         "academic_year": null,
         "excerpt": "Closing date for NON EU applicants is 01st July 2027",
         "field_path": "intakes.ie-dcu-master-computing-ai-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-15T19:39:41Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1147,7 +1147,7 @@
         "academic_year": null,
         "excerpt": "MSc in Computing",
         "field_path": "name",
-        "retrieved_at": "2026-12-15T19:39:41Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1155,7 +1155,7 @@
         "academic_year": null,
         "excerpt": "Non-EU Tuition fee. All programme fees are per annum and subject to an annual increase. Full time EU Status Fee €8,100 Non EU Fee. €25,000",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-15T19:39:41Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       }
@@ -1885,7 +1885,7 @@
         "academic_year": null,
         "excerpt": "Duration: 2 years",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-it-pisa-aide-programme",
         "verification_status": "unverified"
       },
@@ -1901,7 +1901,7 @@
         "academic_year": null,
         "excerpt": "Artificial intelligence and data engineering ~ UNIPI",
         "field_path": "name",
-        "retrieved_at": "2026-12-04T13:29:02Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-it-pisa-aide-programme",
         "verification_status": "unverified"
       },
@@ -2147,7 +2147,7 @@
         "academic_year": null,
         "excerpt": "Please select your previous education to view the application periods. Application period September intake Applications open from 01 October 2026 Application deadline 01 April 2027",
         "field_path": "intakes.nl-radboud-master-ai-hcis-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-12T14:54:31Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nl-radboud-hcis-admission",
         "verification_status": "unverified"
       },
@@ -2155,7 +2155,7 @@
         "academic_year": null,
         "excerpt": "Human Centered Intelligent Systems",
         "field_path": "name",
-        "retrieved_at": "2026-12-12T14:54:31Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nl-radboud-hcis-admission",
         "verification_status": "unverified"
       },
@@ -2163,7 +2163,7 @@
         "academic_year": null,
         "excerpt": "€19,555.00* * The institutional tuition fees are still subject to change.",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-12T14:54:31Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nl-radboud-hcis-tuition",
         "verification_status": "verified"
       },
@@ -2171,7 +2171,7 @@
         "academic_year": "2027",
         "excerpt": "Academic year 2027 - 2028 Statutory tuition fee €2,771.00 Institutional tuition fee EEA €14,399.00* Institutional tuition fee non-EEA €19,555.00*",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-12T14:54:31Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nl-radboud-hcis-tuition",
         "verification_status": "unverified"
       }
@@ -2206,7 +2206,7 @@
     "tuition_raw": 19555,
     "tuition_status": "unverified",
     "university": "Radboud University",
-    "verified_at": "2026-12-12T14:54:31Z"
+    "verified_at": "2026-12-16T11:48:05Z"
   },
   {
     "academic_year": "2027",
@@ -2405,7 +2405,7 @@
         "academic_year": null,
         "excerpt": "120 EC, 24 Months",
         "field_path": "credits",
-        "retrieved_at": "2026-12-15T19:39:41Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nl-tudelft-cs-msc-programme",
         "verification_status": "unverified"
       },
@@ -2413,7 +2413,7 @@
         "academic_year": null,
         "excerpt": "120 EC, 24 Months",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-15T19:39:41Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nl-tudelft-cs-msc-programme",
         "verification_status": "unverified"
       },
@@ -2421,7 +2421,7 @@
         "academic_year": null,
         "excerpt": "Master of Computer Science",
         "field_path": "name",
-        "retrieved_at": "2026-12-15T19:39:41Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nl-tudelft-cs-msc-programme",
         "verification_status": "unverified"
       },
@@ -3406,7 +3406,7 @@
         "academic_year": null,
         "excerpt": "180 credits",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-massey-mfin-programme",
         "verification_status": "unverified"
       },
@@ -3414,7 +3414,7 @@
         "academic_year": null,
         "excerpt": "12-18 months full-time",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-massey-mfin-programme",
         "verification_status": "unverified"
       },
@@ -3438,7 +3438,7 @@
         "academic_year": null,
         "excerpt": "Master of Finance – MFin - Massey University",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-massey-mfin-programme",
         "verification_status": "unverified"
       },
@@ -3446,7 +3446,7 @@
         "academic_year": null,
         "excerpt": "The estimates do not include the Student Services Fee. This fee is $1,236 for on-campus students and $984 for distance students for full-time study (120",
         "field_path": "other_fees.student-services-fee-on-campus-120-credits-full-time",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-massey-mfin-programme",
         "verification_status": "verified"
       },
@@ -3512,7 +3512,7 @@
     "tuition_raw": null,
     "tuition_status": "unverified",
     "university": "Massey University",
-    "verified_at": "2026-12-04T13:29:02Z"
+    "verified_at": "2026-12-16T11:48:05Z"
   },
   {
     "academic_year": "2027",
@@ -3529,7 +3529,7 @@
         "academic_year": null,
         "excerpt": "180 credits",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-massey-minfsc-programme",
         "verification_status": "unverified"
       },
@@ -3537,7 +3537,7 @@
         "academic_year": null,
         "excerpt": "If you study full-time you can complete the Master of Information Sciences in 3 semesters (1.5 years). This is a taught qualification, and includes an",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-massey-minfsc-programme",
         "verification_status": "unverified"
       },
@@ -3545,7 +3545,7 @@
         "academic_year": null,
         "excerpt": "Master of Information Sciences – MInfSc - Massey University",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-massey-minfsc-programme",
         "verification_status": "unverified"
       },
@@ -3553,7 +3553,7 @@
         "academic_year": null,
         "excerpt": "The estimates do not include the Student Services Fee. This fee is $1,236 for on-campus students and $984 for distance students for full-time study (120",
         "field_path": "other_fees.student-services-fee-on-campus-120-credits-full-time",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-massey-minfsc-programme",
         "verification_status": "verified"
       },
@@ -3561,7 +3561,7 @@
         "academic_year": "2027",
         "excerpt": "2027 tuition fees Domestic students: $12,312 International students: $47,490",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-massey-minfsc-programme",
         "verification_status": "unverified"
       }
@@ -3592,7 +3592,7 @@
     "tuition_raw": 47490,
     "tuition_status": "unverified",
     "university": "Massey University",
-    "verified_at": "2026-12-03T12:31:47Z"
+    "verified_at": "2026-12-16T11:48:05Z"
   },
   {
     "academic_year": "2027",
@@ -3609,7 +3609,7 @@
         "academic_year": null,
         "excerpt": "180 credits",
         "field_path": "credits",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-massey-mmgt-programme",
         "verification_status": "unverified"
       },
@@ -3617,7 +3617,7 @@
         "academic_year": null,
         "excerpt": "12-18 months of full-time study, depending on location",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-massey-mmgt-programme",
         "verification_status": "unverified"
       },
@@ -3641,7 +3641,7 @@
         "academic_year": null,
         "excerpt": "Master of Management – MMgt - Massey University",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-massey-mmgt-programme",
         "verification_status": "unverified"
       },
@@ -3649,7 +3649,7 @@
         "academic_year": null,
         "excerpt": "The estimates do not include the Student Services Fee. This fee is $1,236 for on-campus students and $984 for distance students for full-time study (120",
         "field_path": "other_fees.student-services-fee-on-campus-120-credits-full-time",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-massey-mmgt-programme",
         "verification_status": "verified"
       },
@@ -3707,7 +3707,7 @@
     "tuition_raw": 61640,
     "tuition_status": "unverified",
     "university": "Massey University",
-    "verified_at": "2026-12-03T12:16:01Z"
+    "verified_at": "2026-12-16T11:48:05Z"
   },
   {
     "academic_year": "2027",
@@ -3724,7 +3724,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-13T13:35:27Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -3732,7 +3732,7 @@
         "academic_year": null,
         "excerpt": "1 year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-13T13:35:27Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -3740,7 +3740,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) in: Select subject Accounting and Finance",
         "field_path": "name",
-        "retrieved_at": "2026-12-13T13:35:27Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -3748,7 +3748,7 @@
         "academic_year": "2027",
         "excerpt": "Accounting and Finance $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-13T13:35:27Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -3793,7 +3793,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-13T13:35:27Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -3801,7 +3801,7 @@
         "academic_year": null,
         "excerpt": "1 year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-13T13:35:27Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -3809,7 +3809,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) in: Select subject Accounting and Finance Business Analytics",
         "field_path": "name",
-        "retrieved_at": "2026-12-13T13:35:27Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -3817,7 +3817,7 @@
         "academic_year": "2027",
         "excerpt": "Business Analytics $68,145",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-13T13:35:27Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -3861,7 +3861,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-13T13:35:27Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -3869,7 +3869,7 @@
         "academic_year": null,
         "excerpt": "1 year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-13T13:35:27Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -3877,7 +3877,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) in: Select subject Accounting and Finance Business Analytics Economics Economics and Econometrics Entrepreneurship and Innovation Finance",
         "field_path": "name",
-        "retrieved_at": "2026-12-13T13:35:27Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -3885,7 +3885,7 @@
         "academic_year": "2027",
         "excerpt": "Finance $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-13T13:35:27Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -3929,7 +3929,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-13T13:35:27Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -3937,7 +3937,7 @@
         "academic_year": null,
         "excerpt": "1 year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-13T13:35:27Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -3945,7 +3945,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) in: Select subject Accounting and Finance Business Analytics Economics Economics and Econometrics Entrepreneurship and Innovation Finance Human Resource Management International Business",
         "field_path": "name",
-        "retrieved_at": "2026-12-13T13:35:27Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -3953,7 +3953,7 @@
         "academic_year": "2027",
         "excerpt": "International Business $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-13T13:35:27Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -3997,7 +3997,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-13T13:35:27Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -4005,7 +4005,7 @@
         "academic_year": null,
         "excerpt": "1 year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-13T13:35:27Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -4013,7 +4013,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) in: Select subject Accounting and Finance Business Analytics Economics Economics and Econometrics Entrepreneurship and Innovation Finance Human Resource Management International Business",
         "field_path": "name",
-        "retrieved_at": "2026-12-13T13:35:27Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -4021,7 +4021,7 @@
         "academic_year": "2027",
         "excerpt": "Leadership and Management $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-13T13:35:27Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -4065,7 +4065,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-13T13:35:27Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -4073,7 +4073,7 @@
         "academic_year": null,
         "excerpt": "1 year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-13T13:35:27Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -4081,7 +4081,7 @@
         "academic_year": null,
         "excerpt": "in: Select subject Accounting and Finance Business Analytics Economics Economics and Econometrics Entrepreneurship and Innovation Finance Human Resource Management International Business Leadership and Management Marketing",
         "field_path": "name",
-        "retrieved_at": "2026-12-13T13:35:27Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -4089,7 +4089,7 @@
         "academic_year": "2027",
         "excerpt": "Marketing $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-13T13:35:27Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -4208,7 +4208,7 @@
         "academic_year": null,
         "excerpt": "Points 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-15T19:39:41Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-vuw-mai-programme",
         "verification_status": "unverified"
       },
@@ -4216,7 +4216,7 @@
         "academic_year": null,
         "excerpt": "1 year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-15T19:39:41Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-vuw-mai-programme",
         "verification_status": "unverified"
       },
@@ -4224,7 +4224,7 @@
         "academic_year": null,
         "excerpt": "Master of Artificial Intelligence | Future students | Te Herenga Waka—Victoria University of Wellington",
         "field_path": "name",
-        "retrieved_at": "2026-12-15T19:39:41Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-vuw-mai-programme",
         "verification_status": "unverified"
       },
@@ -4232,7 +4232,7 @@
         "academic_year": null,
         "excerpt": "At a glance Get accepted into this qualification",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-15T19:39:41Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-vuw-mai-programme",
         "verification_status": "verified"
       }
@@ -4258,7 +4258,7 @@
     "tuition_raw": null,
     "tuition_status": "unverified",
     "university": "Victoria University of Wellington",
-    "verified_at": "2026-12-15T19:39:41Z"
+    "verified_at": "2026-12-16T11:48:05Z"
   },
   {
     "academic_year": "2027",
@@ -4873,7 +4873,7 @@
         "academic_year": null,
         "excerpt": "Doctoral studies at KTH can lead to a Doctor of Philosophy (four years of full-time study) or a Licentiate of Engineering (possible intermediate degree after",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-se-kth-phd-introduction",
         "verification_status": "unverified"
       },
@@ -4881,7 +4881,7 @@
         "academic_year": null,
         "excerpt": "Doctoral studies (PhD) Become a doctoral student",
         "field_path": "name",
-        "retrieved_at": "2026-12-03T12:16:01Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-se-kth-phd-introduction",
         "verification_status": "unverified"
       }

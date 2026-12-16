@@ -16,7 +16,7 @@
         "academic_year": null,
         "excerpt": "At Adelaide University, international graduate researchers with any major scholarship administered by the Adelaide University Graduate Research School are entitled to a fee waiver for",
         "field_path": "scholarship.award_period",
-        "retrieved_at": "2026-12-03T13:36:56Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-au-adelaide-research-scholarships",
         "verification_status": "verified"
       },
@@ -24,7 +24,7 @@
         "academic_year": null,
         "excerpt": "a stipend (living allowance) for the duration of the scholarship, a 100% tuition fee waiver for the duration of the award,",
         "field_path": "scholarship.award_type",
-        "retrieved_at": "2026-12-03T13:36:56Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-au-adelaide-research-scholarships",
         "verification_status": "verified"
       },
@@ -32,7 +32,7 @@
         "academic_year": null,
         "excerpt": "This competitive scholarship round supports high-performing applicants across all disciplines who are seeking to commence a research degree in 2027.",
         "field_path": "scholarship.competitive",
-        "retrieved_at": "2026-12-03T13:36:56Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-au-adelaide-research-scholarships",
         "verification_status": "verified"
       },
@@ -40,7 +40,7 @@
         "academic_year": null,
         "excerpt": "eligible to apply in these competitive scholarship rounds, you must be a domestic applicant, or an international applicant who has completed (or is completing) a",
         "field_path": "scholarship.eligibility_text",
-        "retrieved_at": "2026-12-03T13:36:56Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-au-adelaide-research-scholarships",
         "verification_status": "verified"
       },
@@ -48,7 +48,7 @@
         "academic_year": null,
         "excerpt": "in every discipline area to support outstanding candidates pursuing a Doctor of Philosophy or Master of Philosophy degree, the Adelaide University Research Scholarships (AURS) and",
         "field_path": "scholarship.scope_university",
-        "retrieved_at": "2026-12-03T13:36:56Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-au-adelaide-research-scholarships",
         "verification_status": "verified"
       },
@@ -56,7 +56,7 @@
         "academic_year": null,
         "excerpt": "a 100% tuition fee waiver for the duration of the award,",
         "field_path": "scholarship.tuition_percent",
-        "retrieved_at": "2026-12-03T13:36:56Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-au-adelaide-research-scholarships",
         "verification_status": "verified"
       }
@@ -951,7 +951,7 @@
         "academic_year": null,
         "excerpt": "The Radboud Scholarship Programme offers talented, highly motivated, non-EU/EEA students with outstanding study results the opportunity to be awarded a partial scholarship for an English-taught",
         "field_path": "scholarship.eligibility_text",
-        "retrieved_at": "2026-12-12T14:54:31Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nl-radboud-scholarships",
         "verification_status": "verified"
       },
@@ -959,7 +959,7 @@
         "academic_year": null,
         "excerpt": "The Radboud Scholarship Programme offers talented, highly motivated, non-EU/EEA students with outstanding study results the opportunity to be awarded a partial scholarship for an English-taught",
         "field_path": "scholarship.international_eligible",
-        "retrieved_at": "2026-12-12T14:54:31Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nl-radboud-scholarships",
         "verification_status": "verified"
       }
@@ -1271,7 +1271,7 @@
         "academic_year": null,
         "excerpt": "Tenure: One year",
         "field_path": "scholarship.award_period",
-        "retrieved_at": "2026-12-15T19:39:41Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-auckland-ises-scholarship",
         "verification_status": "verified"
       },
@@ -1279,7 +1279,7 @@
         "academic_year": null,
         "excerpt": "Closing date: Supplementary application forms must be submitted online by 4 November 2026 to be considered",
         "field_path": "scholarship.deadlines.2026-11-04",
-        "retrieved_at": "2026-12-15T19:39:41Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-auckland-ises-scholarship",
         "verification_status": "verified"
       },
@@ -1287,7 +1287,7 @@
         "academic_year": null,
         "excerpt": "Eligible new international Master's students who receive a conditional or unconditional programme offer for Semester One or Quarter Two 2027 by 20 October 2026 will",
         "field_path": "scholarship.international_eligible",
-        "retrieved_at": "2026-12-15T19:39:41Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-auckland-ises-scholarship",
         "verification_status": "verified"
       },
@@ -1295,7 +1295,7 @@
         "academic_year": null,
         "excerpt": "Applicable study: Masters degree at Waipapa Taumata Rau | University of Auckland (University)",
         "field_path": "scholarship.scope_university",
-        "retrieved_at": "2026-12-15T19:39:41Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-auckland-ises-scholarship",
         "verification_status": "verified"
       },
@@ -1303,7 +1303,7 @@
         "academic_year": null,
         "excerpt": "Value: 25% of the value of one year of tuition fees",
         "field_path": "scholarship.tuition_percent",
-        "retrieved_at": "2026-12-15T19:39:41Z",
+        "retrieved_at": "2026-12-16T11:48:05Z",
         "source_id": "src-nz-auckland-ises-scholarship",
         "verification_status": "verified"
       }
