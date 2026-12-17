@@ -223,7 +223,7 @@
         "academic_year": null,
         "excerpt": "Master of Data Science - Study - The University of Queensland",
         "field_path": "name",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-au-uq-mds-programme",
         "verification_status": "unverified"
       },
@@ -231,7 +231,7 @@
         "academic_year": "2027",
         "excerpt": "of full-time tuition (16 units). Your fees will vary according to your study load. Fees are reviewed each year and may increase. AUD $60,952 2027",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-au-uq-mds-programme",
         "verification_status": "verified"
       }
@@ -256,7 +256,7 @@
     "tuition_raw": 60952,
     "tuition_status": "verified",
     "university": "The University of Queensland",
-    "verified_at": "2026-12-14T14:25:40Z"
+    "verified_at": "2026-12-17T06:03:47Z"
   },
   {
     "academic_year": "2027",
@@ -1131,7 +1131,7 @@
         "academic_year": null,
         "excerpt": "Duration FT-1 Year, PT-2 Years",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-16T11:48:05Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1139,7 +1139,7 @@
         "academic_year": null,
         "excerpt": "Closing date for NON EU applicants is 01st July 2027",
         "field_path": "intakes.ie-dcu-master-computing-ai-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-16T11:48:05Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1147,7 +1147,7 @@
         "academic_year": null,
         "excerpt": "MSc in Computing",
         "field_path": "name",
-        "retrieved_at": "2026-12-16T11:48:05Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1155,7 +1155,7 @@
         "academic_year": null,
         "excerpt": "Non-EU Tuition fee. All programme fees are per annum and subject to an annual increase. Full time EU Status Fee €8,100 Non EU Fee. €25,000",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-16T11:48:05Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       }
@@ -1247,7 +1247,7 @@
         "academic_year": null,
         "excerpt": "International (non-EU) Fee (Total incl levies)",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-15T19:39:41Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-ie-galway-pg-fees-2027-28",
         "verification_status": "verified"
       },
@@ -1305,7 +1305,7 @@
     "tuition_raw": 29300,
     "tuition_status": "verified",
     "university": "University of Galway",
-    "verified_at": "2026-12-15T19:39:41Z"
+    "verified_at": "2026-12-17T06:03:47Z"
   },
   {
     "academic_year": "2027",
@@ -2223,7 +2223,7 @@
         "academic_year": null,
         "excerpt": "24 months (120 EC)",
         "field_path": "credits",
-        "retrieved_at": "2026-12-11T15:23:29Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-nl-rug-ai-programme",
         "verification_status": "unverified"
       },
@@ -2231,7 +2231,7 @@
         "academic_year": null,
         "excerpt": "24 months (120 EC)",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-11T15:23:29Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-nl-rug-ai-programme",
         "verification_status": "unverified"
       },
@@ -2239,7 +2239,7 @@
         "academic_year": "2027",
         "excerpt": "non-EU/EEA students 01 May 2027 01 September 2027",
         "field_path": "intakes.nl-rug-master-ai-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-11T15:23:29Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-nl-rug-ai-programme",
         "verification_status": "verified"
       },
@@ -2247,7 +2247,7 @@
         "academic_year": "2027",
         "excerpt": "non-EU/EEA students 01 May 2027 01 September 2027",
         "field_path": "intakes.nl-rug-master-ai-2027-sep.start_date",
-        "retrieved_at": "2026-12-11T15:23:29Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-nl-rug-ai-programme",
         "verification_status": "verified"
       },
@@ -2255,7 +2255,7 @@
         "academic_year": null,
         "excerpt": "MSc in Artificial Intelligence",
         "field_path": "name",
-        "retrieved_at": "2026-12-11T15:23:29Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-nl-rug-ai-programme",
         "verification_status": "unverified"
       },
@@ -2263,7 +2263,7 @@
         "academic_year": "2027",
         "excerpt": "non-EU/EEA 2027-2028 € 24900 full-time",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-11T15:23:29Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-nl-rug-ai-programme",
         "verification_status": "unverified"
       }
@@ -2297,7 +2297,7 @@
     "tuition_raw": 24900,
     "tuition_status": "unverified",
     "university": "University of Groningen",
-    "verified_at": "2026-12-11T15:23:29Z"
+    "verified_at": "2026-12-17T06:03:47Z"
   },
   {
     "academic_year": "2027",
@@ -2314,7 +2314,7 @@
         "academic_year": null,
         "excerpt": "24 months (120 EC)",
         "field_path": "credits",
-        "retrieved_at": "2026-12-11T15:23:29Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-nl-rug-cs-programme",
         "verification_status": "unverified"
       },
@@ -2322,7 +2322,7 @@
         "academic_year": null,
         "excerpt": "24 months (120 EC)",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-11T15:23:29Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-nl-rug-cs-programme",
         "verification_status": "unverified"
       },
@@ -2330,7 +2330,7 @@
         "academic_year": "2027",
         "excerpt": "non-EU/EEA students 01 May 2027 01 September 2027",
         "field_path": "intakes.nl-rug-master-cs-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-11T15:23:29Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-nl-rug-cs-programme",
         "verification_status": "verified"
       },
@@ -2338,7 +2338,7 @@
         "academic_year": "2027",
         "excerpt": "non-EU/EEA students 01 May 2027 01 September 2027",
         "field_path": "intakes.nl-rug-master-cs-2027-sep.start_date",
-        "retrieved_at": "2026-12-11T15:23:29Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-nl-rug-cs-programme",
         "verification_status": "verified"
       },
@@ -2346,7 +2346,7 @@
         "academic_year": null,
         "excerpt": "MSc in Computing Science",
         "field_path": "name",
-        "retrieved_at": "2026-12-11T15:23:29Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-nl-rug-cs-programme",
         "verification_status": "unverified"
       },
@@ -2354,7 +2354,7 @@
         "academic_year": "2027",
         "excerpt": "non-EU/EEA 2027-2028 € 24900 full-time",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-11T15:23:29Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-nl-rug-cs-programme",
         "verification_status": "unverified"
       }
@@ -2388,7 +2388,7 @@
     "tuition_raw": 24900,
     "tuition_status": "unverified",
     "university": "University of Groningen",
-    "verified_at": "2026-12-11T15:23:29Z"
+    "verified_at": "2026-12-17T06:03:47Z"
   },
   {
     "academic_year": "2027",
@@ -4208,7 +4208,7 @@
         "academic_year": null,
         "excerpt": "Points 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-16T11:48:05Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-nz-vuw-mai-programme",
         "verification_status": "unverified"
       },
@@ -4216,7 +4216,7 @@
         "academic_year": null,
         "excerpt": "1 year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-16T11:48:05Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-nz-vuw-mai-programme",
         "verification_status": "unverified"
       },
@@ -4224,7 +4224,7 @@
         "academic_year": null,
         "excerpt": "Master of Artificial Intelligence | Future students | Te Herenga Waka—Victoria University of Wellington",
         "field_path": "name",
-        "retrieved_at": "2026-12-16T11:48:05Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-nz-vuw-mai-programme",
         "verification_status": "unverified"
       },
@@ -4232,7 +4232,7 @@
         "academic_year": null,
         "excerpt": "At a glance Get accepted into this qualification",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-16T11:48:05Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-nz-vuw-mai-programme",
         "verification_status": "verified"
       }
@@ -4258,7 +4258,7 @@
     "tuition_raw": null,
     "tuition_status": "unverified",
     "university": "Victoria University of Wellington",
-    "verified_at": "2026-12-16T11:48:05Z"
+    "verified_at": "2026-12-17T06:03:47Z"
   },
   {
     "academic_year": "2027",

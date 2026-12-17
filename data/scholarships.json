@@ -2000,7 +2000,7 @@
         "academic_year": null,
         "excerpt": "The scholarship applies for one year of study only, for a student’s first enrolment in that programme.",
         "field_path": "scholarship.award_period",
-        "retrieved_at": "2026-12-09T11:39:07Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-nz-vuw-pg-international-scholarship",
         "verification_status": "verified"
       },
@@ -2008,7 +2008,7 @@
         "academic_year": null,
         "excerpt": "International students who are paying full international fees; and",
         "field_path": "scholarship.international_eligible",
-        "retrieved_at": "2026-12-09T11:39:07Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-nz-vuw-pg-international-scholarship",
         "verification_status": "verified"
       },
@@ -2016,7 +2016,7 @@
         "academic_year": null,
         "excerpt": "Intending to attain a Master’s degree at Victoria University of Wellington of 120, 180 or 240 points, or a Postgraduate Diploma of 120 points; and",
         "field_path": "scholarship.scope_university",
-        "retrieved_at": "2026-12-09T11:39:07Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-nz-vuw-pg-international-scholarship",
         "verification_status": "verified"
       },
@@ -2024,7 +2024,7 @@
         "academic_year": null,
         "excerpt": "This scholarship may be held in conjunction with other scholarships, as long as this is permitted within the regulations of the other scholarship(s).",
         "field_path": "scholarship.stacking_rules",
-        "retrieved_at": "2026-12-09T11:39:07Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-nz-vuw-pg-international-scholarship",
         "verification_status": "verified"
       },
@@ -2032,7 +2032,7 @@
         "academic_year": null,
         "excerpt": "The value of the scholarship is NZ$10,000.",
         "field_path": "scholarship.tuition_amount",
-        "retrieved_at": "2026-12-09T11:39:07Z",
+        "retrieved_at": "2026-12-17T06:03:47Z",
         "source_id": "src-nz-vuw-pg-international-scholarship",
         "verification_status": "verified"
       }
