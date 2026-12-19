@@ -425,7 +425,7 @@
         "academic_year": null,
         "excerpt": "Application deadline: 1 February 2027",
         "field_path": "scholarship.deadlines.2027-02-01",
-        "retrieved_at": "2026-12-03T12:40:08Z",
+        "retrieved_at": "2026-12-19T05:25:25Z",
         "source_id": "src-be-uantwerp-master-mind",
         "verification_status": "verified"
       },
@@ -433,7 +433,7 @@
         "academic_year": null,
         "excerpt": "Computer Science ( Computer Networks , Data Science and Artificial Intelligence , and Software Engineering )",
         "field_path": "scholarship.eligible_programme_ids",
-        "retrieved_at": "2026-12-03T12:40:08Z",
+        "retrieved_at": "2026-12-19T05:25:25Z",
         "source_id": "src-be-uantwerp-master-mind",
         "verification_status": "verified"
       },
@@ -441,7 +441,7 @@
         "academic_year": null,
         "excerpt": "All nationalities can apply, except for Russian citizens (see reasons here ). The previous degree should have been obtained from a higher education institution outside",
         "field_path": "scholarship.international_eligible",
-        "retrieved_at": "2026-12-03T12:40:08Z",
+        "retrieved_at": "2026-12-19T05:25:25Z",
         "source_id": "src-be-uantwerp-master-mind",
         "verification_status": "verified"
       },
@@ -449,7 +449,7 @@
         "academic_year": null,
         "excerpt": "Students cannot combine this scholarship with another scholarship provided by the Flemish Government or an Erasmus Mundus scholarship.",
         "field_path": "scholarship.stacking_rules",
-        "retrieved_at": "2026-12-03T12:40:08Z",
+        "retrieved_at": "2026-12-19T05:25:25Z",
         "source_id": "src-be-uantwerp-master-mind",
         "verification_status": "verified"
       },
@@ -457,7 +457,7 @@
         "academic_year": null,
         "excerpt": "The scholarship includes a one-time grant amount of €5375 and for non-EEA students, the standard tuition fee amount for the duration of the studies (€1181.4",
         "field_path": "scholarship.stipend_amount",
-        "retrieved_at": "2026-12-03T12:40:08Z",
+        "retrieved_at": "2026-12-19T05:25:25Z",
         "source_id": "src-be-uantwerp-master-mind",
         "verification_status": "verified"
       }
@@ -498,7 +498,7 @@
         "academic_year": null,
         "excerpt": "The EPL Excellence Scholarships cover the full UCLouvain tuition fee for the duration of the Master’s programme (two years), provided that the student’s academic performance",
         "field_path": "scholarship.award_type",
-        "retrieved_at": "2026-12-18T05:33:52Z",
+        "retrieved_at": "2026-12-19T05:25:25Z",
         "source_id": "src-be-uclouvain-epl-excellence-scholarships",
         "verification_status": "verified"
       },
@@ -506,7 +506,7 @@
         "academic_year": null,
         "excerpt": "Master’s degree at the Université catholique de Louvain (UCLouvain). The scholarships are open to international applicants admitted to a Master’s programme at the École polytechnique",
         "field_path": "scholarship.international_eligible",
-        "retrieved_at": "2026-12-18T05:33:52Z",
+        "retrieved_at": "2026-12-19T05:25:25Z",
         "source_id": "src-be-uclouvain-epl-excellence-scholarships",
         "verification_status": "verified"
       },
@@ -514,7 +514,7 @@
         "academic_year": null,
         "excerpt": "years), provided that the student’s academic performance during the first Master year is satisfactory (i.e. all courses are credited, with a minimum GPA of 13/20).",
         "field_path": "scholarship.renewal_conditions",
-        "retrieved_at": "2026-12-18T05:33:52Z",
+        "retrieved_at": "2026-12-19T05:25:25Z",
         "source_id": "src-be-uclouvain-epl-excellence-scholarships",
         "verification_status": "verified"
       }
@@ -1591,7 +1591,7 @@
         "academic_year": null,
         "excerpt": "Postgraduate: A contribution to tuition fees of $20,000 paid in the first year of study.",
         "field_path": "scholarship.tuition_amount",
-        "retrieved_at": "2026-12-03T12:31:47Z",
+        "retrieved_at": "2026-12-19T05:25:25Z",
         "source_id": "src-nz-canterbury-intl-equity-scholarships",
         "verification_status": "unverified"
       },
