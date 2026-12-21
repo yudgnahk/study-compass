@@ -223,7 +223,7 @@
         "academic_year": null,
         "excerpt": "Master of Data Science - Study - The University of Queensland",
         "field_path": "name",
-        "retrieved_at": "2026-12-18T05:33:52Z",
+        "retrieved_at": "2026-12-21T05:51:35Z",
         "source_id": "src-au-uq-mds-programme",
         "verification_status": "unverified"
       },
@@ -231,7 +231,7 @@
         "academic_year": "2027",
         "excerpt": "of full-time tuition (16 units). Your fees will vary according to your study load. Fees are reviewed each year and may increase. AUD $60,952 2027",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-18T05:33:52Z",
+        "retrieved_at": "2026-12-21T05:51:35Z",
         "source_id": "src-au-uq-mds-programme",
         "verification_status": "verified"
       }
@@ -256,7 +256,7 @@
     "tuition_raw": 60952,
     "tuition_status": "verified",
     "university": "The University of Queensland",
-    "verified_at": "2026-12-18T05:33:52Z"
+    "verified_at": "2026-12-21T05:51:35Z"
   },
   {
     "academic_year": "2027",
@@ -1131,7 +1131,7 @@
         "academic_year": null,
         "excerpt": "Duration FT-1 Year, PT-2 Years",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-19T05:25:25Z",
+        "retrieved_at": "2026-12-21T05:51:35Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1139,7 +1139,7 @@
         "academic_year": null,
         "excerpt": "Closing date for NON EU applicants is 01st July 2027",
         "field_path": "intakes.ie-dcu-master-computing-ai-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-19T05:25:25Z",
+        "retrieved_at": "2026-12-21T05:51:35Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1147,7 +1147,7 @@
         "academic_year": null,
         "excerpt": "MSc in Computing",
         "field_path": "name",
-        "retrieved_at": "2026-12-19T05:25:25Z",
+        "retrieved_at": "2026-12-21T05:51:35Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1155,7 +1155,7 @@
         "academic_year": null,
         "excerpt": "Non-EU Tuition fee. All programme fees are per annum and subject to an annual increase. Full time EU Status Fee €8,100 Non EU Fee. €25,000",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-19T05:25:25Z",
+        "retrieved_at": "2026-12-21T05:51:35Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       }
@@ -2429,7 +2429,7 @@
         "academic_year": "2027",
         "excerpt": "Institutional rate 2026/2027 2027/2028 Institutional rate BSc € 19.906 MSc € 25.633 BSc € 20.563 MSc € 26.479",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-21T05:51:35Z",
         "source_id": "src-nl-tudelft-msc-tuition-fees",
         "verification_status": "unverified"
       }
@@ -2472,7 +2472,7 @@
         "academic_year": null,
         "excerpt": "PhD Programme Learn more about the PhD Programme at TU Delft.",
         "field_path": "name",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-21T05:51:35Z",
         "source_id": "src-nl-tudelft-phd-fees-funding",
         "verification_status": "unverified"
       },
@@ -2480,7 +2480,7 @@
         "academic_year": null,
         "excerpt": "to the cost of supporting and training you as a PhD candidate, and use general campus facilities: 11,000 euros per PhD programme at TU Delft.",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-14T14:25:40Z",
+        "retrieved_at": "2026-12-21T05:51:35Z",
         "source_id": "src-nl-tudelft-phd-fees-funding",
         "verification_status": "unverified"
       }

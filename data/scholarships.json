@@ -1422,7 +1422,7 @@
         "academic_year": null,
         "excerpt": "Financial assistance to a value of $32,650 per 120 points + tuition fees for thesis-only enrolment for up to a total of 360 points.",
         "field_path": "scholarship.award_type",
-        "retrieved_at": "2026-12-18T05:33:52Z",
+        "retrieved_at": "2026-12-21T05:51:35Z",
         "source_id": "src-nz-canterbury-doctoral-scholarships",
         "verification_status": "verified"
       },
@@ -1430,7 +1430,7 @@
         "academic_year": null,
         "excerpt": "To support students for study towards a research doctoral degree in any discipline at UC.",
         "field_path": "scholarship.eligible_programme_ids",
-        "retrieved_at": "2026-12-18T05:33:52Z",
+        "retrieved_at": "2026-12-21T05:51:35Z",
         "source_id": "src-nz-canterbury-doctoral-scholarships",
         "verification_status": "verified"
       },
@@ -1438,7 +1438,7 @@
         "academic_year": null,
         "excerpt": "To support students for study towards a research doctoral degree in any discipline at UC.",
         "field_path": "scholarship.scope_university",
-        "retrieved_at": "2026-12-18T05:33:52Z",
+        "retrieved_at": "2026-12-21T05:51:35Z",
         "source_id": "src-nz-canterbury-doctoral-scholarships",
         "verification_status": "verified"
       },
@@ -1446,7 +1446,7 @@
         "academic_year": null,
         "excerpt": "Financial assistance to a value of $32,650 per 120 points + tuition fees for thesis-only enrolment for up to a total of 360 points.",
         "field_path": "scholarship.stipend_amount",
-        "retrieved_at": "2026-12-18T05:33:52Z",
+        "retrieved_at": "2026-12-21T05:51:35Z",
         "source_id": "src-nz-canterbury-doctoral-scholarships",
         "verification_status": "unverified"
       }
@@ -1591,7 +1591,7 @@
         "academic_year": null,
         "excerpt": "Postgraduate: A contribution to tuition fees of $20,000 paid in the first year of study.",
         "field_path": "scholarship.tuition_amount",
-        "retrieved_at": "2026-12-19T05:25:25Z",
+        "retrieved_at": "2026-12-21T05:51:35Z",
         "source_id": "src-nz-canterbury-intl-equity-scholarships",
         "verification_status": "unverified"
       },
