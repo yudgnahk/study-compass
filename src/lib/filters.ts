@@ -44,6 +44,24 @@ export function millionsToVnd(text: string): number | null {
 
 const SORT_KEYS: SortKey[] = ["raw", "max", "net"];
 
+export const SORT_LABEL: Record<SortKey, string> = { raw: "Raw Tuition", max: "Max Scholarship", net: "Net Tuition" };
+
+type Sort = Pick<Filters, "sort" | "dir">;
+
+export const sortValue = (s: Sort): string => `${s.sort}-${s.dir}`;
+
+/** Value and label for each sort in both directions, for a select. */
+export const SORT_OPTIONS: [string, string][] = SORT_KEYS.flatMap((sort): [string, string][] => [
+  [sortValue({ sort, dir: "asc" }), `${SORT_LABEL[sort]}: low to high`],
+  [sortValue({ sort, dir: "desc" }), `${SORT_LABEL[sort]}: high to low`],
+]);
+
+export function parseSort(value: string): Sort {
+  const [key, dir] = value.split("-");
+  const sort = SORT_KEYS.find((k) => k === key) ?? DEFAULT_FILTERS.sort;
+  return { sort, dir: dir === "desc" ? "desc" : "asc" };
+}
+
 export function parseFilters(search: string): Filters {
   const p = new URLSearchParams(search);
   const sort = p.get("sort") as SortKey;
@@ -87,6 +105,12 @@ export function isFiltered(f: Filters): boolean {
   return (
     serializeFilters({ ...f, sort: DEFAULT_FILTERS.sort, dir: DEFAULT_FILTERS.dir }) !== ""
   );
+}
+
+/** Active filters apart from the search text, which stays visible on phones. */
+export function panelFilterCount(f: Filters): number {
+  const values = [f.country, f.subject, f.level, f.year, f.scholarship, f.status, f.maxVnd !== null, f.shortlist];
+  return values.filter(Boolean).length;
 }
 
 function matches(r: Row, f: Filters, shortlist: ReadonlySet<string>): boolean {

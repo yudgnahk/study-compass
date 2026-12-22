@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { nextDeadline, intakeYears } from "../src/lib/dates";
-import { applyFilters, DEFAULT_FILTERS, isFiltered, parseFilters, serializeFilters } from "../src/lib/filters";
+import { applyFilters, DEFAULT_FILTERS, isFiltered, parseFilters, parseSort, panelFilterCount, serializeFilters, SORT_OPTIONS, sortValue } from "../src/lib/filters";
 import { buildRows } from "../src/lib/rows";
 import { formatPartialDate } from "../src/lib/format";
 import type { Programme } from "../src/lib/types";
@@ -47,6 +47,20 @@ describe("query params", () => {
     expect(serializeFilters(DEFAULT_FILTERS)).toBe("");
     expect(isFiltered(DEFAULT_FILTERS)).toBe(false);
     expect(parseFilters("?sort=evil&max=abc&sch=maybe")).toEqual(DEFAULT_FILTERS);
+  });
+});
+
+describe("phone controls", () => {
+  it("counts the filters behind the button, not the search field or the sort", () => {
+    expect(panelFilterCount(DEFAULT_FILTERS)).toBe(0);
+    expect(panelFilterCount({ ...DEFAULT_FILTERS, q: "ai", sort: "net", dir: "desc" })).toBe(0);
+    expect(panelFilterCount({ ...DEFAULT_FILTERS, country: "NZ", maxVnd: 5, shortlist: true })).toBe(3);
+  });
+  it("offers every sort in both directions and reads each one back", () => {
+    expect(SORT_OPTIONS).toHaveLength(6);
+    for (const [value] of SORT_OPTIONS) expect(sortValue(parseSort(value))).toBe(value);
+    expect(parseSort("net-desc")).toEqual({ sort: "net", dir: "desc" });
+    expect(parseSort("evil")).toEqual({ sort: "raw", dir: "asc" });
   });
 });
 
