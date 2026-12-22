@@ -1,7 +1,8 @@
 import { compareNullLast, type SortDir } from "./finance";
 import { intakeYears } from "./dates";
-import { countryName } from "./format";
+import { canonicalSubject, subjectList } from "./format";
 import type { Row } from "./rows";
+import { matchesSearch } from "./search";
 
 export type SortKey = "raw" | "max" | "net";
 
@@ -43,7 +44,7 @@ export function parseFilters(search: string): Filters {
   return {
     q: p.get("q") ?? "",
     country: p.get("country") ?? "",
-    subject: p.get("subject") ?? "",
+    subject: canonicalSubject(p.get("subject") ?? ""),
     level: p.get("level") ?? "",
     year: p.get("year") ?? "",
     scholarship: sch === "yes" || sch === "no" ? sch : "",
@@ -81,12 +82,9 @@ export function isFiltered(f: Filters): boolean {
 }
 
 function matches(r: Row, f: Filters, shortlist: ReadonlySet<string>): boolean {
-  if (f.q) {
-    const hay = `${r.university} ${r.name} ${r.city ?? ""} ${countryName(r.country)} ${r.subjects.join(" ")}`.toLowerCase();
-    if (!f.q.toLowerCase().split(/\s+/).every((t) => hay.includes(t))) return false;
-  }
+  if (f.q && !matchesSearch(r, f.q)) return false;
   if (f.country && r.country !== f.country) return false;
-  if (f.subject && !r.subjects.includes(f.subject)) return false;
+  if (f.subject && !subjectList(r.subjects).includes(f.subject)) return false;
   if (f.level && r.degree_level !== f.level) return false;
   if (f.year && !intakeYears(r.intakes, r.academic_year).includes(f.year)) return false;
   if (f.scholarship === "yes" && !r.hasScholarship) return false;

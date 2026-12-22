@@ -158,7 +158,19 @@ export function netTag(f: Pick<Finance, "raw" | "max" | "net">): string | undefi
   return best ? "Best case" : undefined;
 }
 
-/** Subjects for display: trimmed, de-duplicated, order kept. */
+const SUBJECT_ALIASES: Record<string, string> = { "Artificial Intelligence": "AI" };
+
+/** One name per subject, so two spellings in the data act as one. */
+export const canonicalSubject = (s: string): string => SUBJECT_ALIASES[s.trim()] ?? s.trim();
+
+/** Subjects for display: merged, de-duplicated, order kept. */
 export function subjectList(subjects: readonly string[]): string[] {
-  return [...new Set(subjects.map((s) => s.trim()).filter(Boolean))];
+  return [...new Set(subjects.map(canonicalSubject).filter(Boolean))];
+}
+
+/** Every name a visitor may search a subject by. */
+export function subjectNames(subjects: readonly string[]): string[] {
+  const list = subjectList(subjects);
+  const aliases = Object.entries(SUBJECT_ALIASES).flatMap(([alias, name]) => (list.includes(name) ? [alias] : []));
+  return [...list, ...aliases];
 }

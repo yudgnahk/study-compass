@@ -6,7 +6,7 @@ import SourceLinks from "../../../components/SourceLinks.astro";
 import Layout from "../../../layouts/Layout.astro";
 import { loadFx, loadProgrammes, loadScholarships, loadSources } from "../../../lib/data";
 import { applicableAwards, computeFinance, DEFAULT_AUDIENCE } from "../../../lib/finance";
-import { countryName, DASH, LEVEL_LABEL, MAY_APPLY, NONE_FOUND, awardSubtracted, maxTags, FEE_STATUS_HELP, LAST_CHECKED_HELP, STATUS_AUTOMATIC, STATUS_LABEL, feeYearLabel, formatBasis, formatFee, formatDurationView, formatMoney, formatPartialDate, formatRange, formatStipend, formatTuitionAward, formatVnd } from "../../../lib/format";
+import { countryName, DASH, LEVEL_LABEL, MAY_APPLY, NONE_FOUND, awardSubtracted, maxTags, FEE_STATUS_HELP, LAST_CHECKED_HELP, STATUS_AUTOMATIC, STATUS_LABEL, feeYearLabel, formatBasis, formatFee, formatDurationView, formatMoney, formatPartialDate, formatRange, formatStipend, formatTuitionAward, formatVnd, subjectList } from "../../../lib/format";
 import { lastChecked, sourceLinks } from "../../../lib/sources";
 import type { Programme } from "../../../lib/types";
 
@@ -58,7 +58,7 @@ const nat = (s: (typeof linked)[number]["scholarship"]) => {
     <div class="rounded-lg border border-slate-200 bg-white p-4">
       <h2 id="overview" class="font-medium">Overview</h2>
       <dl class="mt-2 grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-sm">
-        <dt class="text-slate-500">Subjects</dt><dd>{p.subjects.join(", ") || DASH}</dd>
+        <dt class="text-slate-500">Subjects</dt><dd>{subjectList(p.subjects).join(", ") || DASH}</dd>
         <dt class="text-slate-500">Academic year</dt><dd>{p.academic_year}</dd>
         <dt class="text-slate-500">Duration</dt><dd>{formatDurationView(duration)}{durationMonths && formatDurationView(duration) !== durationMonths && ` (${durationMonths})`}</dd>
         <dt class="text-slate-500">Credits</dt><dd>{p.credits ?? DASH}</dd>

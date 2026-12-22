@@ -158,7 +158,7 @@ export default function Directory({ rows, fx }: Props) {
   const opts = useMemo(
     () => ({
       countries: uniq(rows.map((r) => r.country)).sort((a, b) => countryName(a).localeCompare(countryName(b))),
-      subjects: uniq(rows.flatMap((r) => r.subjects)),
+      subjects: uniq(subjectList(rows.flatMap((r) => r.subjects))),
       years: uniq(rows.flatMap((r) => intakeYears(r.intakes, r.academic_year))),
     }),
     [rows],
@@ -185,7 +185,7 @@ export default function Directory({ rows, fx }: Props) {
             type="search"
             value={f.q}
             onChange={(e) => set({ q: e.target.value })}
-            placeholder="University, programme, city, subject"
+            placeholder="University, programme, degree, subject"
             className="mt-1 w-full rounded border border-slate-300 px-2 py-1.5 text-sm"
           />
         </div>
