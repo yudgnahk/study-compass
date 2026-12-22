@@ -22,6 +22,8 @@ const f = computeFinance(p, allSch, fx);
 const sources = new Map(loadSources().map((s) => [s.id, s]));
 const linked = applicableAwards(p, allSch);
 const used = new Set(f.max.awardIds);
+const usedAwards = allSch.filter((s) => used.has(s.id));
+const passedKey = (s: (typeof allSch)[number]) => s.deadlines.map((d) => d.date).join(" ");
 const rate = p.currency ? fx.rates[p.currency] : undefined;
 const basis = formatBasis(p.tuition_basis, p.tuition_basis_credits);
 const duration = { months: p.duration_months, min: p.duration_months_min, max: p.duration_months_max };
@@ -128,6 +130,11 @@ const nat = (s: (typeof linked)[number]["scholarship"]) => {
           {" "}Stipends and living allowances are never counted.
           {f.max.notes.length > 0 && ` Notes: ${f.max.notes.join("; ")}.`}
         </p>
+        {usedAwards.map((s) => (
+          <p hidden data-show-if-passed={passedKey(s)} class="mt-1 text-amber-800">
+            Every listed deadline of {s.name} has passed. The maximum and the net tuition below still count this award.
+          </p>
+        ))}
       </li>
       <li>
         <p class="font-medium">3. Net tuition: {formatMoney(f.net.native, f.net.currency)} <span class="font-normal text-slate-500">{f.net.vnd !== null && formatVnd(f.net.vnd)}</span></p>
@@ -162,6 +169,7 @@ const nat = (s: (typeof linked)[number]["scholarship"]) => {
                 <p class="font-medium">
                   {s.name}
                   {used.has(s.id) && <span class="ml-2 rounded bg-green-100 px-1.5 py-0.5 text-xs font-normal text-green-800">used in max</span>}
+                  {used.has(s.id) && <span hidden data-show-if-passed={passedKey(s)} class="ml-2 rounded bg-slate-100 px-1.5 py-0.5 text-xs font-normal text-slate-700">all listed deadlines passed</span>}
                   {s.award_type === "stipend" && <span class="ml-2 rounded bg-slate-100 px-1.5 py-0.5 text-xs font-normal text-slate-700">stipend, excluded</span>}
                   {via === "scope" && <span class="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-normal text-amber-900">conditional</span>}
                   {s.competitive === true && <span class="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-normal text-amber-900">competitive</span>}
