@@ -34,6 +34,14 @@ export const DEFAULT_FILTERS: Filters = {
   dir: "asc",
 };
 
+export const MILLION = 1_000_000;
+
+/** The tuition field is typed in million VND; URLs keep plain VND. */
+export function millionsToVnd(text: string): number | null {
+  const vnd = Math.round(Number(text) * MILLION);
+  return Number.isFinite(vnd) && vnd > 0 ? vnd : null;
+}
+
 const SORT_KEYS: SortKey[] = ["raw", "max", "net"];
 
 export function parseFilters(search: string): Filters {
@@ -93,6 +101,13 @@ function matches(r: Row, f: Filters, shortlist: ReadonlySet<string>): boolean {
   if (f.maxVnd !== null && (r.finance.raw.vnd === null || r.finance.raw.vnd > f.maxVnd)) return false;
   if (f.shortlist && !shortlist.has(r.id)) return false;
   return true;
+}
+
+/** Rows that pass every other filter but are hidden by the tuition limit for lack of a VND total. */
+export function hiddenWithoutVnd(rows: readonly Row[], f: Filters, shortlist: ReadonlySet<string>): number {
+  if (f.maxVnd === null) return 0;
+  const open = { ...f, maxVnd: null };
+  return rows.filter((r) => r.finance.raw.vnd === null && matches(r, open, shortlist)).length;
 }
 
 export function applyFilters(rows: readonly Row[], f: Filters, shortlist: ReadonlySet<string>): Row[] {

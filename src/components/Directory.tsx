@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { applyFilters, DEFAULT_FILTERS, isFiltered, parseFilters, serializeFilters, type Filters, type SortKey } from "../lib/filters";
+import { applyFilters, DEFAULT_FILTERS, hiddenWithoutVnd, isFiltered, parseFilters, serializeFilters, type Filters, type SortKey } from "../lib/filters";
 import { intakeYears, nextDeadline, todayIso } from "../lib/dates";
 import { countryName, DASH, formatDurationView, FEE_STATUS_HELP, formatPartialDate, LAST_CHECKED_HELP, LEVEL_LABEL, STATUS_AUTOMATIC, STATUS_LABEL, subjectList } from "../lib/format";
 import type { Row } from "../lib/rows";
 import { MaxCell, NetCell, RawCell } from "./FinanceCells";
+import { HiddenNote, MaxTuition } from "./MaxTuition";
 
 const SHORTLIST_KEY = "study-compass:shortlist";
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -164,6 +165,7 @@ export default function Directory({ rows, fx }: Props) {
     [rows],
   );
   const shown = useMemo(() => applyFilters(rows, f, shortlist), [rows, f, shortlist]);
+  const hidden = useMemo(() => hiddenWithoutVnd(rows, f, shortlist), [rows, f, shortlist]);
   const pair = (xs: string[]): [string, string][] => xs.map((x) => [x, x]);
   const countryOptions = opts.countries.map((c): [string, string] => [c, countryName(c)]);
   const pickSubject = (subject: string) => set({ subject });
@@ -195,20 +197,7 @@ export default function Directory({ rows, fx }: Props) {
         <Select id="f-year" label="Intake year" value={f.year} onChange={(v) => set({ year: v })} options={pair(opts.years)} any="Any year" />
         <Select id="f-sch" label="Scholarship" value={f.scholarship} onChange={(v) => set({ scholarship: v as Filters["scholarship"] })} options={[["yes", "May have a scholarship"], ["no", "None found on monitored pages"]]} any="Any" />
         <Select id="f-status" label="Fee status" value={f.status} onChange={(v) => set({ status: v })} options={Object.entries(STATUS_LABEL)} any="Any status" />
-        <div>
-          <label htmlFor="f-max" className="block text-xs font-medium text-slate-600">Max raw tuition (VND)</label>
-          <input
-            id="f-max"
-            type="number"
-            min={0}
-            step={1000000}
-            inputMode="numeric"
-            value={f.maxVnd ?? ""}
-            onChange={(e) => set({ maxVnd: e.target.value && Number(e.target.value) > 0 ? Number(e.target.value) : null })}
-            placeholder="No limit"
-            className="mt-1 w-full rounded border border-slate-300 px-2 py-1.5 text-sm"
-          />
-        </div>
+        <MaxTuition vnd={f.maxVnd} onChange={(maxVnd) => set({ maxVnd })} />
         <div className="flex items-end gap-3">
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={f.shortlist} onChange={(e) => set({ shortlist: e.target.checked })} />
@@ -229,6 +218,7 @@ export default function Directory({ rows, fx }: Props) {
 
       <p role="status" aria-live="polite" className="mt-4 text-sm text-slate-600" data-testid="result-count">
         {shown.length} of {rows.length} programme{rows.length === 1 ? "" : "s"}
+        <HiddenNote count={hidden} />
       </p>
 
       <p className="mt-1 text-xs text-slate-500">
