@@ -92,14 +92,14 @@ export const STATUS_LABEL: Record<VerificationStatus, string> = {
   needs_review: "Page withdrawn",
 };
 
-export const STATUS_AUTOMATIC = "Set by an automatic check of official pages, not by a person.";
-export const STATUS_PAGE_HELP =
-  "May be out of date: an official page could not be read for over a week. Page withdrawn: an official page is gone or says the offer has ended.";
+export const STATUS_AUTOMATIC = "Set by an automatic check, not by a person.";
+const PAGE_HELP =
+  "May be out of date: an official page could not be read for over a week. Page withdrawn: the page is gone or says the offer ended.";
 export const FEE_STATUS_HELP =
-  `Confirmed: the official page states the fee, what it covers and its year, or states that there is no fee. Not fully confirmed: part of that is missing or unclear, or no fee was found. ${STATUS_PAGE_HELP}`;
+  `Confirmed: the official page states the fee, what it covers and its year, or that there is none. Not fully confirmed: part of that is missing or unclear. ${PAGE_HELP}`;
 export const AWARD_STATUS_HELP =
-  `Confirmed: the details we list were found on the official page. Not fully confirmed: some were unclear there. ${STATUS_PAGE_HELP}`;
-export const LAST_CHECKED_HELP = "Last checked: the day by which all official pages of a programme were last read successfully.";
+  `Confirmed: the details listed were found on the official page. Not fully confirmed: some were unclear there. ${PAGE_HELP}`;
+export const LAST_CHECKED_HELP = "Last checked: all official pages were read by that day.";
 
 export const LEVEL_LABEL = { master: "Master", phd: "PhD" } as const;
 

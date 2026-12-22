@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { applyFilters, DEFAULT_FILTERS, hiddenWithoutVnd, isFiltered, parseFilters, serializeFilters, type Filters, type SortKey } from "../lib/filters";
 import { intakeYears, nextDeadline, todayIso } from "../lib/dates";
-import { countryName, DASH, formatDurationView, FEE_STATUS_HELP, formatPartialDate, LAST_CHECKED_HELP, LEVEL_LABEL, STATUS_AUTOMATIC, STATUS_LABEL, subjectList } from "../lib/format";
+import { countryName, DASH, FEE_STATUS_HELP, formatDurationView, formatPartialDate, LAST_CHECKED_HELP, LEVEL_LABEL, STATUS_AUTOMATIC, STATUS_LABEL, subjectList } from "../lib/format";
 import type { Row } from "../lib/rows";
 import { MaxCell, NetCell, RawCell } from "./FinanceCells";
 import { HiddenNote, MaxTuition } from "./MaxTuition";
@@ -301,8 +301,8 @@ export default function Directory({ rows, fx }: Props) {
 
       <p className="mt-4 text-xs text-slate-500">
         VND values use one reference snapshot dated {fx.as_of} ({fx.status}). &quot;Best case&quot; means a scholarship was
-        subtracted: it assumes you are eligible and win it, and is not guaranteed. Scholarships marked conditional apply university-wide per the official page and are
-        usually competitive; see each programme for assumptions.
+        subtracted: it assumes you are eligible and win it, and is not guaranteed. Scholarships marked conditional apply
+        university-wide per the official page and are usually competitive; see each programme for assumptions.
       </p>
     </div>
   );
