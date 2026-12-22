@@ -34,7 +34,7 @@ export function RawCell({ row }: { row: Row }) {
   if (raw.native === null && t.range_min !== null && t.range_max !== null) {
     return (
       <span className="block">
-        <Stack main={formatRange(t.range_min, t.range_max, raw.currency)} tag="Range, subject-dependent" />
+        <Stack main={formatRange(t.range_min, t.range_max, raw.currency)} sub={`Range, ${formatBasis(t.basis, t.basis_credits)}`} />
         {yearTag}
       </span>
     );
