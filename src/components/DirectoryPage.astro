@@ -1,11 +1,11 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Directory from "./Directory";
-import { loadFx, loadProgrammes, loadScholarships } from "../lib/data";
+import { loadFx, loadProgrammes, loadScholarships, loadSources } from "../lib/data";
 import { buildRows } from "../lib/rows";
 
 const fx = loadFx();
-const rows = buildRows(loadProgrammes(), loadScholarships(), fx);
+const rows = buildRows(loadProgrammes(), loadScholarships(), fx, loadSources());
 ---
 
 <Layout title="Programmes">

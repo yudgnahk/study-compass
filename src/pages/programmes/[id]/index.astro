@@ -6,8 +6,8 @@ import SourceLinks from "../../../components/SourceLinks.astro";
 import Layout from "../../../layouts/Layout.astro";
 import { loadFx, loadProgrammes, loadScholarships, loadSources } from "../../../lib/data";
 import { applicableAwards, computeFinance, DEFAULT_AUDIENCE } from "../../../lib/finance";
-import { countryName, DASH, LEVEL_LABEL, MAY_APPLY, NONE_FOUND, awardSubtracted, maxTags, STATUS_LABEL, feeYearLabel, formatBasis, formatFee, formatDurationView, formatMoney, formatPartialDate, formatRange, formatStipend, formatTuitionAward, formatVnd } from "../../../lib/format";
-import { sourceLinks } from "../../../lib/sources";
+import { countryName, DASH, LEVEL_LABEL, MAY_APPLY, NONE_FOUND, awardSubtracted, maxTags, FEE_STATUS_HELP, LAST_CHECKED_HELP, STATUS_AUTOMATIC, STATUS_LABEL, feeYearLabel, formatBasis, formatFee, formatDurationView, formatMoney, formatPartialDate, formatRange, formatStipend, formatTuitionAward, formatVnd } from "../../../lib/format";
+import { lastChecked, sourceLinks } from "../../../lib/sources";
 import type { Programme } from "../../../lib/types";
 
 export function getStaticPaths() {
@@ -25,6 +25,7 @@ const used = new Set(f.max.awardIds);
 const usedAwards = allSch.filter((s) => used.has(s.id));
 const passedKey = (s: (typeof allSch)[number]) => s.deadlines.map((d) => d.date).join(" ");
 const rate = p.currency ? fx.rates[p.currency] : undefined;
+const checked = lastChecked(p.sources, sources);
 const bestCase = awardSubtracted(f);
 const basis = formatBasis(p.tuition_basis, p.tuition_basis_credits);
 const duration = { months: p.duration_months, min: p.duration_months_min, max: p.duration_months_max };
@@ -61,14 +62,15 @@ const nat = (s: (typeof linked)[number]["scholarship"]) => {
         <dt class="text-slate-500">Academic year</dt><dd>{p.academic_year}</dd>
         <dt class="text-slate-500">Duration</dt><dd>{formatDurationView(duration)}{durationMonths && formatDurationView(duration) !== durationMonths && ` (${durationMonths})`}</dd>
         <dt class="text-slate-500">Credits</dt><dd>{p.credits ?? DASH}</dd>
-        <dt class="text-slate-500">Tuition status</dt><dd>{STATUS_LABEL[p.tuition_status]}</dd>
+        <dt class="text-slate-500">Fee status</dt><dd>{STATUS_LABEL[p.tuition_status]}</dd>
         <dt class="text-slate-500">Fee year</dt>
         <dd>
           {p.tuition_academic_year ? `${p.tuition_academic_year}/${String((Number(p.tuition_academic_year) + 1) % 100).padStart(2, "0")}` : DASH}
           {feeYear?.previous && <span class="ml-1 text-xs text-amber-700">previous-year fee</span>}
         </dd>
-        <dt class="text-slate-500">Last verified</dt><dd>{p.verified_at ? formatPartialDate(p.verified_at.slice(0, 10)) : "Never"}</dd>
+        <dt class="text-slate-500">Last checked</dt><dd>{checked ? formatPartialDate(checked) : "Not yet"}</dd>
       </dl>
+      <p class="mt-3 text-xs text-slate-500">{STATUS_AUTOMATIC} {FEE_STATUS_HELP} {LAST_CHECKED_HELP}</p>
     </div>
 
     <div class="rounded-lg border border-slate-200 bg-white p-4">
@@ -214,7 +216,7 @@ const nat = (s: (typeof linked)[number]["scholarship"]) => {
           return (
             <li>
               {s ? <a class="break-all text-blue-700 hover:underline" href={s.url} rel="noopener noreferrer">{s.url}</a> : id}
-              {s && <span class="ml-2 text-xs text-slate-500">{s.kind}, checked {s.last_success_at ? s.last_success_at.slice(0, 10) : "never"}</span>}
+              {s && <span class="ml-2 text-xs text-slate-500">{s.kind}, {s.last_success_at ? `last checked ${formatPartialDate(s.last_success_at.slice(0, 10))}` : "not checked yet"}</span>}
             </li>
           );
         })}

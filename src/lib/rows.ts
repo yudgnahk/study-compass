@@ -1,5 +1,6 @@
 import { computeFinance, type Finance } from "./finance";
-import type { FxSnapshot, Intake, Programme, Scholarship, VerificationStatus } from "./types";
+import { lastChecked } from "./sources";
+import type { FxSnapshot, Intake, Programme, Scholarship, Source, VerificationStatus } from "./types";
 
 export interface TuitionView {
   raw: number | null;
@@ -26,7 +27,7 @@ export interface Row {
   tuition_status: VerificationStatus;
   tuition: TuitionView;
   intakes: Intake[];
-  verified_at: string | null;
+  last_checked: string | null;
   hasScholarship: boolean;
   finance: Finance;
 }
@@ -35,7 +36,9 @@ export function buildRows(
   programmes: readonly Programme[],
   scholarships: readonly Scholarship[],
   fx: FxSnapshot,
+  sources: readonly Source[] = [],
 ): Row[] {
+  const byId = new Map(sources.map((s) => [s.id, s]));
   return programmes.map((p) => {
     const finance = computeFinance(p, scholarships, fx);
     return {
@@ -60,7 +63,7 @@ export function buildRows(
         fee_year: p.tuition_academic_year,
       },
       intakes: p.intakes,
-      verified_at: p.verified_at,
+      last_checked: lastChecked(p.sources, byId),
       hasScholarship: finance.availability !== "none",
       finance,
     };
