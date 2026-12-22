@@ -12,10 +12,7 @@ const { links } = Astro.props;
     <>
       {links.length > 1 ? "Official pages" : "Official page"}:{" "}
       {links.map((l, i) => (
-        <>
-          {i > 0 && ", "}
-          <a class="break-all text-blue-700 hover:underline" href={l.url} rel="noopener noreferrer">{l.label}</a>
-        </>
+        <>{i > 0 && ", "}<a class="break-all text-blue-700 hover:underline" href={l.url} rel="noopener noreferrer">{l.label}</a></>
       ))}
     </>
   )}
