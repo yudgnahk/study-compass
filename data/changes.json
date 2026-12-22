@@ -1,5 +1,71 @@
 [
   {
+    "detected_at": "2026-12-16T11:48:05Z",
+    "entity_id": "de-tuda-master-aiml-2027",
+    "event_type": "deadline_changed",
+    "field": "intakes.de-tuda-master-aiml-2027-spring.application_deadline",
+    "id": "cccc1919ad5a5b8a",
+    "new_value": "2027-01-22",
+    "old_value": "2027-01-15",
+    "source_id": "src-de-tuda-master-deadlines",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-16T11:48:05Z",
+    "entity_id": "au-unsw-master-it-2026",
+    "event_type": "tuition_changed",
+    "field": "tuition_academic_year",
+    "id": "43a1b90b400ffadf",
+    "new_value": "2027",
+    "old_value": "2026",
+    "source_id": "src-au-unsw-mit-programme",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-14T14:25:40Z",
+    "entity_id": "be-kuleuven-master-ai-2027",
+    "event_type": "tuition_changed",
+    "field": "tuition_raw",
+    "id": "bc152d564aa22cb6",
+    "new_value": 11889.4,
+    "old_value": 9493.92,
+    "source_id": "src-be-kuleuven-mai-application",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-14T14:25:40Z",
+    "entity_id": "au-unsw-master-it-2026",
+    "event_type": "tuition_changed",
+    "field": "tuition_raw",
+    "id": "a72fd03a81142ecf",
+    "new_value": 136500,
+    "old_value": 130500,
+    "source_id": "src-au-unsw-mit-programme",
+    "verification_status": "unverified"
+  },
+  {
+    "detected_at": "2026-12-08T11:00:24Z",
+    "entity_id": "be-vub-master-cs-2027",
+    "event_type": "removed",
+    "field": "programme",
+    "id": "5f3e7e955cb8b82e",
+    "new_value": null,
+    "old_value": "MSc in Applied Sciences and Engineering: Computer Science",
+    "source_id": "src-be-vub-tuition-non-eer-2027-28",
+    "verification_status": "needs_review"
+  },
+  {
+    "detected_at": "2026-12-07T08:29:56Z",
+    "entity_id": "nz-auckland-doctoral-scholarship",
+    "event_type": "award_changed",
+    "field": "stipend_amount",
+    "id": "8805ad735b55574e",
+    "new_value": 36887,
+    "old_value": 35468,
+    "source_id": "src-nz-auckland-doctoral-scholarship-intl",
+    "verification_status": "unverified"
+  },
+  {
     "detected_at": "2026-12-03T14:07:01Z",
     "entity_id": "de-saarland-master-dsai-2027",
     "event_type": "new_programme",
