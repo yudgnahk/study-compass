@@ -8,6 +8,22 @@ function endOf(d: PartialDate): string {
   return `${d}-${String(last).padStart(2, "0")}`;
 }
 
+/** True once the whole stated day or month is over. */
+export const isPassed = (d: PartialDate, today: string): boolean => endOf(d) < today;
+
+/** True when at least one date is listed and none is left. */
+export const allPassed = (dates: readonly PartialDate[], today: string): boolean =>
+  dates.length > 0 && dates.every((d) => isPassed(d, today));
+
+/** Upcoming first (soonest on top), then undated, then passed; returns a new array. */
+export function orderByDeadline<T>(items: readonly T[], dateOf: (item: T) => PartialDate | null, today: string): T[] {
+  const rank = (d: PartialDate | null) => (d === null ? 1 : isPassed(d, today) ? 2 : 0);
+  return [...items].sort((a, b) => {
+    const [x, y] = [dateOf(a), dateOf(b)];
+    return rank(x) - rank(y) || (x && y ? endOf(x).localeCompare(endOf(y)) : 0);
+  });
+}
+
 export type NextDeadline =
   | { kind: "date"; date: PartialDate }
   | { kind: "rolling" }
@@ -18,7 +34,7 @@ export function nextDeadline(intakes: readonly Intake[], today: string): NextDea
   const upcoming = intakes
     .filter((i) => i.status !== "closed" && i.application_deadline !== null)
     .map((i) => i.application_deadline as PartialDate)
-    .filter((d) => endOf(d) >= today)
+    .filter((d) => !isPassed(d, today))
     .sort((a, b) => endOf(a).localeCompare(endOf(b)));
   if (upcoming.length > 0) return { kind: "date", date: upcoming[0] };
   if (intakes.some((i) => i.status === "rolling")) return { kind: "rolling" };

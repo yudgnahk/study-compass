@@ -1,9 +1,12 @@
 ---
+import DeadlineList from "../../../components/DeadlineList.astro";
+import PassedScript from "../../../components/PassedScript.astro";
+import PassedTag from "../../../components/PassedTag.astro";
 import SourceLinks from "../../../components/SourceLinks.astro";
 import Layout from "../../../layouts/Layout.astro";
 import { loadFx, loadProgrammes, loadScholarships, loadSources } from "../../../lib/data";
 import { applicableAwards, computeFinance, DEFAULT_AUDIENCE } from "../../../lib/finance";
-import { countryName, DASH, LEVEL_LABEL, MAY_APPLY, NONE_FOUND, maxTags, STATUS_LABEL, feeYearLabel, formatBasis, formatDeadline, formatDurationView, formatMoney, formatPartialDate, formatRange, formatStipend, formatTuitionAward, formatVnd } from "../../../lib/format";
+import { countryName, DASH, LEVEL_LABEL, MAY_APPLY, NONE_FOUND, maxTags, STATUS_LABEL, feeYearLabel, formatBasis, formatDurationView, formatMoney, formatPartialDate, formatRange, formatStipend, formatTuitionAward, formatVnd } from "../../../lib/format";
 import { sourceLinks } from "../../../lib/sources";
 import type { Programme } from "../../../lib/types";
 
@@ -70,11 +73,12 @@ const nat = (s: (typeof linked)[number]["scholarship"]) => {
       {p.intakes.length === 0 ? (
         <p class="mt-2 text-sm text-slate-600">No intake information yet.</p>
       ) : (
-        <ul class="mt-2 divide-y divide-slate-100 text-sm">
+        <ul class="mt-2 divide-y divide-slate-100 text-sm" data-deadline-list>
           {p.intakes.map((i) => (
-            <li class="py-1.5">
+            <li class="py-1.5" data-deadline={i.application_deadline ?? ""}>
               Start {formatPartialDate(i.start_date)} · Deadline {i.status === "rolling" && !i.application_deadline ? "Rolling" : formatPartialDate(i.application_deadline)}
               {i.deadline_timezone && ` (${i.deadline_timezone})`}
+              <PassedTag />
               <span class="ml-1 text-xs text-slate-500">{i.status}</span>
             </li>
           ))}
@@ -179,7 +183,7 @@ const nat = (s: (typeof linked)[number]["scholarship"]) => {
                 )}
                 {stack && <p class="text-slate-600">Stacking: {stack}</p>}
                 {s.renewal_conditions && <p class="text-slate-600">Renewal: {s.renewal_conditions}</p>}
-                {s.deadlines.length > 0 && <p class="text-slate-600">Deadlines: {s.deadlines.map(formatDeadline).join("; ")}</p>}
+                {s.deadlines.length > 0 && <div class="text-slate-600">{s.deadlines.length > 1 ? "Deadlines" : "Deadline"}: <div class:list={[s.deadlines.length < 2 && "inline-block"]}><DeadlineList deadlines={s.deadlines} /></div></div>}
                 <SourceLinks links={sourceLinks(s.source_ids, sources)} />
               </li>
             );
@@ -221,4 +225,5 @@ const nat = (s: (typeof linked)[number]["scholarship"]) => {
       </ul>
     )}
   </section>
+  <PassedScript />
 </Layout>
