@@ -306,8 +306,8 @@ export default function Directory({ rows, fx }: Props) {
       )}
 
       <p className="mt-4 text-xs text-slate-500">
-        VND values use one reference snapshot dated {fx.as_of} ({fx.status}). Net tuition is a best case, not guaranteed,
-        and assumes eligibility. Scholarships marked conditional apply university-wide per the official page and are
+        VND values use one reference snapshot dated {fx.as_of} ({fx.status}). &quot;Best case&quot; means a scholarship was
+        subtracted: it assumes you are eligible and win it, and is not guaranteed. Scholarships marked conditional apply university-wide per the official page and are
         usually competitive; see each programme for assumptions.
       </p>
     </div>

@@ -1,4 +1,4 @@
-import type { MaxScholarship } from "./finance";
+import type { Finance, MaxScholarship } from "./finance";
 import type { PartialDate, Programme, Scholarship, ScholarshipDeadline, StipendPeriod, VerificationStatus } from "./types";
 
 export const DASH = "—";
@@ -27,6 +27,11 @@ export function formatMoney(amount: number | null, currency: string | null): str
   if (amount === null) return "Unknown";
   const n = Math.round(amount).toLocaleString("en-US");
   return currency ? `${currency} ${n}` : n;
+}
+
+/** A tuition fee: zero is only ever stored when confirmed, so it is named instead of shown as "0". */
+export function formatFee(amount: number | null, currency: string | null): string {
+  return amount === 0 ? "No tuition fee" : formatMoney(amount, currency);
 }
 
 export function formatRange(min: number, max: number, currency: string | null): string {
@@ -130,6 +135,17 @@ export function maxTags(max: Pick<MaxScholarship, "conditional" | "competitive" 
     (p): p is string => typeof p === "string",
   );
   return parts.length ? parts.join(" · ") : undefined;
+}
+
+/** True when the net figure is lower because an award was taken off. */
+export function awardSubtracted(f: Pick<Finance, "raw" | "max" | "net">): boolean {
+  return f.net.native !== null && f.raw.native !== 0 && f.max.awardIds.length > 0;
+}
+
+export function netTag(f: Pick<Finance, "raw" | "max" | "net">): string | undefined {
+  const best = awardSubtracted(f);
+  if (f.net.estimated && f.net.native !== null) return best ? "Estimate, best case" : "Estimate";
+  return best ? "Best case" : undefined;
 }
 
 /** Subjects for display: trimmed, de-duplicated, order kept. */
