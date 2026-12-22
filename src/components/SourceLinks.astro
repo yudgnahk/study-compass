@@ -1,0 +1,22 @@
+---
+import type { SourceLink } from "../lib/sources";
+
+interface Props {
+  links: SourceLink[];
+}
+const { links } = Astro.props;
+---
+
+<p class="text-slate-600">
+  {links.length === 0 ? "Official page: not recorded" : (
+    <>
+      {links.length > 1 ? "Official pages" : "Official page"}:{" "}
+      {links.map((l, i) => (
+        <>
+          {i > 0 && ", "}
+          <a class="break-all text-blue-700 hover:underline" href={l.url} rel="noopener noreferrer">{l.label}</a>
+        </>
+      ))}
+    </>
+  )}
+</p>

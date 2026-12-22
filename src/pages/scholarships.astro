@@ -1,9 +1,12 @@
 ---
+import SourceLinks from "../components/SourceLinks.astro";
 import Layout from "../layouts/Layout.astro";
-import { loadProgrammes, loadScholarships } from "../lib/data";
+import { loadProgrammes, loadScholarships, loadSources } from "../lib/data";
 import { LEVEL_LABEL, STATUS_LABEL, countryName, formatDeadline, formatStipend, formatTuitionAward } from "../lib/format";
+import { sourceLinks } from "../lib/sources";
 
 const list = loadScholarships();
+const sources = new Map(loadSources().map((s) => [s.id, s]));
 const names = new Map(loadProgrammes().map((p) => [p.id, p]));
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const award = (s: (typeof list)[number]) => {
@@ -18,7 +21,7 @@ const award = (s: (typeof list)[number]) => {
 
 <Layout title="Scholarships">
   <h1 class="text-2xl font-semibold">Scholarships</h1>
-  <p class="mt-1 mb-5 text-sm text-slate-600">Documented awards. Eligibility depends on nationality and other conditions; check the source.</p>
+  <p class="mt-1 mb-5 text-sm text-slate-600">Documented awards. Eligibility depends on nationality and other conditions; check the official page linked on each card.</p>
   {list.length === 0 ? (
     <div class="rounded-lg border border-dashed border-slate-300 bg-white p-10 text-center" data-testid="empty-scholarships">
       <p class="text-lg font-medium">No scholarships published yet</p>
@@ -56,6 +59,7 @@ const award = (s: (typeof list)[number]) => {
               ))}
             </p>
           )}
+          <div class="mt-2 text-sm"><SourceLinks links={sourceLinks(s.source_ids, sources)} /></div>
         </li>
       ))}
     </ul>
