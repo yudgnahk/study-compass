@@ -13,13 +13,17 @@ const base: Programme = {
 
 describe("programmeDescription", () => {
   it("leaves out everything that is unknown", () => {
-    expect(programmeDescription(base)).toBe("Master of AI (Master) at Mock University, New Zealand.");
+    expect(programmeDescription(base)).toBe("Master of AI at Mock University, New Zealand.");
   });
   it("adds duration and the listed fee with its basis", () => {
     const p: Programme = { ...base, city: "Wellington", duration_months: 18, tuition_raw: 40000, tuition_basis: "per_year", tuition_academic_year: "2027" };
     expect(programmeDescription(p)).toBe(
-      "Master of AI (Master) at Mock University, Wellington, New Zealand. Duration: 18 mo. Listed tuition: NZD 40,000 (per year, 2027/28 fee).",
+      "Master of AI at Mock University, Wellington, New Zealand. Duration: 18 mo. Listed tuition: NZD 40,000 (per year, 2027/28 fee).",
     );
+  });
+  it("adds the level only when the name does not say it", () => {
+    expect(programmeDescription({ ...base, name: "Doctoral studies (PhD)", degree_level: "phd" })).toContain("Doctoral studies (PhD) at");
+    expect(programmeDescription({ ...base, name: "Data Science" })).toContain("Data Science (Master) at");
   });
   it("names a range and a confirmed zero", () => {
     expect(programmeDescription({ ...base, tuition_range_min: 290, tuition_range_max: 2900, tuition_basis: "per_year" })).toContain(
@@ -30,7 +34,7 @@ describe("programmeDescription", () => {
   it("says first that the university takes no international applications", () => {
     const p: Programme = { ...base, duration_months: 12, tuition_note: "VUW: international applications are not available" };
     expect(programmeDescription(p)).toBe(
-      "Master of AI (Master) at Mock University, New Zealand. The university's page says international applications are not available. Duration: 1 yr.",
+      "Master of AI at Mock University, New Zealand. The university's page says international applications are not available. Duration: 1 yr.",
     );
   });
 });

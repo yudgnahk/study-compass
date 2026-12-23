@@ -20,8 +20,9 @@ function duration(p: Programme): string | null {
 /** Page description for search engines and shared links; unknown fields are left out. */
 export function programmeDescription(p: Programme): string {
   const place = [p.university, p.city, countryName(p.country)].filter(Boolean).join(", ");
+  const level = LEVEL_LABEL[p.degree_level];
   return [
-    `${p.name} (${LEVEL_LABEL[p.degree_level]}) at ${place}.`,
+    `${p.name}${p.name.includes(level) ? "" : ` (${level})`} at ${place}.`,
     internationalClosed(p.tuition_note) ? "The university's page says international applications are not available." : null,
     duration(p),
     listedTuition(p),
