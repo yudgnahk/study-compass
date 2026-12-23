@@ -4,11 +4,11 @@ export function SortHeader({ k, f, set }: { k: SortKey; f: Filters; set: (p: Par
   const active = f.sort === k;
   const next = active && f.dir === "asc" ? "desc" : "asc";
   return (
-    <th scope="col" aria-sort={active ? (f.dir === "asc" ? "ascending" : "descending") : "none"} className="px-3 py-2 text-left font-medium">
+    <th scope="col" aria-sort={active ? (f.dir === "asc" ? "ascending" : "descending") : "none"} className="px-2 py-2 xl:px-3 text-left font-medium">
       <button
         type="button"
         onClick={() => set({ sort: k, dir: next })}
-        className="inline-flex items-center gap-1 rounded hover:text-blue-700"
+        className="inline-flex items-center gap-1 rounded text-left hover:text-blue-700"
         aria-label={`Sort by ${SORT_LABEL[k]}, ${next === "asc" ? "ascending" : "descending"}`}
       >
         {SORT_LABEL[k]}
