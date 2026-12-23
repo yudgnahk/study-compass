@@ -1,4 +1,4 @@
-import { SORT_LABEL, type Filters, type SortKey } from "../lib/filters";
+import { parseSort, SORT_LABEL, SORT_OPTIONS, sortValue, type Filters, type SortKey } from "../lib/filters";
 
 export function SortHeader({ k, f, set }: { k: SortKey; f: Filters; set: (p: Partial<Filters>) => void }) {
   const active = f.sort === k;
@@ -15,5 +15,24 @@ export function SortHeader({ k, f, set }: { k: SortKey; f: Filters; set: (p: Par
         <span aria-hidden="true">{active ? (f.dir === "asc" ? "▲" : "▼") : "⇅"}</span>
       </button>
     </th>
+  );
+}
+
+/** Sorting for the cards, which have no column headers. */
+export function SortSelect({ f, set }: { f: Filters; set: (p: Partial<Filters>) => void }) {
+  return (
+    <div className="flex items-center gap-2 lg:hidden">
+      <label htmlFor="f-sort" className="shrink-0 text-sm text-slate-600">Sort by</label>
+      <select
+        id="f-sort"
+        value={sortValue(f)}
+        onChange={(e) => set(parseSort(e.target.value))}
+        className="h-11 min-w-0 flex-1 rounded border border-slate-300 bg-white px-2 text-sm"
+      >
+        {SORT_OPTIONS.map(([value, label]) => (
+          <option key={value} value={value}>{label}</option>
+        ))}
+      </select>
+    </div>
   );
 }

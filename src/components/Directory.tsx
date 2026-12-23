@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { applyFilters, DEFAULT_FILTERS, hiddenWithoutVnd, parseFilters, serializeFilters, type Filters } from "../lib/filters";
 import { todayIso } from "../lib/dates";
-import { FEE_STATUS_HELP, LAST_CHECKED_HELP, STATUS_AUTOMATIC } from "../lib/format";
 import type { Row } from "../lib/rows";
 import { EmptyDirectory, NoMatches } from "./EmptyStates";
+import { FeeStatusHelp } from "./FeeStatusHelp";
 import { FilterForm } from "./FilterForm";
 import { HiddenNote } from "./MaxTuition";
 import { ProgrammeCards } from "./ProgrammeCards";
 import { ProgrammeTable } from "./ProgrammeTable";
+import { SortSelect } from "./SortControls";
 import { useShortlist } from "./useShortlist";
 
 interface Props {
@@ -43,14 +44,15 @@ export default function Directory({ rows, fx }: Props) {
     <div>
       <FilterForm rows={rows} f={f} set={set} shortlistSize={shortlist.size} />
 
-      <p role="status" aria-live="polite" className="mt-4 text-sm text-slate-600" data-testid="result-count">
-        {shown.length} of {rows.length} programme{rows.length === 1 ? "" : "s"}
-        <HiddenNote count={hidden} />
-      </p>
+      <div className="mt-3 flex flex-col gap-x-6 gap-y-2 sm:flex-row sm:items-center sm:justify-between">
+        <p role="status" aria-live="polite" className="text-sm text-slate-600" data-testid="result-count">
+          {shown.length} of {rows.length} programme{rows.length === 1 ? "" : "s"}
+          <HiddenNote count={hidden} />
+        </p>
+        <SortSelect f={f} set={set} />
+      </div>
 
-      <p className="mt-1 text-xs text-slate-500">
-        <strong className="font-medium">Fee status.</strong> {STATUS_AUTOMATIC} {FEE_STATUS_HELP} {LAST_CHECKED_HELP}
-      </p>
+      <FeeStatusHelp />
 
       {shown.length === 0 ? (
         <NoMatches clear={() => set(DEFAULT_FILTERS)} />

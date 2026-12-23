@@ -16,7 +16,7 @@ export interface ListProps {
 
 export function ProgrammeTable({ rows, f, set, shortlist, toggle, today }: ListProps) {
   return (
-    <div className="mt-3 hidden overflow-x-auto rounded-lg border border-slate-200 bg-white md:block">
+    <div className="mt-3 hidden overflow-x-auto rounded-lg border border-slate-200 bg-white lg:block">
       <table className="min-w-full text-sm">
         <caption className="sr-only">Programmes with tuition, scholarships and deadlines</caption>
         <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-600">

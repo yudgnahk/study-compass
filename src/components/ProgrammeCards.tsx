@@ -5,7 +5,7 @@ import { Checked, Deadline, durationOf, ProgrammeLink, Star, SubjectChips } from
 
 export function ProgrammeCards({ rows, f, set, shortlist, toggle, today }: ListProps) {
   return (
-    <ul className="mt-3 space-y-3 md:hidden" aria-label="Programmes">
+    <ul className="mt-3 grid gap-3 md:grid-cols-2 lg:hidden" aria-label="Programmes">
       {rows.map((r) => (
         <li key={r.id} className="rounded-lg border border-slate-200 bg-white p-4">
           <div className="flex items-start justify-between gap-2">
