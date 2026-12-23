@@ -5,6 +5,7 @@ import PassedTag from "../../../components/PassedTag.astro";
 import SourceLinks from "../../../components/SourceLinks.astro";
 import Layout from "../../../layouts/Layout.astro";
 import { loadFx, loadProgrammes, loadScholarships, loadSources } from "../../../lib/data";
+import { programmeDescription } from "../../../lib/describe";
 import { applicableAwards, computeFinance, DEFAULT_AUDIENCE } from "../../../lib/finance";
 import { countryName, DASH, LEVEL_LABEL, MAY_APPLY, NONE_FOUND, awardSubtracted, maxTags, FEE_STATUS_HELP, LAST_CHECKED_HELP, STATUS_AUTOMATIC, STATUS_LABEL, feeYearLabel, formatBasis, formatFee, formatDurationView, formatMoney, formatPartialDate, formatRange, formatStipend, formatTuitionAward, formatVnd, subjectList } from "../../../lib/format";
 import { internationalClosed } from "../../../lib/notices";
@@ -41,7 +42,7 @@ const nat = (s: (typeof linked)[number]["scholarship"]) => {
 };
 ---
 
-<Layout title={`${p.name}, ${p.university}`}>
+<Layout title={`${p.name}, ${p.university}`} description={programmeDescription(p)}>
   <p class="text-sm"><a class="text-blue-700 hover:underline" href={`${base}/programmes/`}>&larr; All programmes</a></p>
   <h1 class="mt-2 text-2xl font-semibold">
     {p.name}
