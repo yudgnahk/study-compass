@@ -1,7 +1,7 @@
 import { computeFinance, type Finance } from "./finance";
 import { awardSubtracted } from "./format";
 import { internationalClosed } from "./notices";
-import { lastChecked } from "./sources";
+import { lastChecked, sourceLinks, type SourceLink } from "./sources";
 import type { FxSnapshot, Intake, PartialDate, Programme, Scholarship, Source, VerificationStatus } from "./types";
 
 export interface TuitionView {
@@ -30,6 +30,7 @@ export interface Row {
   tuition: TuitionView;
   intakes: Intake[];
   last_checked: string | null;
+  official_pages: SourceLink[];
   hasScholarship: boolean;
   international_closed: boolean;
   /** Listed deadlines of each award taken off in the net figure. */
@@ -74,6 +75,7 @@ export function buildRows(
       },
       intakes: p.intakes,
       last_checked: lastChecked(p.sources, byId),
+      official_pages: sourceLinks(p.sources, byId),
       hasScholarship: finance.availability !== "none",
       international_closed: internationalClosed(p.tuition_note),
       counted_award_deadlines: countedDeadlines(finance, scholarships),
