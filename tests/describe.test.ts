@@ -31,6 +31,13 @@ describe("programmeDescription", () => {
     );
     expect(programmeDescription({ ...base, tuition_raw: 0 })).toContain(" No tuition fee.");
   });
+  it("leaves out a fee whose page is withdrawn or could not be read lately", () => {
+    const p: Programme = { ...base, duration_months: 12, tuition_raw: 40000, tuition_basis: "per_year" };
+    for (const tuition_status of ["needs_review", "stale"] as const) {
+      expect(programmeDescription({ ...p, tuition_status })).toBe("Master of AI at Mock University, New Zealand. Duration: 1 yr.");
+    }
+    expect(programmeDescription({ ...p, tuition_status: "unverified" })).toContain("Listed tuition");
+  });
   it("says first that the university takes no international applications", () => {
     const p: Programme = { ...base, duration_months: 12, tuition_note: "VUW: international applications are not available" };
     expect(programmeDescription(p)).toBe(

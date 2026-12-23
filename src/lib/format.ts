@@ -1,3 +1,4 @@
+import { allPassed, nextDeadline, type IntakeDeadline } from "./dates";
 import type { Finance, MaxScholarship } from "./finance";
 import type { PartialDate, Programme, Scholarship, ScholarshipDeadline, StipendPeriod, VerificationStatus } from "./types";
 
@@ -80,6 +81,11 @@ export function formatDurationView(d: DurationView): string {
   return formatDuration(d.months);
 }
 
+/** The same duration in full words: "15 months", "2 years". */
+export function formatDurationLong(d: DurationView): string {
+  return formatDurationView(d).replace(/ mo$/, " months").replace(/^1 yr$/, "1 year").replace(/ yr$/, " years");
+}
+
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** Keeps the stored precision: YYYY-MM never gains an invented day. */
@@ -89,6 +95,15 @@ export function formatPartialDate(d: PartialDate | null): string {
   if (!m) return y;
   const mon = MONTHS[Number(m) - 1] ?? m;
   return day ? `${Number(day)} ${mon} ${y}` : `${mon} ${y}`;
+}
+
+/** The next open deadline, or why there is none. */
+export function nextDeadlineLabel(intakes: readonly IntakeDeadline[], today: string): string {
+  const next = nextDeadline(intakes, today);
+  if (next.kind === "date") return formatPartialDate(next.date);
+  if (next.kind === "rolling") return "Rolling";
+  const dates = intakes.flatMap((i) => i.application_deadline ?? []);
+  return allPassed(dates, today) ? "All listed deadlines passed" : "Not listed";
 }
 
 /** The crawler sets these automatically, so no label may suggest that a person checked. */
@@ -145,6 +160,11 @@ export function formatTuitionAward(s: Pick<Scholarship, "tuition_amount" | "curr
 
 export const NONE_FOUND = { main: "No scholarship found", sub: "on official pages we monitor" } as const;
 export const MAY_APPLY = { main: "Scholarships may apply", sub: "see conditions" } as const;
+/** "25% of one year's fees" when the figure rests on a one-year percentage award. */
+export const oneYearShare = (max: Pick<MaxScholarship, "percent" | "oneYearOnly">): string | undefined =>
+  max.oneYearOnly ? `${max.percent}% of one year's fees` : undefined;
+
+export const ONE_YEAR_UNKNOWN = "Amount unknown: no single fee for one year is listed";
 
 /** Qualifiers for a counted figure: never guaranteed, so scope-derived and competitive awards say so. */
 export function maxTags(max: Pick<MaxScholarship, "conditional" | "competitive" | "capped">): string | undefined {

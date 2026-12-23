@@ -1,0 +1,84 @@
+---
+import type { Finance } from "../../lib/finance";
+import { MAY_APPLY, NONE_FOUND, awardSubtracted, feeYearLabel, formatBasis, formatFee, formatMoney, formatRange, formatVnd, maxTags, oneYearShare } from "../../lib/format";
+import type { FxSnapshot, Programme } from "../../lib/types";
+
+interface Props {
+  programme: Programme;
+  finance: Finance;
+  fx: FxSnapshot;
+}
+const { programme: p, finance: f, fx } = Astro.props;
+const basis = formatBasis(p.tuition_basis, p.tuition_basis_credits);
+const feeYear = feeYearLabel(p.tuition_academic_year, p.academic_year, p.country);
+const rate = p.currency ? fx.rates[p.currency] : undefined;
+const zero = f.raw.native === 0;
+const inVnd = (vnd: number | null) => (vnd === null || vnd === 0 ? "" : ` (${formatVnd(vnd)})`);
+
+const listed = () => {
+  if (p.tuition_range_min !== null && p.tuition_range_max !== null) {
+    return `The official fee is a range of ${formatRange(p.tuition_range_min, p.tuition_range_max, p.currency)} (${basis}), so no single total is used.`;
+  }
+  if (p.tuition_raw === null) return "No fee has been found on the official pages.";
+  return zero ? "The official pages confirm there is no tuition fee." : `The official fee is ${formatMoney(p.tuition_raw, p.currency)} (${basis}).`;
+};
+const scholarship = () => {
+  if (f.availability === "none") return `${NONE_FOUND.main} ${NONE_FOUND.sub}`;
+  if (f.availability === "may_apply") return oneYearShare(f.max) ?? `${MAY_APPLY.main}, but no amount can be counted`;
+  const amount = f.max.native === null ? "amount unknown" : `${formatMoney(f.max.native, f.max.currency)}${inVnd(f.max.vnd)}`;
+  return f.max.kind === "full_waiver" ? `100% waiver, ${amount}` : amount;
+};
+const net = () => {
+  if (zero) return "There is no tuition fee, so nothing is subtracted.";
+  if (f.max.kind === "full_waiver") return "A full waiver leaves no tuition to pay.";
+  if (f.net.native === null) return "It stays unknown because the tuition or the scholarship amount is unknown.";
+  return "Tuition minus the scholarship above, never below zero.";
+};
+---
+
+<details class="mt-6 rounded-lg border border-slate-200 bg-white p-4">
+  <summary class="cursor-pointer font-medium">How these figures are worked out</summary>
+  <ol class="mt-3 space-y-4 text-sm">
+    <li>
+      <p class="font-medium">1. Tuition: {formatFee(f.raw.native, f.raw.currency)}{inVnd(f.raw.vnd)}</p>
+      <p class="text-slate-600">
+        {listed()}
+        {feeYear && ` This is the ${feeYear.label}${feeYear.previous ? " (previous-year fee)" : ""}.`}
+        {p.tuition_basis === "unknown" && " The page does not say what the fee covers, so it is not scaled to the programme."}
+        {p.tuition_basis === "per_credits" && f.raw.native === null && " The programme credits are not stated, so the fee is not scaled to a total."}
+        {f.raw.assumption && ` Estimate: ${f.raw.assumption}.`}
+        {f.raw.native === null && " The total stays unknown; it is not zero."}
+      </p>
+    </li>
+    <li>
+      <p class="font-medium">
+        2. Scholarship: {scholarship()}
+        {f.max.kind !== "none" && maxTags(f.max) && <span class="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-normal text-amber-900">{maxTags(f.max)}</span>}
+      </p>
+      <p class="text-slate-600">
+        {f.max.stacked && "Several awards are added together because each one says it can be combined."}
+        {f.availability === "counted" && !f.max.stacked && "This is the largest documented tuition reduction, not a sum. Awards are added only when each one says it can be combined."}
+        {f.max.conditional && " Conditional: the official page opens the award to a whole university or level, not to this programme by name."}
+        {" "}Living allowances are never counted.
+      </p>
+      {f.max.notes.length > 0 && (
+        <ul class="mt-1 list-disc pl-5 text-slate-600">{f.max.notes.map((n) => <li>{n}.</li>)}</ul>
+      )}
+    </li>
+    <li>
+      <p class="font-medium">3. Tuition after scholarship: {zero ? formatFee(0, f.net.currency) : formatMoney(f.net.native, f.net.currency)}{inVnd(f.net.vnd)}</p>
+      <p class="text-slate-600">
+        {net()}
+        {f.net.estimated && f.net.native !== null && " Based on an estimated tuition."}
+        {awardSubtracted(f) && " Best case, not guaranteed."}
+      </p>
+    </li>
+    <li>
+      <p class="font-medium">4. Amounts in VND</p>
+      <p class="text-slate-600">
+        {rate ? `1 ${p.currency} = ${rate.toLocaleString("en-US")} VND` : `There is no reference rate for ${p.currency ?? "this currency"}, so VND values are unavailable`}
+        {" "}(rates of {fx.as_of}, {fx.status}). The amount in the original currency is the one that counts.
+      </p>
+    </li>
+  </ol>
+</details>

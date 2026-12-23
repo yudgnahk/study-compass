@@ -1,0 +1,11 @@
+---
+import type { ChangeEntry } from "../../lib/changes";
+
+interface Props {
+  entry: ChangeEntry;
+}
+const { entry } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+{entry.isProgramme ? <a class="text-blue-700 hover:underline" href={`${base}/programmes/${entry.id}/`}>{entry.name}</a> : entry.name}{entry.university && <span class="text-slate-600">, {entry.university}</span>}

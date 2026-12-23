@@ -24,13 +24,15 @@ export function orderByDeadline<T>(items: readonly T[], dateOf: (item: T) => Par
   });
 }
 
+export type IntakeDeadline = Pick<Intake, "status" | "application_deadline">;
+
 export type NextDeadline =
   | { kind: "date"; date: PartialDate }
   | { kind: "rolling" }
   | { kind: "none" };
 
 /** Earliest deadline not yet passed; rolling intakes show only when no dated deadline remains. */
-export function nextDeadline(intakes: readonly Intake[], today: string): NextDeadline {
+export function nextDeadline(intakes: readonly IntakeDeadline[], today: string): NextDeadline {
   const upcoming = intakes
     .filter((i) => i.status !== "closed" && i.application_deadline !== null)
     .map((i) => i.application_deadline as PartialDate)

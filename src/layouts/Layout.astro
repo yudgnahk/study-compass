@@ -7,8 +7,10 @@ interface Props {
   description?: string;
   /** Error page: served under any URL, so it has no address of its own. */
   notFound?: boolean;
+  /** Path of the main address when the same page is served under two. */
+  canonicalPath?: string;
 }
-const { title, description = "Free directory of international Master's and PhD programmes, tuition, scholarships and deadlines.", notFound = false } = Astro.props;
+const { title, description = "Free directory of international Master's and PhD programmes, tuition, scholarships and deadlines.", notFound = false, canonicalPath } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const nav = [
   { href: `${base}/`, label: "Programmes", match: (p: string) => p === `${base}/` || p.startsWith(`${base}/programmes`) },
@@ -16,7 +18,7 @@ const nav = [
   { href: `${base}/changes/`, label: "Changes", match: (p: string) => p.startsWith(`${base}/changes`) },
 ];
 const path = Astro.url.pathname;
-const pageUrl = notFound ? null : new URL(path, Astro.site).href;
+const pageUrl = notFound ? null : new URL(canonicalPath ?? path, Astro.site).href;
 const fx = loadFx();
 ---
 
@@ -32,6 +34,7 @@ const fx = loadFx();
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {pageUrl && <meta property="og:url" content={pageUrl} />}
+    {pageUrl && <link rel="canonical" href={pageUrl} />}
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <title>{title} | StudyCompass</title>
   </head>
