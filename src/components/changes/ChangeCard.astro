@@ -1,0 +1,27 @@
+---
+import type { ChangeCard } from "../../lib/changes";
+import EntryName from "./EntryName.astro";
+
+interface Props {
+  card: ChangeCard;
+}
+const { card } = Astro.props;
+---
+
+<div class="rounded-lg border border-slate-200 bg-white p-4 text-sm">
+  <h3 class="font-medium"><EntryName entry={card.entry} /></h3>
+  {card.pageWithdrawn && <p class="mt-1">An official page is gone or says the offer ended.</p>}
+  {card.lines.length > 0 && (
+    <dl class="mt-2 space-y-1">
+      {card.lines.map((line) => (
+        <div class="break-words">
+          <dt class="inline text-slate-600">{line.label}: </dt>
+          <dd class="inline">
+            {line.before ?? "not listed"} <span aria-hidden="true">&rarr;</span><span class="sr-only">changed to</span> <span class="font-medium">{line.after ?? "not listed"}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )}
+  <p class="mt-2 text-xs text-slate-500">{card.statuses.join(", ")}</p>
+</div>

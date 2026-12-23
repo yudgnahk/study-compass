@@ -2,7 +2,7 @@ import { coversOneYear } from "./finance";
 import { formatStipend, formatTuitionAward } from "./format";
 import type { AwardType, Scholarship } from "./types";
 
-const AWARD_KIND: Record<AwardType, string> = {
+export const AWARD_KIND: Record<AwardType, string> = {
   tuition_fixed: "Reduced tuition",
   tuition_percent: "Reduced tuition",
   tuition_waiver: "Full tuition waiver",
