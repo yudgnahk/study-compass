@@ -1,6 +1,6 @@
 ---
 import type { Row } from "../../lib/rows";
-import { nextDeadlineLabel } from "../../lib/format";
+import { nextDeadlineLabel, STATUS_LABEL } from "../../lib/format";
 import { todayIso } from "../../lib/dates";
 import { internationalClosed } from "../../lib/notices";
 import type { Programme, Scholarship } from "../../lib/types";
@@ -14,13 +14,17 @@ interface Props {
 }
 const { programme: p, row, usedAwards } = Astro.props;
 const deadlines = p.intakes.map(({ status, application_deadline }) => ({ status, application_deadline }));
+const doubtful = p.tuition_status === "stale" || p.tuition_status === "needs_review";
 const note = internationalClosed(p.tuition_note) ? null : p.tuition_note?.replace(/\.$/, "");
 ---
 
 <section class="mt-4" aria-labelledby="summary">
   <h2 id="summary" class="sr-only">Summary</h2>
   <dl class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-    <Tile label="Tuition"><RawCell row={row} /></Tile>
+    <Tile label="Tuition">
+      <RawCell row={row} />
+      {doubtful && <span class="block text-sm text-amber-800">Fee: {STATUS_LABEL[p.tuition_status].toLowerCase()}</span>}
+    </Tile>
     <Tile label="Scholarship">
       <MaxCell f={row.finance} />
       {row.finance.matches.length > 0 && <a class="text-sm text-blue-700 hover:underline" href="#sch">See scholarships</a>}
