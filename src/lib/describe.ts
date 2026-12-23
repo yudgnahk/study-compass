@@ -3,6 +3,7 @@ import { internationalClosed } from "./notices";
 import type { Programme } from "./types";
 
 function listedTuition(p: Programme): string | null {
+  if (p.tuition_status === "needs_review" || p.tuition_status === "stale") return null;
   if (p.tuition_raw === 0) return "No tuition fee.";
   const range = p.tuition_range_min !== null && p.tuition_range_max !== null;
   if (!range && p.tuition_raw === null) return null;
