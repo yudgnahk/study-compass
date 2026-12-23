@@ -99,7 +99,7 @@ export const FEE_STATUS_HELP =
   `Confirmed: the official page states the fee, what it covers and its year, or that there is none. Not fully confirmed: part of that is missing or unclear. ${PAGE_HELP}`;
 export const AWARD_STATUS_HELP =
   `Confirmed: the details listed were found on the official page. Not fully confirmed: some were unclear there. ${PAGE_HELP}`;
-export const LAST_CHECKED_HELP = "Last checked: all official pages were read by that day.";
+export const LAST_CHECKED_HELP = "Last checked: every page listed as a source was last read on this day or later.";
 
 export const LEVEL_LABEL = { master: "Master", phd: "PhD" } as const;
 
