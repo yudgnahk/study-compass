@@ -1,19 +1,29 @@
 import { describe, expect, it } from "vitest";
-import { countryName, maxTags, subjectList, feeYearLabel, formatBasis, formatDeadline, formatDurationView, formatRange, formatStipend, formatTuitionAward } from "../src/lib/format";
+import { countryName, formatFeeYear, maxTags, subjectList, feeYearLabel, formatBasis, formatDeadline, formatDurationView, formatRange, formatStipend, formatTuitionAward } from "../src/lib/format";
 
 describe("feeYearLabel", () => {
   it("is null when the fee year is unknown or equals the record year", () => {
-    expect(feeYearLabel(null, "2027")).toBeNull();
-    expect(feeYearLabel("2027", "2027")).toBeNull();
+    expect(feeYearLabel(null, "2027", "DE")).toBeNull();
+    expect(feeYearLabel("2027", "2027", "DE")).toBeNull();
   });
 
   it("labels an earlier fee year as a previous-year fee", () => {
-    expect(feeYearLabel("2026", "2027")).toEqual({ label: "2026/27 fee", previous: true });
-    expect(feeYearLabel("2099", "2100")).toEqual({ label: "2099/00 fee", previous: true });
+    expect(feeYearLabel("2026", "2027", "DE")).toEqual({ label: "2026/27 fee", previous: true });
+    expect(feeYearLabel("2099", "2100", "DE")).toEqual({ label: "2099/00 fee", previous: true });
   });
 
   it("labels a later fee year without the previous-year flag", () => {
-    expect(feeYearLabel("2028", "2027")).toEqual({ label: "2028/29 fee", previous: false });
+    expect(feeYearLabel("2028", "2027", "DE")).toEqual({ label: "2028/29 fee", previous: false });
+  });
+});
+
+describe("fee year by country", () => {
+  it("is one year where the academic year is the calendar year", () => {
+    expect(formatFeeYear("2027", "NZ")).toBe("2027");
+    expect(feeYearLabel("2027", "2026", "AU")).toEqual({ label: "2027 fee", previous: false });
+  });
+  it("spans two years elsewhere", () => {
+    expect(formatFeeYear("2027", "NL")).toBe("2027/28");
   });
 });
 

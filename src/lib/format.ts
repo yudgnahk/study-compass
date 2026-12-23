@@ -40,12 +40,19 @@ export function formatRange(min: number, max: number, currency: string | null): 
   return `${currency ? `${currency} ` : ""}${lo} – ${hi}`;
 }
 
-/** "2026/27 fee" when the fee year differs from the record year; previous=true when it is the earlier year. */
-export function feeYearLabel(feeYear: string | null, recordYear: string): { label: string; previous: boolean } | null {
+// Universities here run on the calendar year and print "2027 fees".
+const CALENDAR_YEAR_COUNTRIES = ["AU", "NZ"];
+
+/** "2027" in calendar-year countries, "2027/28" elsewhere. */
+export function formatFeeYear(feeYear: string, country: string): string {
+  if (CALENDAR_YEAR_COUNTRIES.includes(country)) return feeYear;
+  return `${feeYear}/${String((Number(feeYear) + 1) % 100).padStart(2, "0")}`;
+}
+
+/** The fee year when it differs from the record year; previous=true when it is the earlier year. */
+export function feeYearLabel(feeYear: string | null, recordYear: string, country: string): { label: string; previous: boolean } | null {
   if (!feeYear || feeYear === recordYear) return null;
-  const y = Number(feeYear);
-  const label = `${y}/${String((y + 1) % 100).padStart(2, "0")} fee`;
-  return { label, previous: y < Number(recordYear) };
+  return { label: `${formatFeeYear(feeYear, country)} fee`, previous: Number(feeYear) < Number(recordYear) };
 }
 
 export function formatVnd(vnd: number | null): string {

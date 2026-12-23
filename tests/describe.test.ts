@@ -18,7 +18,7 @@ describe("programmeDescription", () => {
   it("adds duration and the listed fee with its basis", () => {
     const p: Programme = { ...base, city: "Wellington", duration_months: 18, tuition_raw: 40000, tuition_basis: "per_year", tuition_academic_year: "2027" };
     expect(programmeDescription(p)).toBe(
-      "Master of AI at Mock University, Wellington, New Zealand. Duration: 18 mo. Listed tuition: NZD 40,000 (per year, 2027/28 fee).",
+      "Master of AI at Mock University, Wellington, New Zealand. Duration: 18 mo. Listed tuition: NZD 40,000 (per year, 2027 fee).",
     );
   });
   it("adds the level only when the name does not say it", () => {

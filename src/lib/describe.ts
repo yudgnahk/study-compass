@@ -1,4 +1,4 @@
-import { countryName, feeYearLabel, formatBasis, formatDurationView, formatFee, formatRange, LEVEL_LABEL } from "./format";
+import { countryName, formatBasis, formatDurationView, formatFee, formatFeeYear, formatRange, LEVEL_LABEL } from "./format";
 import { internationalClosed } from "./notices";
 import type { Programme } from "./types";
 
@@ -7,7 +7,7 @@ function listedTuition(p: Programme): string | null {
   const range = p.tuition_range_min !== null && p.tuition_range_max !== null;
   if (!range && p.tuition_raw === null) return null;
   const fee = range ? formatRange(p.tuition_range_min!, p.tuition_range_max!, p.currency) : formatFee(p.tuition_raw, p.currency);
-  const year = feeYearLabel(p.tuition_academic_year, "")?.label;
+  const year = p.tuition_academic_year && `${formatFeeYear(p.tuition_academic_year, p.country)} fee`;
   return `Listed tuition: ${fee} (${[formatBasis(p.tuition_basis, p.tuition_basis_credits), year].filter(Boolean).join(", ")}).`;
 }
 

@@ -28,7 +28,7 @@ function amountView(native: number | null, currency: string | null, vnd: number 
 export function RawCell({ row }: { row: Row }) {
   const { raw } = row.finance;
   const t = row.tuition;
-  const year = feeYearLabel(t.fee_year, row.academic_year);
+  const year = feeYearLabel(t.fee_year, row.academic_year, row.country);
   const yearTag = year && (
     <span className="block text-xs text-amber-700">{year.label}{year.previous ? ", previous-year fee" : ""}</span>
   );
