@@ -1,5 +1,5 @@
 import type { Finance } from "../lib/finance";
-import { DASH, feeYearLabel, formatBasis, formatFee, formatMoney, formatRange, formatVnd, MAY_APPLY, maxTags, netTag, NONE_FOUND } from "../lib/format";
+import { DASH, feeYearLabel, formatBasis, formatFee, formatMoney, formatRange, formatVnd, MAY_APPLY, maxTags, netTag, NONE_FOUND, ONE_YEAR_UNKNOWN, oneYearShare } from "../lib/format";
 import { AWARD_PASSED_TAG, countedAwardPassed } from "../lib/notices";
 import type { Row } from "../lib/rows";
 
@@ -66,9 +66,11 @@ export function RawCell({ row }: { row: Row }) {
 
 export function MaxCell({ f }: { f: Finance }) {
   const m = f.max;
+  const share = oneYearShare(m);
   if (f.availability === "none") return <Stack main={NONE_FOUND.main} sub={NONE_FOUND.sub} />;
+  if (f.availability === "may_apply" && share) return <Stack main={share} sub={ONE_YEAR_UNKNOWN} />;
   if (f.availability === "may_apply") return <Stack main={MAY_APPLY.main} sub={MAY_APPLY.sub} />;
-  const tag = maxTags(m);
+  const tag = [share, maxTags(m)].filter(Boolean).join(" · ") || undefined;
   if (m.kind === "full_waiver") {
     return m.native === null ? (
       <Stack main="100% waiver" sub="Amount unknown" tag={tag} />
@@ -79,18 +81,23 @@ export function MaxCell({ f }: { f: Finance }) {
   return amountView(m.native, m.currency, m.vnd, tag);
 }
 
-export function NetCell({ row, today }: { row: Row; today: string }) {
-  const f = row.finance;
+export function NetAmount({ f }: { f: Finance }) {
   const n = f.net;
   if (n.native === null) return <Stack main="Unknown" />;
   if (f.raw.native === 0) return <Stack main={formatFee(0, n.currency)} />;
   return (
+    <Stack
+      main={formatMoney(n.native, n.currency)}
+      sub={n.vnd === null ? "VND rate unavailable" : formatVnd(n.vnd)}
+      tag={netTag(f)}
+    />
+  );
+}
+
+export function NetCell({ row, today }: { row: Row; today: string }) {
+  return (
     <span className="block">
-      <Stack
-        main={formatMoney(n.native, n.currency)}
-        sub={n.vnd === null ? "VND rate unavailable" : formatVnd(n.vnd)}
-        tag={netTag(f)}
-      />
+      <NetAmount f={row.finance} />
       {countedAwardPassed(row.counted_award_deadlines, today) && (
         <span className="block text-xs font-medium text-red-800">{AWARD_PASSED_TAG}</span>
       )}

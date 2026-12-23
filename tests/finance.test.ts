@@ -536,3 +536,53 @@ describe("university/level scope", () => {
     expect(f.max.native).toBe(20000);
   });
 });
+
+describe("percentage awards that cover one year", () => {
+  const award = sch({ award_type: "tuition_percent", tuition_amount: null, tuition_percent: 25, award_period: "One year" });
+  const run = (o: Partial<Programme>, s: Partial<Scholarship> = {}) =>
+    computeFinance(prog({ scholarship_ids: ["s1"], ...o }), [{ ...award, ...s }], fx);
+
+  it("stays unknown, with the reason, when only a total for a longer programme is known", () => {
+    const f = run({ duration_months: 15 });
+    expect(f.max).toMatchObject({ native: null, vnd: null, kind: "unknown", percent: 25, oneYearOnly: true, awardIds: [] });
+    expect(f.max.notes.join()).toContain("25% of one year's fees");
+    expect(f.max.notes.join()).toContain("no single fee for one year");
+    expect(f.net.native).toBeNull();
+    expect(f.availability).toBe("may_apply");
+  });
+  it("stays unknown when the duration is unknown", () => {
+    expect(run({ duration_months: null }).max.native).toBeNull();
+    expect(run({ duration_months: null, duration_months_min: 12, duration_months_max: 18 }).max.native).toBeNull();
+  });
+  it("uses the yearly fee when the data states it", () => {
+    const f = run({ tuition_raw: 20000, tuition_basis: "per_year", duration_months: 24 });
+    expect([f.raw.native, f.max.native, f.net.native]).toEqual([40000, 5000, 35000]);
+  });
+  it("gives the amount but no net when the yearly fee is known and the total is not", () => {
+    const f = run({ tuition_raw: 20000, tuition_basis: "per_year", duration_months: null });
+    expect([f.raw.native, f.max.native, f.net.native]).toEqual([null, 5000, null]);
+    expect(f.max).toMatchObject({ kind: "amount", percent: 25, oneYearOnly: true });
+  });
+  it("uses the full fee when the programme lasts 12 months or less", () => {
+    expect(run({ duration_months: 12 }).max.native).toBe(10000);
+    expect(run({ duration_months: null, duration_months_min: 9, duration_months_max: 12 }).net.native).toBe(30000);
+    expect(run({ tuition_raw: 20000, tuition_basis: "per_year", duration_months: 6 }).max.native).toBe(2500);
+  });
+  it("does not treat a one-year 100% award as a full-programme waiver", () => {
+    expect(run({ duration_months: 24 }, { tuition_percent: 100 }).net.native).toBeNull();
+    expect(run({ duration_months: 12 }, { tuition_percent: 100 }).net.native).toBe(0);
+  });
+  it("keeps confirmed zero tuition at zero", () => {
+    expect(run({ tuition_raw: 0, tuition_basis: null, duration_months: null }).net.native).toBe(0);
+  });
+  it("leaves awards for other periods on the whole fee", () => {
+    for (const award_period of [null, "Two years", "1-3 years", "Up to 42 months", "Per academic year, for a maximum of two academic years"]) {
+      expect(run({ duration_months: 24 }, { award_period }).max.native).toBe(10000);
+    }
+  });
+  it("recognises the ways a page words one year", () => {
+    for (const award_period of ["1 year", "First year of studies", "First 12 months of the programme", "12 months"]) {
+      expect(run({ duration_months: 24 }, { award_period }).max.native).toBeNull();
+    }
+  });
+});

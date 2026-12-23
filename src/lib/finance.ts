@@ -25,6 +25,8 @@ export type ReductionKind = "none" | "amount" | "full_waiver" | "unknown";
 export interface MaxScholarship extends Amount {
   kind: ReductionKind;
   percent: number | null;
+  /** `percent` is a share of one year's fees, not of the whole programme. */
+  oneYearOnly: boolean;
   awardIds: string[];
   stacked: boolean;
   /** An award behind the figure reaches this programme only through a university/level scope. */
@@ -143,11 +145,26 @@ export function applicableAwards(
   });
 }
 
+const ONE_YEAR = /\b(?:one|1|first) year\b|\b12 months\b/i;
+
+/** True when a percentage award is documented for one year of fees only. */
+export const coversOneYear = (s: Pick<Scholarship, "tuition_percent" | "award_period">): boolean =>
+  s.tuition_percent !== null && s.award_period !== null && ONE_YEAR.test(s.award_period);
+
+/** Fees for one year as documented; a yearly fee is never derived from a programme total. */
+function oneYearFee(p: Programme, raw: number | null): number | null {
+  if (raw === 0) return 0;
+  const longest = p.duration_months ?? p.duration_months_max;
+  if (raw !== null && longest !== null && longest <= 12) return raw;
+  return p.tuition_basis === "per_year" ? p.tuition_raw : null;
+}
+
 interface Candidate {
   id: string;
   full: boolean;
   amount: number | null;
   percent: number | null;
+  oneYear: boolean;
   stackable: boolean;
   note: string | null;
   via: MatchKind;
@@ -155,10 +172,26 @@ interface Candidate {
   cap: boolean;
 }
 
+/** A percentage of one year's fees; the amount stays unknown when no yearly fee is documented. */
+function oneYearCandidate(base: Candidate, s: Scholarship, pct: number, p: Programme, raw: number | null): Candidate {
+  const fee = oneYearFee(p, raw);
+  const reason = fee === null ? "; no single fee for one year is listed, so the amount is unknown" : "";
+  return {
+    ...base,
+    amount: fee === null ? null : (fee * pct) / 100,
+    percent: pct,
+    oneYear: true,
+    note: `${s.name}: ${pct}% of one year's fees${reason}`,
+  };
+}
+
 function candidate(s: Scholarship, via: MatchKind, p: Programme, raw: number | null): Candidate | null {
-  const base = {
+  const base: Candidate = {
     id: s.id,
+    full: false,
+    amount: null,
     percent: null,
+    oneYear: false,
     stackable: isStackable(s.stacking_allowed),
     note: null,
     via,
@@ -169,6 +202,7 @@ function candidate(s: Scholarship, via: MatchKind, p: Programme, raw: number | n
   if (s.award_type === "tuition_waiver") return { ...base, full: true, amount: raw, percent: 100 };
   const pct = s.tuition_percent;
   if (pct !== null && s.award_type !== "tuition_fixed") {
+    if (coversOneYear(s)) return oneYearCandidate(base, s, pct, p, raw);
     if (pct >= 100) return { ...base, full: true, amount: raw, percent: 100 };
     return { ...base, full: false, amount: raw === null ? null : (raw * pct) / 100, percent: pct };
   }
@@ -192,6 +226,7 @@ function emptyMax(currency: string | null): MaxScholarship {
     currency,
     kind: "none",
     percent: null,
+    oneYearOnly: false,
     awardIds: [],
     stacked: false,
     conditional: false,
@@ -220,18 +255,22 @@ function bestReduction(cands: Candidate[], raw: number | null): Omit<MaxScholars
   const known = cands.filter((c): c is Candidate & { amount: number } => c.amount !== null);
   if (known.length === 0) {
     const percent = Math.max(0, ...cands.map((c) => c.percent ?? 0)) || null;
-    return { ...base, kind: cands.length ? "unknown" : "none", native: cands.length ? null : 0, percent, notes };
+    const oneYearOnly = percent !== null && cands.some((c) => c.oneYear && c.percent === percent);
+    return { ...base, kind: cands.length ? "unknown" : "none", native: cands.length ? null : 0, percent, oneYearOnly, notes };
   }
   const largest = known.reduce((a, b) => (b.amount > a.amount ? b : a));
   // Sum only when every award that has an amount explicitly allows stacking.
   const stacked = known.length > 1 && known.every((c) => c.stackable);
   const used = stacked ? known : [largest];
+  const oneYearOnly = !stacked && largest.oneYear;
   const amount = stacked ? known.reduce((t, c) => t + c.amount, 0) : largest.amount;
   return {
     ...base,
     ...flagsOf(used),
     kind: "amount",
     native: raw === null ? amount : Math.min(amount, raw),
+    percent: oneYearOnly ? largest.percent : null,
+    oneYearOnly,
     awardIds: used.map((c) => c.id),
     stacked,
     notes,

@@ -145,6 +145,11 @@ export function formatTuitionAward(s: Pick<Scholarship, "tuition_amount" | "curr
 
 export const NONE_FOUND = { main: "No scholarship found", sub: "on official pages we monitor" } as const;
 export const MAY_APPLY = { main: "Scholarships may apply", sub: "see conditions" } as const;
+/** "25% of one year's fees" when the figure rests on a one-year percentage award. */
+export const oneYearShare = (max: Pick<MaxScholarship, "percent" | "oneYearOnly">): string | undefined =>
+  max.oneYearOnly ? `${max.percent}% of one year's fees` : undefined;
+
+export const ONE_YEAR_UNKNOWN = "Amount unknown: no single fee for one year is listed";
 
 /** Qualifiers for a counted figure: never guaranteed, so scope-derived and competitive awards say so. */
 export function maxTags(max: Pick<MaxScholarship, "conditional" | "competitive" | "capped">): string | undefined {
