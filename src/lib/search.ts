@@ -13,10 +13,14 @@ function spellings(text: string): string[] {
   return [...new Set([stripAccents(s), stripAccents(s.replace(/[äöüøå]/g, (c) => UMLAUT[c]))])];
 }
 
+/** "Tuebingen" as typed without the umlaut; "qu" and vowel runs ("Queensland") are not umlauts. */
+const withoutUmlautE = (s: string): string => s.replace(/(^|[^aeiouq])([aou])e/g, "$1$2");
+
 type Searchable = Pick<Row, "university" | "name" | "city" | "country" | "subjects" | "degree_level">;
 
 export function matchesSearch(r: Searchable, query: string): boolean {
   const text = [r.university, r.name, r.city ?? "", countryName(r.country), LEVEL_LABEL[r.degree_level], ...subjectNames(r.subjects)].join(" ");
-  const hay = spellings(text).join(" ");
+  const known = spellings(text);
+  const hay = [...known, ...known.map(withoutUmlautE)].join(" ");
   return query.split(/\s+/).every((term) => spellings(term).some((t) => hay.includes(t)));
 }
