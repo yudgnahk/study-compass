@@ -5,8 +5,10 @@ import PassedTag from "../../../components/PassedTag.astro";
 import SourceLinks from "../../../components/SourceLinks.astro";
 import Layout from "../../../layouts/Layout.astro";
 import { loadFx, loadProgrammes, loadScholarships, loadSources } from "../../../lib/data";
+import { programmeDescription } from "../../../lib/describe";
 import { applicableAwards, computeFinance, DEFAULT_AUDIENCE } from "../../../lib/finance";
-import { countryName, DASH, LEVEL_LABEL, MAY_APPLY, NONE_FOUND, awardSubtracted, maxTags, FEE_STATUS_HELP, LAST_CHECKED_HELP, STATUS_AUTOMATIC, STATUS_LABEL, feeYearLabel, formatBasis, formatFee, formatDurationView, formatMoney, formatPartialDate, formatRange, formatStipend, formatTuitionAward, formatVnd, subjectList } from "../../../lib/format";
+import { countryName, DASH, LEVEL_LABEL, MAY_APPLY, NONE_FOUND, awardSubtracted, maxTags, FEE_STATUS_HELP, LAST_CHECKED_HELP, STATUS_AUTOMATIC, STATUS_LABEL, feeYearLabel, formatBasis, formatFee, formatFeeYear, formatDurationView, formatMoney, formatPartialDate, formatRange, formatStipend, formatTuitionAward, formatVnd, subjectList } from "../../../lib/format";
+import { internationalClosed } from "../../../lib/notices";
 import { lastChecked, sourceLinks } from "../../../lib/sources";
 import type { Programme } from "../../../lib/types";
 
@@ -30,7 +32,7 @@ const bestCase = awardSubtracted(f);
 const basis = formatBasis(p.tuition_basis, p.tuition_basis_credits);
 const duration = { months: p.duration_months, min: p.duration_months_min, max: p.duration_months_max };
 const durationMonths = duration.min !== null && duration.max !== null ? `${duration.min}–${duration.max} months` : duration.months !== null ? `${duration.months} months` : null;
-const feeYear = feeYearLabel(p.tuition_academic_year, p.academic_year);
+const feeYear = feeYearLabel(p.tuition_academic_year, p.academic_year, p.country);
 const hasRange = p.tuition_range_min !== null && p.tuition_range_max !== null;
 const nat = (s: (typeof linked)[number]["scholarship"]) => {
   if (s.eligible_nationalities !== null) return s.eligible_nationalities.map(countryName).join(", ");
@@ -40,13 +42,20 @@ const nat = (s: (typeof linked)[number]["scholarship"]) => {
 };
 ---
 
-<Layout title={`${p.name}, ${p.university}`}>
+<Layout title={`${p.name}, ${p.university}`} description={programmeDescription(p)}>
   <p class="text-sm"><a class="text-blue-700 hover:underline" href={`${base}/programmes/`}>&larr; All programmes</a></p>
   <h1 class="mt-2 text-2xl font-semibold">
     {p.name}
     <span class="ml-1 rounded bg-slate-100 px-1.5 py-0.5 align-middle text-xs font-normal text-slate-700">{LEVEL_LABEL[p.degree_level]}</span>
   </h1>
   <p class="text-slate-600">{p.university} · {countryName(p.country)}{p.city ? `, ${p.city}` : ""}</p>
+
+  {internationalClosed(p.tuition_note) && (
+    <div class="mt-4 rounded border border-red-300 bg-red-50 p-3 text-sm text-red-900" role="note">
+      <strong>The university's page says: “International applications are not available”</strong>{checked && ` (last checked ${formatPartialDate(checked)})`}.
+      Ask the university before you plan to apply.
+    </div>
+  )}
 
   <div class="mt-4 rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900" role="note">
     {bestCase && <>Net tuition is a <strong>best case, not guaranteed</strong>: it subtracts a scholarship. </>}Scholarships are usually competitive and may carry
@@ -65,7 +74,7 @@ const nat = (s: (typeof linked)[number]["scholarship"]) => {
         <dt class="text-slate-500">Fee status</dt><dd>{STATUS_LABEL[p.tuition_status]}</dd>
         <dt class="text-slate-500">Fee year</dt>
         <dd>
-          {p.tuition_academic_year ? `${p.tuition_academic_year}/${String((Number(p.tuition_academic_year) + 1) % 100).padStart(2, "0")}` : DASH}
+          {p.tuition_academic_year ? formatFeeYear(p.tuition_academic_year, p.country) : DASH}
           {feeYear?.previous && <span class="ml-1 text-xs text-amber-700">previous-year fee</span>}
         </dd>
         <dt class="text-slate-500">Last checked</dt><dd>{checked ? formatPartialDate(checked) : "Not yet"}</dd>

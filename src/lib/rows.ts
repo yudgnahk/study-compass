@@ -1,6 +1,8 @@
 import { computeFinance, type Finance } from "./finance";
+import { awardSubtracted } from "./format";
+import { internationalClosed } from "./notices";
 import { lastChecked } from "./sources";
-import type { FxSnapshot, Intake, Programme, Scholarship, Source, VerificationStatus } from "./types";
+import type { FxSnapshot, Intake, PartialDate, Programme, Scholarship, Source, VerificationStatus } from "./types";
 
 export interface TuitionView {
   raw: number | null;
@@ -29,7 +31,15 @@ export interface Row {
   intakes: Intake[];
   last_checked: string | null;
   hasScholarship: boolean;
+  international_closed: boolean;
+  /** Listed deadlines of each award taken off in the net figure. */
+  counted_award_deadlines: PartialDate[][];
   finance: Finance;
+}
+
+function countedDeadlines(finance: Finance, scholarships: readonly Scholarship[]): PartialDate[][] {
+  if (!awardSubtracted(finance)) return [];
+  return scholarships.filter((s) => finance.max.awardIds.includes(s.id)).map((s) => s.deadlines.map((d) => d.date));
 }
 
 export function buildRows(
@@ -65,6 +75,8 @@ export function buildRows(
       intakes: p.intakes,
       last_checked: lastChecked(p.sources, byId),
       hasScholarship: finance.availability !== "none",
+      international_closed: internationalClosed(p.tuition_note),
+      counted_award_deadlines: countedDeadlines(finance, scholarships),
       finance,
     };
   });

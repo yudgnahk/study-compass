@@ -1,5 +1,6 @@
 import type { Finance } from "../lib/finance";
 import { DASH, feeYearLabel, formatBasis, formatFee, formatMoney, formatRange, formatVnd, MAY_APPLY, maxTags, netTag, NONE_FOUND } from "../lib/format";
+import { AWARD_PASSED_TAG, countedAwardPassed } from "../lib/notices";
 import type { Row } from "../lib/rows";
 
 function Stack({ main, sub, tag }: { main: string; sub?: string; tag?: string }) {
@@ -27,7 +28,7 @@ function amountView(native: number | null, currency: string | null, vnd: number 
 export function RawCell({ row }: { row: Row }) {
   const { raw } = row.finance;
   const t = row.tuition;
-  const year = feeYearLabel(t.fee_year, row.academic_year);
+  const year = feeYearLabel(t.fee_year, row.academic_year, row.country);
   const yearTag = year && (
     <span className="block text-xs text-amber-700">{year.label}{year.previous ? ", previous-year fee" : ""}</span>
   );
@@ -78,16 +79,22 @@ export function MaxCell({ f }: { f: Finance }) {
   return amountView(m.native, m.currency, m.vnd, tag);
 }
 
-export function NetCell({ f }: { f: Finance }) {
+export function NetCell({ row, today }: { row: Row; today: string }) {
+  const f = row.finance;
   const n = f.net;
   if (n.native === null) return <Stack main="Unknown" />;
   if (f.raw.native === 0) return <Stack main={formatFee(0, n.currency)} />;
   return (
-    <Stack
-      main={formatMoney(n.native, n.currency)}
-      sub={n.vnd === null ? "VND rate unavailable" : formatVnd(n.vnd)}
-      tag={netTag(f)}
-    />
+    <span className="block">
+      <Stack
+        main={formatMoney(n.native, n.currency)}
+        sub={n.vnd === null ? "VND rate unavailable" : formatVnd(n.vnd)}
+        tag={netTag(f)}
+      />
+      {countedAwardPassed(row.counted_award_deadlines, today) && (
+        <span className="block text-xs font-medium text-red-800">{AWARD_PASSED_TAG}</span>
+      )}
+    </span>
   );
 }
 

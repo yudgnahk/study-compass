@@ -1,0 +1,16 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<Layout title="Page not found" description="This page does not exist on StudyCompass." notFound>
+  <h1 class="text-2xl font-semibold">Page not found</h1>
+  <p class="mt-2 max-w-md text-sm text-slate-600">
+    The link may be old or mistyped, or the programme is no longer listed.
+  </p>
+  <p class="mt-4 flex flex-wrap gap-3 text-sm">
+    <a class="rounded bg-slate-900 px-4 py-2.5 text-white hover:bg-slate-700" href={`${base}/`}>See all programmes</a>
+    <a class="rounded border border-slate-500 px-4 py-2.5 hover:bg-white" href={`${base}/scholarships/`}>See scholarships</a>
+  </p>
+</Layout>

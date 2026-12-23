@@ -17,6 +17,7 @@ describe("search and subjects", () => {
     expect(matchesSearch(base, "Tübingen")).toBe(true);
     expect(matchesSearch({ ...base, university: "Università di Zürich" }, "universita zuerich")).toBe(true);
     expect(matchesSearch({ ...base, university: "Zürich" }, "zurich")).toBe(true);
+    expect(matchesSearch(base, "Tubingen")).toBe(true);
     expect(matchesSearch(base, "Köln")).toBe(false);
   });
   it("matches the degree level and both names of a merged subject", () => {

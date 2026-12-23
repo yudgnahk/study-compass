@@ -2,6 +2,6 @@
   "name": "study-compass",
   "account_id": "b6568720b132d6eeefd1dc869fec9ce1",
   "compatibility_date": "2026-12-03",
-  "assets": { "directory": "./dist" },
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
   "routes": [{ "pattern": "study.codience.tech", "custom_domain": true }]
 }

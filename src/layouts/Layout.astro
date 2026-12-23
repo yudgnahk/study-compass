@@ -5,8 +5,10 @@ import { loadFx } from "../lib/data";
 interface Props {
   title: string;
   description?: string;
+  /** Error page: served under any URL, so it has no address of its own. */
+  notFound?: boolean;
 }
-const { title, description = "Free directory of international Master's and PhD programmes, tuition, scholarships and deadlines." } = Astro.props;
+const { title, description = "Free directory of international Master's and PhD programmes, tuition, scholarships and deadlines.", notFound = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const nav = [
   { href: `${base}/`, label: "Programmes", match: (p: string) => p === `${base}/` || p.startsWith(`${base}/programmes`) },
@@ -14,6 +16,7 @@ const nav = [
   { href: `${base}/changes/`, label: "Changes", match: (p: string) => p.startsWith(`${base}/changes`) },
 ];
 const path = Astro.url.pathname;
+const pageUrl = notFound ? null : new URL(path, Astro.site).href;
 const fx = loadFx();
 ---
 
@@ -23,6 +26,13 @@ const fx = loadFx();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    {notFound && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="StudyCompass" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {pageUrl && <meta property="og:url" content={pageUrl} />}
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <title>{title} | StudyCompass</title>
   </head>
   <body class="min-h-screen bg-slate-50 font-sans text-slate-900">
