@@ -39,14 +39,20 @@ export function Star({ row, on, toggle }: { row: Row; on: boolean; toggle: (id: 
   );
 }
 
+export function NameLink({ row }: { row: Row }) {
+  return <a href={href(row.id)} className="font-medium text-blue-700 underline-offset-2 hover:underline">{row.name}</a>;
+}
+
+export function ClosedTag() {
+  return <span className="mt-1 block w-fit rounded bg-red-50 px-1.5 py-0.5 text-xs text-red-800">{INTERNATIONAL_CLOSED_TAG}</span>;
+}
+
 export function ProgrammeLink({ row }: { row: Row }) {
   return (
     <span>
-      <a href={href(row.id)} className="font-medium text-blue-700 underline-offset-2 hover:underline">{row.name}</a>{" "}
+      <NameLink row={row} />{" "}
       <span className="ml-1 rounded bg-slate-100 px-1.5 py-0.5 text-xs text-slate-700">{LEVEL_LABEL[row.degree_level]}</span>
-      {row.international_closed && (
-        <span className="mt-1 block w-fit rounded bg-red-50 px-1.5 py-0.5 text-xs text-red-800">{INTERNATIONAL_CLOSED_TAG}</span>
-      )}
+      {row.international_closed && <ClosedTag />}
     </span>
   );
 }
