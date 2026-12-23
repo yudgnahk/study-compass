@@ -56,9 +56,8 @@ const net = () => {
         {f.max.kind !== "none" && maxTags(f.max) && <span class="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-normal text-amber-900">{maxTags(f.max)}</span>}
       </p>
       <p class="text-slate-600">
-        {f.max.stacked
-          ? "Several awards are added together because each one says it can be combined."
-          : "This is the largest documented tuition reduction, not a sum. Awards are added only when each one says it can be combined."}
+        {f.max.stacked && "Several awards are added together because each one says it can be combined."}
+        {f.availability === "counted" && !f.max.stacked && "This is the largest documented tuition reduction, not a sum. Awards are added only when each one says it can be combined."}
         {f.max.conditional && " Conditional: the official page opens the award to a whole university or level, not to this programme by name."}
         {" "}Living allowances are never counted.
       </p>
