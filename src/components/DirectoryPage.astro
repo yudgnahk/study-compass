@@ -9,7 +9,7 @@ const fx = loadFx();
 const rows = buildRows(loadProgrammes(), loadScholarships(), fx, loadSources());
 ---
 
-<Layout title="Programmes">
+<Layout title="Programmes" canonicalPath={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/`}>
   <h1 class="text-2xl font-semibold">International Master's and PhD programmes</h1>
   <p class="mt-1 mb-5 max-w-2xl text-sm text-slate-600">
     Tuition, scholarships and deadlines from official sources. Figures are for Vietnamese applicants where
