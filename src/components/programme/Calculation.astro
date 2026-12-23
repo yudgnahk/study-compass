@@ -19,7 +19,7 @@ const listed = () => {
   if (p.tuition_range_min !== null && p.tuition_range_max !== null) {
     return `The official fee is a range of ${formatRange(p.tuition_range_min, p.tuition_range_max, p.currency)} (${basis}), so no single total is used.`;
   }
-  if (p.tuition_raw === null) return "No fee has been found on the official pages.";
+  if (p.tuition_raw === null) return "No single tuition figure is recorded from the official pages.";
   return zero ? "The official pages confirm there is no tuition fee." : `The official fee is ${formatMoney(p.tuition_raw, p.currency)} (${basis}).`;
 };
 const scholarship = () => {
