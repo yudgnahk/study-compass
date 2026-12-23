@@ -19,7 +19,7 @@ export function ProgrammeCards({ rows, f, set, shortlist, toggle, today }: ListP
           <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
             <div><dt className="text-xs text-slate-500">Raw Tuition</dt><dd><RawCell row={r} /></dd></div>
             <div><dt className="text-xs text-slate-500">Max Scholarship</dt><dd><MaxCell f={r.finance} /></dd></div>
-            <div><dt className="text-xs text-slate-500">Net Tuition</dt><dd><NetCell f={r.finance} /></dd></div>
+            <div><dt className="text-xs text-slate-500">Net Tuition</dt><dd><NetCell row={r} today={today} /></dd></div>
             <div><dt className="text-xs text-slate-500">Duration</dt><dd>{durationOf(r)}</dd></div>
             <div><dt className="text-xs text-slate-500">Next Deadline</dt><dd><Deadline row={r} today={today} /></dd></div>
             <div><dt className="text-xs text-slate-500">Last Checked</dt><dd><Checked row={r} /></dd></div>

@@ -14,16 +14,19 @@ import { useShortlist } from "./useShortlist";
 interface Props {
   rows: Row[];
   fx: { as_of: string; status: string };
+  builtOn: string;
 }
 
-export default function Directory({ rows, fx }: Props) {
+export default function Directory({ rows, fx, builtOn }: Props) {
   const [f, setF] = useState<Filters>(DEFAULT_FILTERS);
   const [shortlist, toggle] = useShortlist();
   const [ready, setReady] = useState(false);
-  const today = useMemo(todayIso, []);
+  // Starts at the build day so the first render matches the static page.
+  const [today, setToday] = useState(builtOn);
 
   useEffect(() => {
     setF(parseFilters(window.location.search));
+    setToday(todayIso());
     setReady(true);
   }, []);
 

@@ -46,7 +46,7 @@ export function ProgrammeTable({ rows, f, set, shortlist, toggle, today }: ListP
               <td className="px-3 py-2 whitespace-nowrap">{durationOf(r)}</td>
               <td className="px-3 py-2"><RawCell row={r} /></td>
               <td className="px-3 py-2"><MaxCell f={r.finance} /></td>
-              <td className="px-3 py-2"><NetCell f={r.finance} /></td>
+              <td className="px-3 py-2"><NetCell row={r} today={today} /></td>
               <td className="px-3 py-2 whitespace-nowrap"><Deadline row={r} today={today} /></td>
               <td className="px-3 py-2 whitespace-nowrap"><Checked row={r} /></td>
             </tr>

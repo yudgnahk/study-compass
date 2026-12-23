@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Directory from "./Directory";
 import { loadFx, loadProgrammes, loadScholarships, loadSources } from "../lib/data";
+import { todayIso } from "../lib/dates";
 import { buildRows } from "../lib/rows";
 
 const fx = loadFx();
@@ -14,5 +15,5 @@ const rows = buildRows(loadProgrammes(), loadScholarships(), fx, loadSources());
     Tuition, scholarships and deadlines from official sources. Figures are for Vietnamese applicants where
     nationality matters, shown in native currency with an approximate VND value.
   </p>
-  <Directory client:load rows={rows} fx={{ as_of: fx.as_of, status: fx.status }} />
+  <Directory client:load rows={rows} fx={{ as_of: fx.as_of, status: fx.status }} builtOn={todayIso()} />
 </Layout>
