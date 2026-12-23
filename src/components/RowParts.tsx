@@ -13,7 +13,7 @@ export function Deadline({ row, today }: { row: Row; today: string }) {
   const d = nextDeadline(row.intakes, today);
   if (d.kind === "rolling") return <span>Rolling</span>;
   if (d.kind === "date") return <span>{formatPartialDate(d.date)}</span>;
-  return <span className="text-slate-400">{DASH}</span>;
+  return <span className="text-slate-500">{DASH}</span>;
 }
 
 export function Checked({ row }: { row: Row }) {
@@ -32,7 +32,7 @@ export function Star({ row, on, toggle }: { row: Row; on: boolean; toggle: (id: 
       onClick={() => toggle(row.id)}
       aria-pressed={on}
       aria-label={`${on ? "Remove" : "Add"} ${row.name} at ${row.university} ${on ? "from" : "to"} shortlist`}
-      className={`rounded px-1.5 py-0.5 text-lg leading-none ${on ? "text-amber-500" : "text-slate-300 hover:text-slate-500"}`}
+      className={`grid h-11 w-11 shrink-0 place-items-center rounded text-2xl leading-none hover:bg-slate-100 lg:h-8 lg:w-8 lg:text-xl ${on ? "text-amber-700" : "text-slate-500 hover:text-slate-700"}`}
     >
       {on ? "★" : "☆"}
     </button>
@@ -63,7 +63,7 @@ export function SubjectChips({ subjects, active, pick }: { subjects: string[]; a
             onClick={() => pick(active === s ? "" : s)}
             aria-pressed={active === s}
             title={active === s ? "Clear subject filter" : `Filter by ${s}`}
-            className={`rounded-full border px-2 py-0.5 text-xs ${active === s ? "border-blue-600 bg-blue-50 text-blue-800" : "border-slate-200 bg-white text-slate-600 hover:border-slate-400"}`}
+            className={`min-h-6 rounded-full border px-2 py-0.5 text-xs ${active === s ? "border-blue-600 bg-blue-50 text-blue-800" : "border-slate-500 bg-white text-slate-700 hover:border-slate-700"}`}
           >
             {s}
           </button>
