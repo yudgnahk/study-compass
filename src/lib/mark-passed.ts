@@ -1,4 +1,5 @@
-import { allPassed, isPassed, orderByDeadline, todayIso } from "./dates";
+import { allPassed, isPassed, orderByDeadline, todayIso, type IntakeDeadline } from "./dates";
+import { nextDeadlineLabel } from "./format";
 
 const dateOf = (el: HTMLElement): string | null => el.dataset.deadline || null;
 
@@ -19,5 +20,9 @@ export function markPassedDeadlines(root: ParentNode, today: string = todayIso()
   root.querySelectorAll<HTMLElement>("[data-show-if-passed]").forEach((el) => {
     const dates = (el.dataset.showIfPassed ?? "").split(" ").filter(Boolean);
     if (allPassed(dates, today)) el.removeAttribute("hidden");
+  });
+  root.querySelectorAll<HTMLElement>("[data-next-deadline]").forEach((el) => {
+    const intakes = JSON.parse(el.dataset.nextDeadline ?? "[]") as IntakeDeadline[];
+    el.textContent = nextDeadlineLabel(intakes, today);
   });
 }

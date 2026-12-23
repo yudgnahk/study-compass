@@ -1,0 +1,50 @@
+---
+import { awardParts } from "../../lib/awards";
+import { LEVEL_LABEL, countryName } from "../../lib/format";
+import type { MatchKind } from "../../lib/scope";
+import { sourceLinks } from "../../lib/sources";
+import type { Scholarship, Source } from "../../lib/types";
+import DeadlineList from "../DeadlineList.astro";
+import SourceLinks from "../SourceLinks.astro";
+
+interface Props {
+  award: Scholarship;
+  via: MatchKind;
+  used: boolean;
+  sources: ReadonlyMap<string, Source>;
+}
+const { award: s, via, used, sources } = Astro.props;
+const scope = s.evidence.find((e) => e.field_path === "scholarship.scope_university");
+const stack = s.stacking_rules ?? (s.stacking_allowed === null ? null : s.stacking_allowed ? "allowed" : "not allowed");
+const levels = s.scope_levels ? `${s.scope_levels.map((l) => LEVEL_LABEL[l]).join(" and ")} ` : "";
+const tag = "ml-2 rounded px-1.5 py-0.5 text-xs font-normal";
+
+const who = () => {
+  if (s.eligible_nationalities !== null) return s.eligible_nationalities.map(countryName).join(", ");
+  if (s.international_eligible === true) return "Open to international students";
+  if (s.international_eligible === false) return "Not open to international students";
+  return "The page does not say whether international students can apply";
+};
+---
+
+<li class="py-3">
+  <p class="font-medium">
+    {s.name}
+    {used && <span class:list={[tag, "bg-green-100 text-green-800"]}>counted in the summary</span>}
+    {used && <span hidden data-show-if-passed={s.deadlines.map((d) => d.date).join(" ")} class:list={[tag, "bg-slate-100 text-slate-700"]}>all listed deadlines passed</span>}
+    {s.award_type === "stipend" && <span class:list={[tag, "bg-slate-100 text-slate-700"]}>not counted: pays living costs</span>}
+    {via === "scope" && <span class:list={[tag, "bg-amber-100 text-amber-900"]}>conditional</span>}
+    {s.competitive === true && <span class:list={[tag, "bg-amber-100 text-amber-900"]}>competitive</span>}
+  </p>
+  <p class="text-slate-600">{awardParts(s).join(" · ")}</p>
+  <p class="text-slate-600">Who can apply: {who()}{s.eligibility_text && `. ${s.eligibility_text}`}</p>
+  {via === "scope" && (
+    <p class="text-slate-600">
+      Listed here because the page opens it to {levels}programmes at {s.university ?? "this university"}{scope && <> (<q>{scope.excerpt}</q>)</>}.
+    </p>
+  )}
+  {stack && <p class="text-slate-600">Combining with other awards: {stack}</p>}
+  {s.renewal_conditions && <p class="text-slate-600">Renewal: {s.renewal_conditions}</p>}
+  {s.deadlines.length > 0 && <div class="text-slate-600">{s.deadlines.length > 1 ? "Deadlines" : "Deadline"}: <div class:list={[s.deadlines.length < 2 && "inline-block"]}><DeadlineList deadlines={s.deadlines} /></div></div>}
+  <SourceLinks links={sourceLinks(s.source_ids, sources)} />
+</li>

@@ -1,0 +1,32 @@
+---
+import { formatPartialDate } from "../../lib/format";
+import type { Intake } from "../../lib/types";
+import PassedTag from "../PassedTag.astro";
+
+interface Props {
+  intakes: Intake[];
+}
+const { intakes } = Astro.props;
+const deadline = (i: Intake) => {
+  if (i.application_deadline) return formatPartialDate(i.application_deadline);
+  return i.status === "rolling" ? "rolling" : "not listed";
+};
+---
+
+<div class="rounded-lg border border-slate-200 bg-white p-4">
+  <h2 class="font-medium">Intakes</h2>
+  {intakes.length === 0 ? (
+    <p class="mt-2 text-sm text-slate-600">No intake information yet.</p>
+  ) : (
+    <ul class="mt-2 divide-y divide-slate-100 text-sm" data-deadline-list>
+      {intakes.map((i) => (
+        <li class="py-1.5" data-deadline={i.application_deadline ?? ""}>
+          Start: {i.start_date ? formatPartialDate(i.start_date) : "not listed"} · Deadline: {deadline(i)}
+          {i.deadline_timezone && ` (${i.deadline_timezone})`}
+          <PassedTag />
+          {(i.status === "open" || i.status === "closed") && <span class="ml-1 text-xs text-slate-500">{i.status}</span>}
+        </li>
+      ))}
+    </ul>
+  )}
+</div>

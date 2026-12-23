@@ -3,8 +3,8 @@ import DeadlineList from "../components/DeadlineList.astro";
 import PassedScript from "../components/PassedScript.astro";
 import SourceLinks from "../components/SourceLinks.astro";
 import Layout from "../layouts/Layout.astro";
+import { percentText } from "../lib/awards";
 import { loadProgrammes, loadScholarships, loadSources } from "../lib/data";
-import { coversOneYear } from "../lib/finance";
 import { AWARD_STATUS_HELP, LEVEL_LABEL, STATUS_AUTOMATIC, STATUS_LABEL, countryName, formatStipend, formatTuitionAward } from "../lib/format";
 import { sourceLinks } from "../lib/sources";
 
@@ -15,7 +15,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const award = (s: (typeof list)[number]) => {
   if (s.award_type === "tuition_waiver") return "Full tuition waiver";
   const parts: string[] = [];
-  if (s.tuition_percent !== null) parts.push(`${s.tuition_percent}% of ${coversOneYear(s) ? "one year's fees" : "tuition"}`);
+  if (s.tuition_percent !== null) parts.push(percentText(s)!);
   if (s.tuition_amount !== null) parts.push(`${formatTuitionAward(s)} tuition`);
   if (s.stipend_amount !== null) parts.push(`${formatStipend(s)} stipend (living costs, not counted in net tuition)`);
   return parts.length ? parts.join(" + ") : "Amount unknown";

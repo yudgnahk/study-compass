@@ -1,0 +1,42 @@
+---
+import type { Row } from "../../lib/rows";
+import { nextDeadlineLabel } from "../../lib/format";
+import { todayIso } from "../../lib/dates";
+import { internationalClosed } from "../../lib/notices";
+import type { Programme, Scholarship } from "../../lib/types";
+import { MaxCell, NetAmount, RawCell } from "../FinanceCells";
+import Tile from "./Tile.astro";
+
+interface Props {
+  programme: Programme;
+  row: Row;
+  usedAwards: Scholarship[];
+}
+const { programme: p, row, usedAwards } = Astro.props;
+const deadlines = p.intakes.map(({ status, application_deadline }) => ({ status, application_deadline }));
+const note = internationalClosed(p.tuition_note) ? null : p.tuition_note?.replace(/\.$/, "");
+---
+
+<section class="mt-4" aria-labelledby="summary">
+  <h2 id="summary" class="sr-only">Summary</h2>
+  <dl class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <Tile label="Tuition"><RawCell row={row} /></Tile>
+    <Tile label="Scholarship">
+      <MaxCell f={row.finance} />
+      {row.finance.matches.length > 0 && <a class="text-sm text-blue-700 hover:underline" href="#sch">See scholarships</a>}
+    </Tile>
+    <Tile label="Tuition after scholarship"><NetAmount f={row.finance} /></Tile>
+    <Tile label="Next deadline">
+      <span class="font-medium" data-next-deadline={JSON.stringify(deadlines)}>{nextDeadlineLabel(deadlines, todayIso())}</span>
+    </Tile>
+  </dl>
+  {usedAwards.map((s) => (
+    <p hidden data-show-if-passed={s.deadlines.map((d) => d.date).join(" ")} class="mt-2 text-sm text-amber-800">
+      Every listed deadline of {s.name} has passed. The figures above still count this scholarship.
+    </p>
+  ))}
+  <p class="mt-2 text-sm text-slate-600">
+    Tuition is for the whole programme unless it says otherwise. It leaves out living costs and administrative fees.
+    {note && <> <span class="font-medium">Note on the fee:</span> {note}.</>}
+  </p>
+</section>
