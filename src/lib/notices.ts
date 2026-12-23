@@ -5,7 +5,7 @@ import type { PartialDate } from "./types";
 const INTERNATIONAL_CLOSED = /^[^:]+: international applications are not available$/;
 
 export const INTERNATIONAL_CLOSED_TAG = "University's page: international applications not available";
-export const AWARD_PASSED_TAG = "Scholarship deadlines passed";
+export const AWARD_PASSED_TAG = "Listed scholarship deadlines passed";
 
 /** True when the official page says it takes no international applications. */
 export const internationalClosed = (tuitionNote: string | null): boolean =>
