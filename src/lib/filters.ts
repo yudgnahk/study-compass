@@ -1,7 +1,8 @@
 import { compareNullLast, type SortDir } from "./finance";
 import { intakeYears } from "./dates";
-import { countryName } from "./format";
+import { canonicalSubject, subjectList } from "./format";
 import type { Row } from "./rows";
+import { matchesSearch } from "./search";
 
 export type SortKey = "raw" | "max" | "net";
 
@@ -33,6 +34,14 @@ export const DEFAULT_FILTERS: Filters = {
   dir: "asc",
 };
 
+export const MILLION = 1_000_000;
+
+/** The tuition field is typed in million VND; URLs keep plain VND. */
+export function millionsToVnd(text: string): number | null {
+  const vnd = Math.round(Number(text) * MILLION);
+  return Number.isFinite(vnd) && vnd > 0 ? vnd : null;
+}
+
 const SORT_KEYS: SortKey[] = ["raw", "max", "net"];
 
 export function parseFilters(search: string): Filters {
@@ -43,7 +52,7 @@ export function parseFilters(search: string): Filters {
   return {
     q: p.get("q") ?? "",
     country: p.get("country") ?? "",
-    subject: p.get("subject") ?? "",
+    subject: canonicalSubject(p.get("subject") ?? ""),
     level: p.get("level") ?? "",
     year: p.get("year") ?? "",
     scholarship: sch === "yes" || sch === "no" ? sch : "",
@@ -81,12 +90,9 @@ export function isFiltered(f: Filters): boolean {
 }
 
 function matches(r: Row, f: Filters, shortlist: ReadonlySet<string>): boolean {
-  if (f.q) {
-    const hay = `${r.university} ${r.name} ${r.city ?? ""} ${countryName(r.country)} ${r.subjects.join(" ")}`.toLowerCase();
-    if (!f.q.toLowerCase().split(/\s+/).every((t) => hay.includes(t))) return false;
-  }
+  if (f.q && !matchesSearch(r, f.q)) return false;
   if (f.country && r.country !== f.country) return false;
-  if (f.subject && !r.subjects.includes(f.subject)) return false;
+  if (f.subject && !subjectList(r.subjects).includes(f.subject)) return false;
   if (f.level && r.degree_level !== f.level) return false;
   if (f.year && !intakeYears(r.intakes, r.academic_year).includes(f.year)) return false;
   if (f.scholarship === "yes" && !r.hasScholarship) return false;
@@ -95,6 +101,13 @@ function matches(r: Row, f: Filters, shortlist: ReadonlySet<string>): boolean {
   if (f.maxVnd !== null && (r.finance.raw.vnd === null || r.finance.raw.vnd > f.maxVnd)) return false;
   if (f.shortlist && !shortlist.has(r.id)) return false;
   return true;
+}
+
+/** Rows that pass every other filter but are hidden by the tuition limit for lack of a VND total. */
+export function hiddenWithoutVnd(rows: readonly Row[], f: Filters, shortlist: ReadonlySet<string>): number {
+  if (f.maxVnd === null) return 0;
+  const open = { ...f, maxVnd: null };
+  return rows.filter((r) => r.finance.raw.vnd === null && matches(r, open, shortlist)).length;
 }
 
 export function applyFilters(rows: readonly Row[], f: Filters, shortlist: ReadonlySet<string>): Row[] {

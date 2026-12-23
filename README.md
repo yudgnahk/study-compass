@@ -6,11 +6,11 @@ Stack: Astro (static) + React islands + TypeScript + Tailwind, Python 3.12 crawl
 
 ## Local setup
 
-Requirements: Node 22 (`.nvmrc`), npm, [uv](https://docs.astral.sh/uv/).
+Requirements: Node 22 (`.nvmrc`), pnpm, [uv](https://docs.astral.sh/uv/).
 
 ```sh
-npm ci && (cd crawler && uv sync --frozen)
-npm run dev          # http://localhost:4321
+pnpm install --frozen-lockfile && (cd crawler && uv sync --frozen)
+pnpm run dev          # http://localhost:4321
 ```
 
 ## Tests and checks
@@ -18,9 +18,9 @@ npm run dev          # http://localhost:4321
 ```sh
 cd crawler && uv run pytest -q        # crawler, adapters, discovery
 cd crawler && uv run python validate.py   # data/*.json against models and cross-file rules
-npm test                              # finance and filter logic (vitest)
-npm run check                         # astro/TypeScript
-npm run build                         # static site into dist/
+pnpm test                              # finance and filter logic (vitest)
+pnpm run check                         # astro/TypeScript
+pnpm run build                         # static site into dist/
 ```
 
 Models live in `crawler/models.py`. After changing them run `cd crawler && uv run python schema_export.py` (writes `schemas/`) and update `src/lib/types.ts`; a test fails if they drift.
@@ -84,7 +84,7 @@ To add an index page, confirm robots.txt allows it and that a dry run lists sens
 Manual (needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the environment):
 
 ```sh
-npm ci && npm run build && npx wrangler deploy
+pnpm install --frozen-lockfile && pnpm run build && pnpm exec wrangler deploy
 ```
 
 CI (`.github/workflows/`):

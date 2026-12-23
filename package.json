@@ -31,9 +31,5 @@
     "vitest": "5.1.2",
     "wrangler": "4.170.0"
   },
-  "overrides": {
-    "@tailwindcss/vite": {
-      "vite": "7.3.8"
-    }
-  }
+  "packageManager": "pnpm@12.26.0"
 }

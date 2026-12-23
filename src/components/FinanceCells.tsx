@@ -1,5 +1,5 @@
 import type { Finance } from "../lib/finance";
-import { DASH, feeYearLabel, formatBasis, formatMoney, formatRange, formatVnd, MAY_APPLY, maxTags, NONE_FOUND } from "../lib/format";
+import { DASH, feeYearLabel, formatBasis, formatFee, formatMoney, formatRange, formatVnd, MAY_APPLY, maxTags, netTag, NONE_FOUND } from "../lib/format";
 import type { Row } from "../lib/rows";
 
 function Stack({ main, sub, tag }: { main: string; sub?: string; tag?: string }) {
@@ -34,7 +34,7 @@ export function RawCell({ row }: { row: Row }) {
   if (raw.native === null && t.range_min !== null && t.range_max !== null) {
     return (
       <span className="block">
-        <Stack main={formatRange(t.range_min, t.range_max, raw.currency)} tag="Range, subject-dependent" />
+        <Stack main={formatRange(t.range_min, t.range_max, raw.currency)} sub={`Range, ${formatBasis(t.basis, t.basis_credits)}`} />
         {yearTag}
       </span>
     );
@@ -43,6 +43,14 @@ export function RawCell({ row }: { row: Row }) {
     return (
       <span className="block">
         <Stack main="Unknown" sub={`${formatMoney(t.raw, raw.currency)} listed ${formatBasis(t.basis, t.basis_credits)}`} />
+        {yearTag}
+      </span>
+    );
+  }
+  if (raw.native === 0) {
+    return (
+      <span className="block">
+        <Stack main={formatFee(0, raw.currency)} />
         {yearTag}
       </span>
     );
@@ -73,11 +81,12 @@ export function MaxCell({ f }: { f: Finance }) {
 export function NetCell({ f }: { f: Finance }) {
   const n = f.net;
   if (n.native === null) return <Stack main="Unknown" />;
+  if (f.raw.native === 0) return <Stack main={formatFee(0, n.currency)} />;
   return (
     <Stack
       main={formatMoney(n.native, n.currency)}
       sub={n.vnd === null ? "VND rate unavailable" : formatVnd(n.vnd)}
-      tag={n.estimated ? "Estimate, best case" : "Best case"}
+      tag={netTag(f)}
     />
   );
 }

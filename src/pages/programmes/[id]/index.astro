@@ -1,8 +1,13 @@
 ---
+import DeadlineList from "../../../components/DeadlineList.astro";
+import PassedScript from "../../../components/PassedScript.astro";
+import PassedTag from "../../../components/PassedTag.astro";
+import SourceLinks from "../../../components/SourceLinks.astro";
 import Layout from "../../../layouts/Layout.astro";
 import { loadFx, loadProgrammes, loadScholarships, loadSources } from "../../../lib/data";
 import { applicableAwards, computeFinance, DEFAULT_AUDIENCE } from "../../../lib/finance";
-import { countryName, DASH, LEVEL_LABEL, MAY_APPLY, NONE_FOUND, maxTags, STATUS_LABEL, feeYearLabel, formatBasis, formatDeadline, formatDurationView, formatMoney, formatPartialDate, formatRange, formatStipend, formatTuitionAward, formatVnd } from "../../../lib/format";
+import { countryName, DASH, LEVEL_LABEL, MAY_APPLY, NONE_FOUND, awardSubtracted, maxTags, FEE_STATUS_HELP, LAST_CHECKED_HELP, STATUS_AUTOMATIC, STATUS_LABEL, feeYearLabel, formatBasis, formatFee, formatDurationView, formatMoney, formatPartialDate, formatRange, formatStipend, formatTuitionAward, formatVnd, subjectList } from "../../../lib/format";
+import { lastChecked, sourceLinks } from "../../../lib/sources";
 import type { Programme } from "../../../lib/types";
 
 export function getStaticPaths() {
@@ -17,7 +22,11 @@ const f = computeFinance(p, allSch, fx);
 const sources = new Map(loadSources().map((s) => [s.id, s]));
 const linked = applicableAwards(p, allSch);
 const used = new Set(f.max.awardIds);
+const usedAwards = allSch.filter((s) => used.has(s.id));
+const passedKey = (s: (typeof allSch)[number]) => s.deadlines.map((d) => d.date).join(" ");
 const rate = p.currency ? fx.rates[p.currency] : undefined;
+const checked = lastChecked(p.sources, sources);
+const bestCase = awardSubtracted(f);
 const basis = formatBasis(p.tuition_basis, p.tuition_basis_credits);
 const duration = { months: p.duration_months, min: p.duration_months_min, max: p.duration_months_max };
 const durationMonths = duration.min !== null && duration.max !== null ? `${duration.min}–${duration.max} months` : duration.months !== null ? `${duration.months} months` : null;
@@ -40,7 +49,7 @@ const nat = (s: (typeof linked)[number]["scholarship"]) => {
   <p class="text-slate-600">{p.university} · {countryName(p.country)}{p.city ? `, ${p.city}` : ""}</p>
 
   <div class="mt-4 rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900" role="note">
-    Net tuition is a <strong>best case, not guaranteed</strong>. Scholarships are usually competitive and may carry
+    {bestCase && <>Net tuition is a <strong>best case, not guaranteed</strong>: it subtracts a scholarship. </>}Scholarships are usually competitive and may carry
     renewal conditions. Eligibility is shown for applicants from {DEFAULT_AUDIENCE.name} where stated; this does not
     mean you qualify. Confirm every figure on the official pages.
   </div>
@@ -49,18 +58,19 @@ const nat = (s: (typeof linked)[number]["scholarship"]) => {
     <div class="rounded-lg border border-slate-200 bg-white p-4">
       <h2 id="overview" class="font-medium">Overview</h2>
       <dl class="mt-2 grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-sm">
-        <dt class="text-slate-500">Subjects</dt><dd>{p.subjects.join(", ") || DASH}</dd>
+        <dt class="text-slate-500">Subjects</dt><dd>{subjectList(p.subjects).join(", ") || DASH}</dd>
         <dt class="text-slate-500">Academic year</dt><dd>{p.academic_year}</dd>
         <dt class="text-slate-500">Duration</dt><dd>{formatDurationView(duration)}{durationMonths && formatDurationView(duration) !== durationMonths && ` (${durationMonths})`}</dd>
         <dt class="text-slate-500">Credits</dt><dd>{p.credits ?? DASH}</dd>
-        <dt class="text-slate-500">Tuition status</dt><dd>{STATUS_LABEL[p.tuition_status]}</dd>
+        <dt class="text-slate-500">Fee status</dt><dd>{STATUS_LABEL[p.tuition_status]}</dd>
         <dt class="text-slate-500">Fee year</dt>
         <dd>
           {p.tuition_academic_year ? `${p.tuition_academic_year}/${String((Number(p.tuition_academic_year) + 1) % 100).padStart(2, "0")}` : DASH}
           {feeYear?.previous && <span class="ml-1 text-xs text-amber-700">previous-year fee</span>}
         </dd>
-        <dt class="text-slate-500">Last verified</dt><dd>{p.verified_at ? formatPartialDate(p.verified_at.slice(0, 10)) : "Never"}</dd>
+        <dt class="text-slate-500">Last checked</dt><dd>{checked ? formatPartialDate(checked) : "Not yet"}</dd>
       </dl>
+      <p class="mt-3 text-xs text-slate-500">{STATUS_AUTOMATIC} {FEE_STATUS_HELP} {LAST_CHECKED_HELP}</p>
     </div>
 
     <div class="rounded-lg border border-slate-200 bg-white p-4">
@@ -68,11 +78,12 @@ const nat = (s: (typeof linked)[number]["scholarship"]) => {
       {p.intakes.length === 0 ? (
         <p class="mt-2 text-sm text-slate-600">No intake information yet.</p>
       ) : (
-        <ul class="mt-2 divide-y divide-slate-100 text-sm">
+        <ul class="mt-2 divide-y divide-slate-100 text-sm" data-deadline-list>
           {p.intakes.map((i) => (
-            <li class="py-1.5">
+            <li class="py-1.5" data-deadline={i.application_deadline ?? ""}>
               Start {formatPartialDate(i.start_date)} · Deadline {i.status === "rolling" && !i.application_deadline ? "Rolling" : formatPartialDate(i.application_deadline)}
               {i.deadline_timezone && ` (${i.deadline_timezone})`}
+              <PassedTag />
               <span class="ml-1 text-xs text-slate-500">{i.status}</span>
             </li>
           ))}
@@ -85,7 +96,7 @@ const nat = (s: (typeof linked)[number]["scholarship"]) => {
     <h2 id="calc" class="font-medium">Calculation</h2>
     <ol class="mt-3 space-y-4 text-sm">
       <li>
-        <p class="font-medium">1. Raw tuition: {formatMoney(f.raw.native, f.raw.currency)} <span class="font-normal text-slate-500">{f.raw.vnd !== null && formatVnd(f.raw.vnd)}</span></p>
+        <p class="font-medium">1. Raw tuition: {formatFee(f.raw.native, f.raw.currency)} <span class="font-normal text-slate-500">{f.raw.vnd !== null && f.raw.native !== 0 && formatVnd(f.raw.vnd)}</span></p>
         <p class="text-slate-600">
           Listed as {hasRange ? `a range of ${formatRange(p.tuition_range_min!, p.tuition_range_max!, p.currency)} (${basis}), not used in calculations` : p.tuition_raw === null ? "unknown" : p.tuition_raw === 0 ? "confirmed zero tuition" : `${formatMoney(p.tuition_raw, p.currency)} (${basis})`}.
           {feeYear && ` This is the ${feeYear.label}${feeYear.previous ? " (previous-year fee)" : ""}.`}
@@ -122,12 +133,18 @@ const nat = (s: (typeof linked)[number]["scholarship"]) => {
           {" "}Stipends and living allowances are never counted.
           {f.max.notes.length > 0 && ` Notes: ${f.max.notes.join("; ")}.`}
         </p>
+        {usedAwards.map((s) => (
+          <p hidden data-show-if-passed={passedKey(s)} class="mt-1 text-amber-800">
+            Every listed deadline of {s.name} has passed. The maximum and the net tuition below still count this award.
+          </p>
+        ))}
       </li>
       <li>
-        <p class="font-medium">3. Net tuition: {formatMoney(f.net.native, f.net.currency)} <span class="font-normal text-slate-500">{f.net.vnd !== null && formatVnd(f.net.vnd)}</span></p>
+        <p class="font-medium">3. Net tuition: {f.raw.native === 0 ? formatFee(0, f.net.currency) : formatMoney(f.net.native, f.net.currency)} <span class="font-normal text-slate-500">{f.net.vnd !== null && f.raw.native !== 0 && formatVnd(f.net.vnd)}</span></p>
         <p class="text-slate-600">
           max(0, raw - max scholarship); unknown inputs give unknown, except confirmed zero tuition or a confirmed full waiver.
-          {f.net.estimated && " Based on an estimated raw tuition."} Best case, not guaranteed.
+          {f.net.estimated && " Based on an estimated raw tuition."}
+          {bestCase && " Best case, not guaranteed."}
         </p>
       </li>
       <li>
@@ -156,6 +173,7 @@ const nat = (s: (typeof linked)[number]["scholarship"]) => {
                 <p class="font-medium">
                   {s.name}
                   {used.has(s.id) && <span class="ml-2 rounded bg-green-100 px-1.5 py-0.5 text-xs font-normal text-green-800">used in max</span>}
+                  {used.has(s.id) && <span hidden data-show-if-passed={passedKey(s)} class="ml-2 rounded bg-slate-100 px-1.5 py-0.5 text-xs font-normal text-slate-700">all listed deadlines passed</span>}
                   {s.award_type === "stipend" && <span class="ml-2 rounded bg-slate-100 px-1.5 py-0.5 text-xs font-normal text-slate-700">stipend, excluded</span>}
                   {via === "scope" && <span class="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-normal text-amber-900">conditional</span>}
                   {s.competitive === true && <span class="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-normal text-amber-900">competitive</span>}
@@ -177,18 +195,8 @@ const nat = (s: (typeof linked)[number]["scholarship"]) => {
                 )}
                 {stack && <p class="text-slate-600">Stacking: {stack}</p>}
                 {s.renewal_conditions && <p class="text-slate-600">Renewal: {s.renewal_conditions}</p>}
-                {s.deadlines.length > 0 && <p class="text-slate-600">Deadlines: {s.deadlines.map(formatDeadline).join("; ")}</p>}
-                {s.source_ids.length > 0 && (
-                  <p class="text-slate-600">
-                    Sources:{" "}
-                    {s.source_ids.map((id, i) => (
-                      <>
-                        {i > 0 && ", "}
-                        {sources.get(id) ? <a class="break-all text-blue-700 hover:underline" href={sources.get(id)!.url} rel="noopener noreferrer">{new URL(sources.get(id)!.url).hostname}</a> : id}
-                      </>
-                    ))}
-                  </p>
-                )}
+                {s.deadlines.length > 0 && <div class="text-slate-600">{s.deadlines.length > 1 ? "Deadlines" : "Deadline"}: <div class:list={[s.deadlines.length < 2 && "inline-block"]}><DeadlineList deadlines={s.deadlines} /></div></div>}
+                <SourceLinks links={sourceLinks(s.source_ids, sources)} />
               </li>
             );
           })}
@@ -208,7 +216,7 @@ const nat = (s: (typeof linked)[number]["scholarship"]) => {
           return (
             <li>
               {s ? <a class="break-all text-blue-700 hover:underline" href={s.url} rel="noopener noreferrer">{s.url}</a> : id}
-              {s && <span class="ml-2 text-xs text-slate-500">{s.kind}, checked {s.last_success_at ? s.last_success_at.slice(0, 10) : "never"}</span>}
+              {s && <span class="ml-2 text-xs text-slate-500">{s.kind}, {s.last_success_at ? `last checked ${formatPartialDate(s.last_success_at.slice(0, 10))}` : "not checked yet"}</span>}
             </li>
           );
         })}
@@ -229,4 +237,5 @@ const nat = (s: (typeof linked)[number]["scholarship"]) => {
       </ul>
     )}
   </section>
+  <PassedScript />
 </Layout>

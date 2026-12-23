@@ -1,4 +1,4 @@
-import type { MaxScholarship } from "./finance";
+import type { Finance, MaxScholarship } from "./finance";
 import type { PartialDate, Programme, Scholarship, ScholarshipDeadline, StipendPeriod, VerificationStatus } from "./types";
 
 export const DASH = "—";
@@ -27,6 +27,11 @@ export function formatMoney(amount: number | null, currency: string | null): str
   if (amount === null) return "Unknown";
   const n = Math.round(amount).toLocaleString("en-US");
   return currency ? `${currency} ${n}` : n;
+}
+
+/** A tuition fee: zero is only ever stored when confirmed, so it is named instead of shown as "0". */
+export function formatFee(amount: number | null, currency: string | null): string {
+  return amount === 0 ? "No tuition fee" : formatMoney(amount, currency);
 }
 
 export function formatRange(min: number, max: number, currency: string | null): string {
@@ -79,12 +84,22 @@ export function formatPartialDate(d: PartialDate | null): string {
   return day ? `${Number(day)} ${mon} ${y}` : `${mon} ${y}`;
 }
 
+/** The crawler sets these automatically, so no label may suggest that a person checked. */
 export const STATUS_LABEL: Record<VerificationStatus, string> = {
-  unverified: "Unverified",
-  verified: "Verified",
-  needs_review: "Needs review",
-  stale: "Stale",
+  verified: "Confirmed",
+  unverified: "Not fully confirmed",
+  stale: "May be out of date",
+  needs_review: "Page withdrawn",
 };
+
+export const STATUS_AUTOMATIC = "Set by an automatic check, not by a person.";
+const PAGE_HELP =
+  "May be out of date: an official page could not be read for over a week. Page withdrawn: the page is gone or says the offer ended.";
+export const FEE_STATUS_HELP =
+  `Confirmed: the official page states the fee, what it covers and its year, or that there is none. Not fully confirmed: part of that is missing or unclear. ${PAGE_HELP}`;
+export const AWARD_STATUS_HELP =
+  `Confirmed: the details listed were found on the official page. Not fully confirmed: some were unclear there. ${PAGE_HELP}`;
+export const LAST_CHECKED_HELP = "Last checked: all official pages were read by that day.";
 
 export const LEVEL_LABEL = { master: "Master", phd: "PhD" } as const;
 
@@ -132,7 +147,30 @@ export function maxTags(max: Pick<MaxScholarship, "conditional" | "competitive" 
   return parts.length ? parts.join(" · ") : undefined;
 }
 
-/** Subjects for display: trimmed, de-duplicated, order kept. */
+/** True when the net figure is lower because an award was taken off. */
+export function awardSubtracted(f: Pick<Finance, "raw" | "max" | "net">): boolean {
+  return f.net.native !== null && f.raw.native !== 0 && f.max.awardIds.length > 0;
+}
+
+export function netTag(f: Pick<Finance, "raw" | "max" | "net">): string | undefined {
+  const best = awardSubtracted(f);
+  if (f.net.estimated && f.net.native !== null) return best ? "Estimate, best case" : "Estimate";
+  return best ? "Best case" : undefined;
+}
+
+const SUBJECT_ALIASES: Record<string, string> = { "Artificial Intelligence": "AI" };
+
+/** One name per subject, so two spellings in the data act as one. */
+export const canonicalSubject = (s: string): string => SUBJECT_ALIASES[s.trim()] ?? s.trim();
+
+/** Subjects for display: merged, de-duplicated, order kept. */
 export function subjectList(subjects: readonly string[]): string[] {
-  return [...new Set(subjects.map((s) => s.trim()).filter(Boolean))];
+  return [...new Set(subjects.map(canonicalSubject).filter(Boolean))];
+}
+
+/** Every name a visitor may search a subject by. */
+export function subjectNames(subjects: readonly string[]): string[] {
+  const list = subjectList(subjects);
+  const aliases = Object.entries(SUBJECT_ALIASES).flatMap(([alias, name]) => (list.includes(name) ? [alias] : []));
+  return [...list, ...aliases];
 }

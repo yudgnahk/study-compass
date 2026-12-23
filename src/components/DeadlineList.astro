@@ -1,0 +1,14 @@
+---
+import { formatDeadline } from "../lib/format";
+import type { ScholarshipDeadline } from "../lib/types";
+import PassedTag from "./PassedTag.astro";
+
+interface Props {
+  deadlines: ScholarshipDeadline[];
+}
+const { deadlines } = Astro.props;
+---
+
+<ul data-deadline-list>
+  {deadlines.map((d) => <li data-deadline={d.date}>{formatDeadline(d)}<PassedTag /></li>)}
+</ul>

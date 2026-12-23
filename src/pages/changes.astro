@@ -13,7 +13,7 @@ const label = (t: string) => t.replace(/_/g, " ");
 
 <Layout title="Changes">
   <h1 class="text-2xl font-semibold">Recent changes</h1>
-  <p class="mt-1 mb-5 text-sm text-slate-600">Newest first. Entries marked unverified or needs review have not been confirmed by a person.</p>
+  <p class="mt-1 mb-5 text-sm text-slate-600">Newest first. Statuses are set by an automatic check of official pages, not by a person.</p>
   {events.length === 0 ? (
     <div class="rounded-lg border border-dashed border-slate-300 bg-white p-10 text-center" data-testid="empty-changes">
       <p class="text-lg font-medium">No changes recorded yet</p>

@@ -1,0 +1,8 @@
+# Allow dependency build scripts (pnpm 12 blocks them by default).
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
+# Keep Tailwind's plugin on the same Vite major as Astro.
+overrides:
+  "@tailwindcss/vite>vite": 7.3.8

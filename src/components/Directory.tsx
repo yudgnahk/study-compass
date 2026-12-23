@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { applyFilters, DEFAULT_FILTERS, isFiltered, parseFilters, serializeFilters, type Filters, type SortKey } from "../lib/filters";
+import { applyFilters, DEFAULT_FILTERS, hiddenWithoutVnd, isFiltered, parseFilters, serializeFilters, type Filters, type SortKey } from "../lib/filters";
 import { intakeYears, nextDeadline, todayIso } from "../lib/dates";
-import { countryName, DASH, formatDurationView, formatPartialDate, LEVEL_LABEL, STATUS_LABEL, subjectList } from "../lib/format";
+import { countryName, DASH, FEE_STATUS_HELP, formatDurationView, formatPartialDate, LAST_CHECKED_HELP, LEVEL_LABEL, STATUS_AUTOMATIC, STATUS_LABEL, subjectList } from "../lib/format";
 import type { Row } from "../lib/rows";
 import { MaxCell, NetCell, RawCell } from "./FinanceCells";
+import { HiddenNote, MaxTuition } from "./MaxTuition";
 
 const SHORTLIST_KEY = "study-compass:shortlist";
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -45,11 +46,11 @@ function Deadline({ row, today }: { row: Row; today: string }) {
   return <span className="text-slate-400">{DASH}</span>;
 }
 
-function Verified({ row }: { row: Row }) {
+function Checked({ row }: { row: Row }) {
   return (
     <span className="block">
-      <span className="block">{row.verified_at ? formatPartialDate(row.verified_at.slice(0, 10)) : "Never"}</span>
-      <span className="block text-xs text-slate-500">{STATUS_LABEL[row.tuition_status]}</span>
+      <span className="block">{row.last_checked ? formatPartialDate(row.last_checked) : "Not yet"}</span>
+      <span className="block text-xs text-slate-500">Fee: {STATUS_LABEL[row.tuition_status].toLowerCase()}</span>
     </span>
   );
 }
@@ -158,12 +159,13 @@ export default function Directory({ rows, fx }: Props) {
   const opts = useMemo(
     () => ({
       countries: uniq(rows.map((r) => r.country)).sort((a, b) => countryName(a).localeCompare(countryName(b))),
-      subjects: uniq(rows.flatMap((r) => r.subjects)),
+      subjects: uniq(subjectList(rows.flatMap((r) => r.subjects))),
       years: uniq(rows.flatMap((r) => intakeYears(r.intakes, r.academic_year))),
     }),
     [rows],
   );
   const shown = useMemo(() => applyFilters(rows, f, shortlist), [rows, f, shortlist]);
+  const hidden = useMemo(() => hiddenWithoutVnd(rows, f, shortlist), [rows, f, shortlist]);
   const pair = (xs: string[]): [string, string][] => xs.map((x) => [x, x]);
   const countryOptions = opts.countries.map((c): [string, string] => [c, countryName(c)]);
   const pickSubject = (subject: string) => set({ subject });
@@ -185,7 +187,7 @@ export default function Directory({ rows, fx }: Props) {
             type="search"
             value={f.q}
             onChange={(e) => set({ q: e.target.value })}
-            placeholder="University, programme, city, subject"
+            placeholder="University, programme, degree, subject"
             className="mt-1 w-full rounded border border-slate-300 px-2 py-1.5 text-sm"
           />
         </div>
@@ -194,21 +196,8 @@ export default function Directory({ rows, fx }: Props) {
         <Select id="f-level" label="Degree level" value={f.level} onChange={(v) => set({ level: v })} options={[["master", "Master"], ["phd", "PhD"]]} any="All levels" />
         <Select id="f-year" label="Intake year" value={f.year} onChange={(v) => set({ year: v })} options={pair(opts.years)} any="Any year" />
         <Select id="f-sch" label="Scholarship" value={f.scholarship} onChange={(v) => set({ scholarship: v as Filters["scholarship"] })} options={[["yes", "May have a scholarship"], ["no", "None found on monitored pages"]]} any="Any" />
-        <Select id="f-status" label="Verification" value={f.status} onChange={(v) => set({ status: v })} options={Object.entries(STATUS_LABEL)} any="Any status" />
-        <div>
-          <label htmlFor="f-max" className="block text-xs font-medium text-slate-600">Max raw tuition (VND)</label>
-          <input
-            id="f-max"
-            type="number"
-            min={0}
-            step={1000000}
-            inputMode="numeric"
-            value={f.maxVnd ?? ""}
-            onChange={(e) => set({ maxVnd: e.target.value && Number(e.target.value) > 0 ? Number(e.target.value) : null })}
-            placeholder="No limit"
-            className="mt-1 w-full rounded border border-slate-300 px-2 py-1.5 text-sm"
-          />
-        </div>
+        <Select id="f-status" label="Fee status" value={f.status} onChange={(v) => set({ status: v })} options={Object.entries(STATUS_LABEL)} any="Any status" />
+        <MaxTuition vnd={f.maxVnd} onChange={(maxVnd) => set({ maxVnd })} />
         <div className="flex items-end gap-3">
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={f.shortlist} onChange={(e) => set({ shortlist: e.target.checked })} />
@@ -229,6 +218,11 @@ export default function Directory({ rows, fx }: Props) {
 
       <p role="status" aria-live="polite" className="mt-4 text-sm text-slate-600" data-testid="result-count">
         {shown.length} of {rows.length} programme{rows.length === 1 ? "" : "s"}
+        <HiddenNote count={hidden} />
+      </p>
+
+      <p className="mt-1 text-xs text-slate-500">
+        <strong className="font-medium">Fee status.</strong> {STATUS_AUTOMATIC} {FEE_STATUS_HELP} {LAST_CHECKED_HELP}
       </p>
 
       {shown.length === 0 ? (
@@ -255,7 +249,7 @@ export default function Directory({ rows, fx }: Props) {
                   <SortHeader k="max" f={f} set={set} />
                   <SortHeader k="net" f={f} set={set} />
                   <th scope="col" className="px-3 py-2 text-left font-medium">Next Deadline</th>
-                  <th scope="col" className="px-3 py-2 text-left font-medium">Last Verified</th>
+                  <th scope="col" className="px-3 py-2 text-left font-medium">Last Checked</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 align-top">
@@ -273,7 +267,7 @@ export default function Directory({ rows, fx }: Props) {
                     <td className="px-3 py-2"><MaxCell f={r.finance} /></td>
                     <td className="px-3 py-2"><NetCell f={r.finance} /></td>
                     <td className="px-3 py-2 whitespace-nowrap"><Deadline row={r} today={today} /></td>
-                    <td className="px-3 py-2 whitespace-nowrap"><Verified row={r} /></td>
+                    <td className="px-3 py-2 whitespace-nowrap"><Checked row={r} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -297,7 +291,7 @@ export default function Directory({ rows, fx }: Props) {
                   <div><dt className="text-xs text-slate-500">Net Tuition</dt><dd><NetCell f={r.finance} /></dd></div>
                   <div><dt className="text-xs text-slate-500">Duration</dt><dd>{durationOf(r)}</dd></div>
                   <div><dt className="text-xs text-slate-500">Next Deadline</dt><dd><Deadline row={r} today={today} /></dd></div>
-                  <div><dt className="text-xs text-slate-500">Last Verified</dt><dd><Verified row={r} /></dd></div>
+                  <div><dt className="text-xs text-slate-500">Last Checked</dt><dd><Checked row={r} /></dd></div>
                 </dl>
               </li>
             ))}
@@ -306,9 +300,9 @@ export default function Directory({ rows, fx }: Props) {
       )}
 
       <p className="mt-4 text-xs text-slate-500">
-        VND values use one reference snapshot dated {fx.as_of} ({fx.status}). Net tuition is a best case, not guaranteed,
-        and assumes eligibility. Scholarships marked conditional apply university-wide per the official page and are
-        usually competitive; see each programme for assumptions.
+        VND values use one reference snapshot dated {fx.as_of} ({fx.status}). &quot;Best case&quot; means a scholarship was
+        subtracted: it assumes you are eligible and win it, and is not guaranteed. Scholarships marked conditional apply
+        university-wide per the official page and are usually competitive; see each programme for assumptions.
       </p>
     </div>
   );
@@ -319,7 +313,7 @@ function EmptyDirectory() {
     <div className="rounded-lg border border-dashed border-slate-300 bg-white p-10 text-center" data-testid="empty-directory">
       <p className="text-lg font-medium">No programmes published yet</p>
       <p className="mx-auto mt-2 max-w-md text-sm text-slate-600">
-        This directory only lists programmes verified against official university pages. None have been
+        This directory only lists programmes found on official university pages. None have been
         added yet; check back soon or see the <a className="text-blue-700 underline" href={`${BASE}/changes/`}>recent changes</a> feed.
       </p>
     </div>
