@@ -7,6 +7,7 @@ import Layout from "../../../layouts/Layout.astro";
 import { loadFx, loadProgrammes, loadScholarships, loadSources } from "../../../lib/data";
 import { applicableAwards, computeFinance, DEFAULT_AUDIENCE } from "../../../lib/finance";
 import { countryName, DASH, LEVEL_LABEL, MAY_APPLY, NONE_FOUND, awardSubtracted, maxTags, FEE_STATUS_HELP, LAST_CHECKED_HELP, STATUS_AUTOMATIC, STATUS_LABEL, feeYearLabel, formatBasis, formatFee, formatDurationView, formatMoney, formatPartialDate, formatRange, formatStipend, formatTuitionAward, formatVnd, subjectList } from "../../../lib/format";
+import { internationalClosed } from "../../../lib/notices";
 import { lastChecked, sourceLinks } from "../../../lib/sources";
 import type { Programme } from "../../../lib/types";
 
@@ -47,6 +48,13 @@ const nat = (s: (typeof linked)[number]["scholarship"]) => {
     <span class="ml-1 rounded bg-slate-100 px-1.5 py-0.5 align-middle text-xs font-normal text-slate-700">{LEVEL_LABEL[p.degree_level]}</span>
   </h1>
   <p class="text-slate-600">{p.university} · {countryName(p.country)}{p.city ? `, ${p.city}` : ""}</p>
+
+  {internationalClosed(p.tuition_note) && (
+    <div class="mt-4 rounded border border-red-300 bg-red-50 p-3 text-sm text-red-900" role="note">
+      <strong>The university's page says: “International applications are not available”</strong>{checked && ` (last checked ${formatPartialDate(checked)})`}.
+      Ask the university before you plan to apply.
+    </div>
+  )}
 
   <div class="mt-4 rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900" role="note">
     {bestCase && <>Net tuition is a <strong>best case, not guaranteed</strong>: it subtracts a scholarship. </>}Scholarships are usually competitive and may carry

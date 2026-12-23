@@ -1,4 +1,5 @@
 import { nextDeadline } from "../lib/dates";
+import { INTERNATIONAL_CLOSED_TAG } from "../lib/notices";
 import { DASH, formatDurationView, formatPartialDate, LEVEL_LABEL, STATUS_LABEL, subjectList } from "../lib/format";
 import type { Row } from "../lib/rows";
 
@@ -43,6 +44,9 @@ export function ProgrammeLink({ row }: { row: Row }) {
     <span>
       <a href={href(row.id)} className="font-medium text-blue-700 underline-offset-2 hover:underline">{row.name}</a>{" "}
       <span className="ml-1 rounded bg-slate-100 px-1.5 py-0.5 text-xs text-slate-700">{LEVEL_LABEL[row.degree_level]}</span>
+      {row.international_closed && (
+        <span className="mt-1 block w-fit rounded bg-red-50 px-1.5 py-0.5 text-xs text-red-800">{INTERNATIONAL_CLOSED_TAG}</span>
+      )}
     </span>
   );
 }
