@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 
 const SHORTLIST_KEY = "study-compass:shortlist";
 
@@ -21,7 +21,7 @@ function save(ids: ReadonlySet<string>): void {
 /** Programme ids kept in this browser only. */
 export function useShortlist(): [ReadonlySet<string>, (id: string) => void] {
   const [ids, setIds] = useState<ReadonlySet<string>>(new Set());
-  useEffect(() => setIds(load()), []);
+  useLayoutEffect(() => setIds(load()), []);
 
   const toggle = (id: string) => {
     const next = new Set(ids.has(id) ? [...ids].filter((x) => x !== id) : [...ids, id]);

@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+/* The footer goes too: it would jump up when a short filtered list replaces the full one. */
+[data-filters-pending] :is([data-results], footer) {
+  visibility: hidden;
+}
