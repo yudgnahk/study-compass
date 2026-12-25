@@ -1820,7 +1820,7 @@
         "academic_year": null,
         "excerpt": "Tenure of the scholarship will be concurrent with the first 12 months of the programme of study, regardless of its overall duration.",
         "field_path": "scholarship.award_period",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-25T06:21:50Z",
         "source_id": "src-nz-otago-global-masters-scholarship",
         "verification_status": "verified"
       },
@@ -1828,7 +1828,7 @@
         "academic_year": null,
         "excerpt": "to at least a New Zealand B in their qualifying degree, and intend to study on campus for the entirety of their chosen master’s programme.",
         "field_path": "scholarship.eligibility_text",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-25T06:21:50Z",
         "source_id": "src-nz-otago-global-masters-scholarship",
         "verification_status": "verified"
       },
@@ -1836,7 +1836,7 @@
         "academic_year": null,
         "excerpt": "Master of Business – all subjects",
         "field_path": "scholarship.eligible_programme_ids",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-25T06:21:50Z",
         "source_id": "src-nz-otago-global-masters-scholarship",
         "verification_status": "verified"
       },
@@ -1844,7 +1844,7 @@
         "academic_year": null,
         "excerpt": "student with a valid passport from the following list: Bangladesh China Hong Kong India Indonesia Macau Malaysia Singapore South Korea Sri Lanka Taiwan Thailand Vietnam",
         "field_path": "scholarship.international_eligible",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-25T06:21:50Z",
         "source_id": "src-nz-otago-global-masters-scholarship",
         "verification_status": "verified"
       },
@@ -1852,7 +1852,7 @@
         "academic_year": null,
         "excerpt": "The total value of the scholarship (per recipient) will be $15,000, regardless of the overall length of the recipient’s master’s programme. The scholarship will provide",
         "field_path": "scholarship.tuition_amount",
-        "retrieved_at": "2026-12-03T14:07:01Z",
+        "retrieved_at": "2026-12-25T06:21:50Z",
         "source_id": "src-nz-otago-global-masters-scholarship",
         "verification_status": "unverified"
       }

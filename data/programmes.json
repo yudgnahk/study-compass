@@ -856,7 +856,7 @@
         "academic_year": null,
         "excerpt": "Length of Course 4 semesters",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-18T05:33:52Z",
+        "retrieved_at": "2026-12-25T06:21:50Z",
         "source_id": "src-de-tuebingen-ml-programme",
         "verification_status": "unverified"
       },
@@ -864,7 +864,7 @@
         "academic_year": null,
         "excerpt": "can be sent starting February 2027. The deadline for applications for the Machine Learning Master program is April 30th, 2027. There are no application fees.",
         "field_path": "intakes.de-tuebingen-master-ml-2027-winter.application_deadline",
-        "retrieved_at": "2026-12-18T05:33:52Z",
+        "retrieved_at": "2026-12-25T06:21:50Z",
         "source_id": "src-de-tuebingen-ml-admission",
         "verification_status": "unverified"
       },
@@ -872,7 +872,7 @@
         "academic_year": null,
         "excerpt": "Study Subject Machine Learning",
         "field_path": "name",
-        "retrieved_at": "2026-12-18T05:33:52Z",
+        "retrieved_at": "2026-12-25T06:21:50Z",
         "source_id": "src-de-tuebingen-ml-programme",
         "verification_status": "unverified"
       },
@@ -880,7 +880,7 @@
         "academic_year": null,
         "excerpt": "in addition to the regular semester fees of about 200 Euros. A list of exceptions to these tutition fees can be found",
         "field_path": "other_fees.semester-fee-about",
-        "retrieved_at": "2026-12-18T05:33:52Z",
+        "retrieved_at": "2026-12-25T06:21:50Z",
         "source_id": "src-de-tuebingen-ml-admission",
         "verification_status": "verified"
       },
@@ -888,7 +888,7 @@
         "academic_year": null,
         "excerpt": "Note that non-EU citizens have to pay 1500 Euros per semester in addition to the regular semester fees of about 200 Euros. A list of",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-18T05:33:52Z",
+        "retrieved_at": "2026-12-25T06:21:50Z",
         "source_id": "src-de-tuebingen-ml-admission",
         "verification_status": "unverified"
       }
@@ -930,7 +930,7 @@
     "tuition_raw": 1500,
     "tuition_status": "unverified",
     "university": "University of Tuebingen",
-    "verified_at": "2026-12-18T05:33:52Z"
+    "verified_at": "2026-12-25T06:21:50Z"
   },
   {
     "academic_year": "2027",
@@ -1131,7 +1131,7 @@
         "academic_year": null,
         "excerpt": "Duration FT-1 Year, PT-2 Years",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-24T06:19:13Z",
+        "retrieved_at": "2026-12-25T06:21:50Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1139,7 +1139,7 @@
         "academic_year": null,
         "excerpt": "Closing date for NON EU applicants is 01st July 2027",
         "field_path": "intakes.ie-dcu-master-computing-ai-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-24T06:19:13Z",
+        "retrieved_at": "2026-12-25T06:21:50Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1147,7 +1147,7 @@
         "academic_year": null,
         "excerpt": "MSc in Computing",
         "field_path": "name",
-        "retrieved_at": "2026-12-24T06:19:13Z",
+        "retrieved_at": "2026-12-25T06:21:50Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1155,7 +1155,7 @@
         "academic_year": null,
         "excerpt": "Non-EU Tuition fee. All programme fees are per annum and subject to an annual increase. Full time EU Status Fee €8,100 Non EU Fee. €25,000",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-24T06:19:13Z",
+        "retrieved_at": "2026-12-25T06:21:50Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       }
@@ -2405,7 +2405,7 @@
         "academic_year": null,
         "excerpt": "120 EC, 24 Months",
         "field_path": "credits",
-        "retrieved_at": "2026-12-23T06:12:27Z",
+        "retrieved_at": "2026-12-25T06:21:50Z",
         "source_id": "src-nl-tudelft-cs-msc-programme",
         "verification_status": "unverified"
       },
@@ -2413,7 +2413,7 @@
         "academic_year": null,
         "excerpt": "120 EC, 24 Months",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-23T06:12:27Z",
+        "retrieved_at": "2026-12-25T06:21:50Z",
         "source_id": "src-nl-tudelft-cs-msc-programme",
         "verification_status": "unverified"
       },
@@ -2421,7 +2421,7 @@
         "academic_year": null,
         "excerpt": "Master of Computer Science",
         "field_path": "name",
-        "retrieved_at": "2026-12-23T06:12:27Z",
+        "retrieved_at": "2026-12-25T06:21:50Z",
         "source_id": "src-nl-tudelft-cs-msc-programme",
         "verification_status": "unverified"
       },
