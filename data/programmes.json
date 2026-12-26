@@ -1131,7 +1131,7 @@
         "academic_year": null,
         "excerpt": "Duration FT-1 Year, PT-2 Years",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-25T06:21:50Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1139,7 +1139,7 @@
         "academic_year": null,
         "excerpt": "Closing date for NON EU applicants is 01st July 2027",
         "field_path": "intakes.ie-dcu-master-computing-ai-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-25T06:21:50Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1147,7 +1147,7 @@
         "academic_year": null,
         "excerpt": "MSc in Computing",
         "field_path": "name",
-        "retrieved_at": "2026-12-25T06:21:50Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1155,7 +1155,7 @@
         "academic_year": null,
         "excerpt": "Non-EU Tuition fee. All programme fees are per annum and subject to an annual increase. Full time EU Status Fee €8,100 Non EU Fee. €25,000",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-25T06:21:50Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       }
@@ -2405,7 +2405,7 @@
         "academic_year": null,
         "excerpt": "120 EC, 24 Months",
         "field_path": "credits",
-        "retrieved_at": "2026-12-25T06:21:50Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nl-tudelft-cs-msc-programme",
         "verification_status": "unverified"
       },
@@ -2413,7 +2413,7 @@
         "academic_year": null,
         "excerpt": "120 EC, 24 Months",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-25T06:21:50Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nl-tudelft-cs-msc-programme",
         "verification_status": "unverified"
       },
@@ -2421,7 +2421,7 @@
         "academic_year": null,
         "excerpt": "Master of Computer Science",
         "field_path": "name",
-        "retrieved_at": "2026-12-25T06:21:50Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nl-tudelft-cs-msc-programme",
         "verification_status": "unverified"
       },
@@ -2429,7 +2429,7 @@
         "academic_year": "2027",
         "excerpt": "Institutional rate 2026/2027 2027/2028 Institutional rate BSc € 19.906 MSc € 25.633 BSc € 20.563 MSc € 26.479",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-24T06:19:13Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nl-tudelft-msc-tuition-fees",
         "verification_status": "unverified"
       }
@@ -2472,7 +2472,7 @@
         "academic_year": null,
         "excerpt": "PhD Programme Learn more about the PhD Programme at TU Delft.",
         "field_path": "name",
-        "retrieved_at": "2026-12-24T06:19:13Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nl-tudelft-phd-fees-funding",
         "verification_status": "unverified"
       },
@@ -2480,7 +2480,7 @@
         "academic_year": null,
         "excerpt": "to the cost of supporting and training you as a PhD candidate, and use general campus facilities: 11,000 euros per PhD programme at TU Delft.",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-24T06:19:13Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nl-tudelft-phd-fees-funding",
         "verification_status": "unverified"
       }
@@ -3724,7 +3724,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-24T06:19:13Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -3732,7 +3732,7 @@
         "academic_year": null,
         "excerpt": "1 year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-19T05:25:25Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -3740,7 +3740,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) in: Select subject Accounting and Finance",
         "field_path": "name",
-        "retrieved_at": "2026-12-19T05:25:25Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -3748,7 +3748,7 @@
         "academic_year": "2027",
         "excerpt": "Accounting and Finance $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-24T06:19:13Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -3793,7 +3793,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-24T06:19:13Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -3801,7 +3801,7 @@
         "academic_year": null,
         "excerpt": "1 year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-19T05:25:25Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -3809,7 +3809,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) in: Select subject Accounting and Finance Business Analytics",
         "field_path": "name",
-        "retrieved_at": "2026-12-19T05:25:25Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -3817,7 +3817,7 @@
         "academic_year": "2027",
         "excerpt": "Business Analytics $68,145",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-24T06:19:13Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -3861,7 +3861,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-24T06:19:13Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -3869,7 +3869,7 @@
         "academic_year": null,
         "excerpt": "1 year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-19T05:25:25Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -3877,7 +3877,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) in: Select subject Accounting and Finance Business Analytics Economics Economics and Econometrics Entrepreneurship and Innovation Finance",
         "field_path": "name",
-        "retrieved_at": "2026-12-19T05:25:25Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -3885,7 +3885,7 @@
         "academic_year": "2027",
         "excerpt": "Finance $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-24T06:19:13Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -3929,7 +3929,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-24T06:19:13Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -3937,7 +3937,7 @@
         "academic_year": null,
         "excerpt": "1 year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-19T05:25:25Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -3945,7 +3945,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) in: Select subject Accounting and Finance Business Analytics Economics Economics and Econometrics Entrepreneurship and Innovation Finance Human Resource Management International Business",
         "field_path": "name",
-        "retrieved_at": "2026-12-19T05:25:25Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -3953,7 +3953,7 @@
         "academic_year": "2027",
         "excerpt": "International Business $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-24T06:19:13Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -3997,7 +3997,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-24T06:19:13Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -4005,7 +4005,7 @@
         "academic_year": null,
         "excerpt": "1 year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-19T05:25:25Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -4013,7 +4013,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) in: Select subject Accounting and Finance Business Analytics Economics Economics and Econometrics Entrepreneurship and Innovation Finance Human Resource Management International Business",
         "field_path": "name",
-        "retrieved_at": "2026-12-19T05:25:25Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -4021,7 +4021,7 @@
         "academic_year": "2027",
         "excerpt": "Leadership and Management $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-24T06:19:13Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -4065,7 +4065,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-24T06:19:13Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -4073,7 +4073,7 @@
         "academic_year": null,
         "excerpt": "1 year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-19T05:25:25Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -4081,7 +4081,7 @@
         "academic_year": null,
         "excerpt": "in: Select subject Accounting and Finance Business Analytics Economics Economics and Econometrics Entrepreneurship and Innovation Finance Human Resource Management International Business Leadership and Management Marketing",
         "field_path": "name",
-        "retrieved_at": "2026-12-19T05:25:25Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-otago-mbus-programme",
         "verification_status": "unverified"
       },
@@ -4089,7 +4089,7 @@
         "academic_year": "2027",
         "excerpt": "Marketing $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-24T06:19:13Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -4392,7 +4392,7 @@
         "academic_year": null,
         "excerpt": "Points 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-18T05:33:52Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-vuw-mgb-programme",
         "verification_status": "unverified"
       },
@@ -4400,7 +4400,7 @@
         "academic_year": null,
         "excerpt": "1 Year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-18T05:33:52Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-vuw-mgb-programme",
         "verification_status": "unverified"
       },
@@ -4408,7 +4408,7 @@
         "academic_year": null,
         "excerpt": "Master of Global Business | Future students | Te Herenga Waka—Victoria University of Wellington",
         "field_path": "name",
-        "retrieved_at": "2026-12-18T05:33:52Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-vuw-mgb-programme",
         "verification_status": "unverified"
       },
@@ -4416,7 +4416,7 @@
         "academic_year": null,
         "excerpt": "At a glance Get accepted into this qualification",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-18T05:33:52Z",
+        "retrieved_at": "2026-12-26T06:08:38Z",
         "source_id": "src-nz-vuw-mgb-programme",
         "verification_status": "verified"
       }
@@ -4441,7 +4441,7 @@
     "tuition_raw": null,
     "tuition_status": "unverified",
     "university": "Victoria University of Wellington",
-    "verified_at": "2026-12-18T05:33:52Z"
+    "verified_at": "2026-12-26T06:08:38Z"
   },
   {
     "academic_year": "2027",
