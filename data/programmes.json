@@ -947,7 +947,7 @@
         "academic_year": null,
         "excerpt": "Credits: 120 ECTS",
         "field_path": "credits",
-        "retrieved_at": "2026-12-18T05:33:52Z",
+        "retrieved_at": "2026-12-27T05:57:30Z",
         "source_id": "src-de-tum-informatics-programme",
         "verification_status": "unverified"
       },
@@ -955,7 +955,7 @@
         "academic_year": null,
         "excerpt": "Standard Duration of Studies : 4 semesters",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-18T05:33:52Z",
+        "retrieved_at": "2026-12-27T05:57:30Z",
         "source_id": "src-de-tum-informatics-programme",
         "verification_status": "unverified"
       },
@@ -963,7 +963,7 @@
         "academic_year": null,
         "excerpt": "Master Informatics Interdisciplinary Project Curriculum",
         "field_path": "name",
-        "retrieved_at": "2026-12-18T05:33:52Z",
+        "retrieved_at": "2026-12-27T05:57:30Z",
         "source_id": "src-de-tum-informatics-programme",
         "verification_status": "unverified"
       }
@@ -1131,7 +1131,7 @@
         "academic_year": null,
         "excerpt": "Duration FT-1 Year, PT-2 Years",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-26T06:08:38Z",
+        "retrieved_at": "2026-12-27T05:57:30Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1139,7 +1139,7 @@
         "academic_year": null,
         "excerpt": "Closing date for NON EU applicants is 01st July 2027",
         "field_path": "intakes.ie-dcu-master-computing-ai-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-26T06:08:38Z",
+        "retrieved_at": "2026-12-27T05:57:30Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1147,7 +1147,7 @@
         "academic_year": null,
         "excerpt": "MSc in Computing",
         "field_path": "name",
-        "retrieved_at": "2026-12-26T06:08:38Z",
+        "retrieved_at": "2026-12-27T05:57:30Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1155,7 +1155,7 @@
         "academic_year": null,
         "excerpt": "Non-EU Tuition fee. All programme fees are per annum and subject to an annual increase. Full time EU Status Fee €8,100 Non EU Fee. €25,000",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-26T06:08:38Z",
+        "retrieved_at": "2026-12-27T05:57:30Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       }
@@ -2429,7 +2429,7 @@
         "academic_year": "2027",
         "excerpt": "Institutional rate 2026/2027 2027/2028 Institutional rate BSc € 19.906 MSc € 25.633 BSc € 20.563 MSc € 26.479",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-26T06:08:38Z",
+        "retrieved_at": "2026-12-27T05:57:30Z",
         "source_id": "src-nl-tudelft-msc-tuition-fees",
         "verification_status": "unverified"
       }
@@ -2472,7 +2472,7 @@
         "academic_year": null,
         "excerpt": "PhD Programme Learn more about the PhD Programme at TU Delft.",
         "field_path": "name",
-        "retrieved_at": "2026-12-26T06:08:38Z",
+        "retrieved_at": "2026-12-27T05:57:30Z",
         "source_id": "src-nl-tudelft-phd-fees-funding",
         "verification_status": "unverified"
       },
@@ -2480,7 +2480,7 @@
         "academic_year": null,
         "excerpt": "to the cost of supporting and training you as a PhD candidate, and use general campus facilities: 11,000 euros per PhD programme at TU Delft.",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-26T06:08:38Z",
+        "retrieved_at": "2026-12-27T05:57:30Z",
         "source_id": "src-nl-tudelft-phd-fees-funding",
         "verification_status": "unverified"
       }
@@ -4392,7 +4392,7 @@
         "academic_year": null,
         "excerpt": "Points 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-26T06:08:38Z",
+        "retrieved_at": "2026-12-27T05:57:30Z",
         "source_id": "src-nz-vuw-mgb-programme",
         "verification_status": "unverified"
       },
@@ -4400,7 +4400,7 @@
         "academic_year": null,
         "excerpt": "1 Year",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-26T06:08:38Z",
+        "retrieved_at": "2026-12-27T05:57:30Z",
         "source_id": "src-nz-vuw-mgb-programme",
         "verification_status": "unverified"
       },
@@ -4408,7 +4408,7 @@
         "academic_year": null,
         "excerpt": "Master of Global Business | Future students | Te Herenga Waka—Victoria University of Wellington",
         "field_path": "name",
-        "retrieved_at": "2026-12-26T06:08:38Z",
+        "retrieved_at": "2026-12-27T05:57:30Z",
         "source_id": "src-nz-vuw-mgb-programme",
         "verification_status": "unverified"
       },
@@ -4416,7 +4416,7 @@
         "academic_year": null,
         "excerpt": "At a glance Get accepted into this qualification",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-26T06:08:38Z",
+        "retrieved_at": "2026-12-27T05:57:30Z",
         "source_id": "src-nz-vuw-mgb-programme",
         "verification_status": "verified"
       }
@@ -4441,7 +4441,7 @@
     "tuition_raw": null,
     "tuition_status": "unverified",
     "university": "Victoria University of Wellington",
-    "verified_at": "2026-12-26T06:08:38Z"
+    "verified_at": "2026-12-27T05:57:30Z"
   },
   {
     "academic_year": "2027",

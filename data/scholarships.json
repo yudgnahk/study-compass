@@ -1401,7 +1401,7 @@
     "tuition_amount": null,
     "tuition_percent": null,
     "university": "University of Canterbury",
-    "verification_status": "verified"
+    "verification_status": "stale"
   },
   {
     "amount_is_cap": false,
@@ -1625,7 +1625,7 @@
     "tuition_amount": 20000,
     "tuition_percent": null,
     "university": "University of Canterbury",
-    "verification_status": "unverified"
+    "verification_status": "stale"
   },
   {
     "amount_is_cap": false,
