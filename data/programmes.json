@@ -1131,7 +1131,7 @@
         "academic_year": null,
         "excerpt": "Duration FT-1 Year, PT-2 Years",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-29T07:20:30Z",
+        "retrieved_at": "2026-12-30T06:44:58Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1139,7 +1139,7 @@
         "academic_year": null,
         "excerpt": "Closing date for NON EU applicants is 01st July 2027",
         "field_path": "intakes.ie-dcu-master-computing-ai-2027-sep.application_deadline",
-        "retrieved_at": "2026-12-29T07:20:30Z",
+        "retrieved_at": "2026-12-30T06:44:58Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1147,7 +1147,7 @@
         "academic_year": null,
         "excerpt": "MSc in Computing",
         "field_path": "name",
-        "retrieved_at": "2026-12-29T07:20:30Z",
+        "retrieved_at": "2026-12-30T06:44:58Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       },
@@ -1155,7 +1155,7 @@
         "academic_year": null,
         "excerpt": "Non-EU Tuition fee. All programme fees are per annum and subject to an annual increase. Full time EU Status Fee €8,100 Non EU Fee. €25,000",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-29T07:20:30Z",
+        "retrieved_at": "2026-12-30T06:44:58Z",
         "source_id": "src-ie-dcu-msc-computing-programme",
         "verification_status": "unverified"
       }
@@ -1998,7 +1998,7 @@
         "academic_year": "2027",
         "excerpt": "September 2027 intake (1st semester) - General call",
         "field_path": "intakes.it-polimi-master-general-2027-sep.start_date",
-        "retrieved_at": "2026-12-22T06:50:30Z",
+        "retrieved_at": "2026-12-30T06:44:58Z",
         "source_id": "src-it-polimi-lm-deadlines",
         "verification_status": "verified"
       },
@@ -2006,7 +2006,7 @@
         "academic_year": null,
         "excerpt": "Admission to laurea magistrale",
         "field_path": "name",
-        "retrieved_at": "2026-12-22T06:50:30Z",
+        "retrieved_at": "2026-12-30T06:44:58Z",
         "source_id": "src-it-polimi-lm-deadlines",
         "verification_status": "unverified"
       },
@@ -2014,7 +2014,7 @@
         "academic_year": null,
         "excerpt": "Laurea, Laurea Magistrale and Single-cycle programmes - polimi",
         "field_path": "name",
-        "retrieved_at": "2026-12-22T06:50:30Z",
+        "retrieved_at": "2026-12-30T06:44:58Z",
         "source_id": "src-it-polimi-lm-fees",
         "verification_status": "unverified"
       },
@@ -2022,7 +2022,7 @@
         "academic_year": null,
         "excerpt": "in Master’s degree programmes with a first-level qualification obtained abroad, who have not been awarded a scholarship by Politecnico di Milano or by other institutions.",
         "field_path": "tuition_note",
-        "retrieved_at": "2026-12-22T06:50:30Z",
+        "retrieved_at": "2026-12-30T06:44:58Z",
         "source_id": "src-it-polimi-lm-fees",
         "verification_status": "verified"
       },
@@ -2030,7 +2030,7 @@
         "academic_year": "2026",
         "excerpt": "; for a higher-value ISEE, the amount gradually increases up to a maximum of € 3,943.04",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-22T06:50:30Z",
+        "retrieved_at": "2026-12-30T06:44:58Z",
         "source_id": "src-it-polimi-lm-fees",
         "verification_status": "verified"
       }
@@ -2065,7 +2065,7 @@
     "tuition_raw": 3943.04,
     "tuition_status": "verified",
     "university": "Politecnico di Milano",
-    "verified_at": "2026-12-22T06:50:30Z"
+    "verified_at": "2026-12-30T06:44:58Z"
   },
   {
     "academic_year": "2027",
@@ -2405,7 +2405,7 @@
         "academic_year": null,
         "excerpt": "120 EC, 24 Months",
         "field_path": "credits",
-        "retrieved_at": "2026-12-29T07:20:30Z",
+        "retrieved_at": "2026-12-30T06:44:58Z",
         "source_id": "src-nl-tudelft-cs-msc-programme",
         "verification_status": "unverified"
       },
@@ -2413,7 +2413,7 @@
         "academic_year": null,
         "excerpt": "120 EC, 24 Months",
         "field_path": "duration_months",
-        "retrieved_at": "2026-12-29T07:20:30Z",
+        "retrieved_at": "2026-12-30T06:44:58Z",
         "source_id": "src-nl-tudelft-cs-msc-programme",
         "verification_status": "unverified"
       },
@@ -2421,7 +2421,7 @@
         "academic_year": null,
         "excerpt": "Master of Computer Science",
         "field_path": "name",
-        "retrieved_at": "2026-12-29T07:20:30Z",
+        "retrieved_at": "2026-12-30T06:44:58Z",
         "source_id": "src-nl-tudelft-cs-msc-programme",
         "verification_status": "unverified"
       },
@@ -3724,7 +3724,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-29T07:20:30Z",
+        "retrieved_at": "2026-12-30T06:44:58Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -3748,7 +3748,7 @@
         "academic_year": "2027",
         "excerpt": "Accounting and Finance $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-29T07:20:30Z",
+        "retrieved_at": "2026-12-30T06:44:58Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -3793,7 +3793,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-29T07:20:30Z",
+        "retrieved_at": "2026-12-30T06:44:58Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -3817,7 +3817,7 @@
         "academic_year": "2027",
         "excerpt": "Business Analytics $68,145",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-29T07:20:30Z",
+        "retrieved_at": "2026-12-30T06:44:58Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -3861,7 +3861,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-29T07:20:30Z",
+        "retrieved_at": "2026-12-30T06:44:58Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -3885,7 +3885,7 @@
         "academic_year": "2027",
         "excerpt": "Finance $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-29T07:20:30Z",
+        "retrieved_at": "2026-12-30T06:44:58Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -3929,7 +3929,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-29T07:20:30Z",
+        "retrieved_at": "2026-12-30T06:44:58Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -3953,7 +3953,7 @@
         "academic_year": "2027",
         "excerpt": "International Business $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-29T07:20:30Z",
+        "retrieved_at": "2026-12-30T06:44:58Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -3997,7 +3997,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-29T07:20:30Z",
+        "retrieved_at": "2026-12-30T06:44:58Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -4021,7 +4021,7 @@
         "academic_year": "2027",
         "excerpt": "Leadership and Management $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-29T07:20:30Z",
+        "retrieved_at": "2026-12-30T06:44:58Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
@@ -4065,7 +4065,7 @@
         "academic_year": null,
         "excerpt": "Master of Business (MBus) 180",
         "field_path": "credits",
-        "retrieved_at": "2026-12-29T07:20:30Z",
+        "retrieved_at": "2026-12-30T06:44:58Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       },
@@ -4089,7 +4089,7 @@
         "academic_year": "2027",
         "excerpt": "Marketing $64,785",
         "field_path": "tuition_raw",
-        "retrieved_at": "2026-12-29T07:20:30Z",
+        "retrieved_at": "2026-12-30T06:44:58Z",
         "source_id": "src-nz-otago-business-intl-fees",
         "verification_status": "unverified"
       }
